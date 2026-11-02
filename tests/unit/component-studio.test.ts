@@ -99,3 +99,4 @@ describe('component-studio (Phase 5)', () => {
     assert.ok(prompt.user.includes('Ensure full keyboard focus trapping'))
   })
 })
+

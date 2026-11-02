@@ -987,3 +987,4 @@ export function findCanonicalComponent(name: string): ComponentSpecification | u
   const norm = name.toLowerCase().trim()
   return CANONICAL_COMPONENTS.find((c) => c.name.toLowerCase() === norm)
 }
+

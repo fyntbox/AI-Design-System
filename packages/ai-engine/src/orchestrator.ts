@@ -14,6 +14,8 @@ import {
   generateSpacingScale,
   generateRadiusScale,
   generateGridTokens,
+  generateMotionFoundations,
+  CANONICAL_MOTION_SPECS,
 } from '@ds-os/design-tokens'
 import {
   buildIntentPrompt,
@@ -750,23 +752,112 @@ export async function generateMotionSpecification(
     ? interactionType
     : 'hover') as any
 
+  const existingCanonical = CANONICAL_MOTION_SPECS.find(
+    (s) => s.componentName?.toLowerCase() === componentName.toLowerCase() && s.trigger === trigger
+  )
+
   if (!openRouterClient.isConfigured()) {
-    const fallback: MotionSpecification = {
-      name: `${componentName}-${interactionType}`,
+    const fallback: MotionSpecification = existingCanonical ?? {
+      name: `${componentName.toLowerCase()}-${interactionType}`,
+      componentName,
       trigger,
       duration: '150ms',
-      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      spring: { stiffness: 220, damping: 22, mass: 1 },
+      initial: { scale: 1, opacity: 1 },
+      animate: { scale: 1.02, opacity: 1 },
+      exit: { scale: 1, opacity: 1 },
+      reducedMotion: { disabled: false, fallbackAnimation: { opacity: 0.95 } },
     }
     return {
       data: fallback,
       rawText: JSON.stringify(fallback),
-      model: 'deterministic/motion-engine',
+      model: 'deterministic/motion-catalog-v1',
       usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
       latencyMs: 5,
     }
   }
 
-  const prompt = buildMotionPrompt(componentName, trigger)
+  const prompt = buildMotionPrompt({
+    componentName,
+    interactionType: trigger,
+    currentSpec: existingCanonical,
+  })
+
+  try {
+    return await openRouterClient.generate<MotionSpecification>({
+      role: 'components',
+      messages: [
+        { role: 'system', content: prompt.system },
+        { role: 'user', content: prompt.user },
+      ],
+      schema: MotionSpecificationSchema as any,
+    })
+  } catch (err) {
+    console.error(`[Orchestrator] AI motion generation failed for ${componentName}, using canonical:`, err)
+    const fallback = existingCanonical ?? {
+      name: `${componentName.toLowerCase()}-${interactionType}`,
+      componentName,
+      trigger,
+      duration: '150ms',
+      easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      reducedMotion: { disabled: false, fallbackAnimation: { opacity: 1 } },
+    }
+    return {
+      data: fallback,
+      rawText: JSON.stringify(fallback),
+      model: 'deterministic/motion-fallback',
+      usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+      latencyMs: 8,
+    }
+  }
+}
+
+/**
+ * Regenerate micro-interaction motion specification with custom refinement instructions.
+ * Model: DeepSeek V4.1 Flash (role: 'components')
+ */
+export async function regenerateMotionSpecification(
+  componentName: string,
+  interactionType: string,
+  instructions: string,
+  currentSpec?: Partial<MotionSpecification>
+): Promise<OpenRouterResponse<MotionSpecification>> {
+  const trigger = (['hover', 'focus', 'active', 'click', 'mount', 'unmount', 'expand', 'collapse', 'drag'].includes(interactionType)
+    ? interactionType
+    : 'hover') as any
+
+  if (!openRouterClient.isConfigured()) {
+    const updated: MotionSpecification = {
+      ...(currentSpec ?? {
+        name: `${componentName.toLowerCase()}-${interactionType}`,
+        componentName,
+        trigger,
+        duration: '180ms',
+        easing: 'cubic-bezier(0, 0, 0.2, 1)',
+      }),
+      spring: {
+        stiffness: instructions.includes('bounc') ? 280 : 200,
+        damping: instructions.includes('bounc') ? 14 : 22,
+        mass: 1,
+      },
+    } as any
+
+    return {
+      data: updated,
+      rawText: JSON.stringify(updated),
+      model: 'deterministic/motion-refinement-v1',
+      usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+      latencyMs: 10,
+    }
+  }
+
+  const prompt = buildMotionPrompt({
+    componentName,
+    interactionType: trigger,
+    instructions,
+    currentSpec,
+  })
 
   return openRouterClient.generate<MotionSpecification>({
     role: 'components',

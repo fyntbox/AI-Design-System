@@ -129,3 +129,4 @@ export function getAllLatencyStats(): LatencyStats[] {
 export function clearLatencyMetrics(): void {
   latencySamples.clear()
 }
+

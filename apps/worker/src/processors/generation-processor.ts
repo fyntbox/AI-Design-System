@@ -85,12 +85,12 @@ export async function processGenerationJob(payload: GenerationJobPayload): Promi
               path: `color/neutral/${step}`,
               category: TokenCategory.PRIMITIVE,
               type: 'color',
-              value: val,
+              value: String(val),
               resolvedValue: String(val),
               description: `Neutral shade ${step}`,
             },
             update: {
-              value: val,
+              value: String(val),
               resolvedValue: String(val),
             },
           })

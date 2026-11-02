@@ -1,38 +1,107 @@
-import { Worker, type Job } from 'bullmq'
+import { prisma, JobStatus } from '@ds-os/database'
 import { processGenerationJob, type GenerationJobPayload } from './processors/generation-processor'
 
-const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379'
-const queueName = 'generation-jobs'
+const pollIntervalMs = parseInt(process.env.WORKER_POLL_INTERVAL_MS || '1500', 10)
+let isRunning = true
 
-console.log(`[Worker] Initializing queue listener for "${queueName}" at ${redisUrl}...`)
+console.log('[Worker] Initializing PostgreSQL job queue worker (Zero Redis)...')
+console.log(`[Worker] Polling database every ${pollIntervalMs}ms for pending generation jobs...`)
 
-export const generationWorker = new Worker(
-  queueName,
-  async (job: Job<GenerationJobPayload>) => {
-    console.log(`[Worker] Processing job ${job.id} (${job.data.jobType})...`)
-    await processGenerationJob(job.data)
-    console.log(`[Worker] Job ${job.id} completed successfully.`)
-  },
-  {
-    connection: {
-      url: redisUrl,
-      maxRetriesPerRequest: null,
-    },
-    concurrency: 2,
+/**
+ * Claim the oldest pending job atomically from PostgreSQL
+ */
+async function claimNextJob(): Promise<GenerationJobPayload | null> {
+  try {
+    const pending = await prisma.generationJob.findFirst({
+      where: { status: JobStatus.PENDING },
+      orderBy: { createdAt: 'asc' },
+    })
+
+    if (!pending) return null
+
+    // Atomically claim the job using updateMany with status condition
+    const claim = await prisma.generationJob.updateMany({
+      where: {
+        id: pending.id,
+        status: JobStatus.PENDING,
+      },
+      data: {
+        status: JobStatus.RUNNING,
+        startedAt: new Date(),
+      },
+    })
+
+    if (claim.count === 0) {
+      // Another worker claimed this job concurrently
+      return null
+    }
+
+    return {
+      jobId: pending.id,
+      projectId: pending.projectId,
+      jobType: pending.jobType as any,
+      input: pending.input as any,
+    }
+  } catch (err: any) {
+    // Graceful error log if DB connection is intermittent
+    if (err.code === 'P1001' || err.message?.includes('connect')) {
+      console.warn('[Worker] Database currently unreachable. Waiting for connection...')
+    } else {
+      console.error('[Worker] Error polling for pending jobs:', err.message)
+    }
+    return null
   }
-)
+}
 
-generationWorker.on('completed', (job) => {
-  console.log(`[Worker] Job ${job.id} marked completed.`)
+/**
+ * Main worker loop
+ */
+async function runWorker() {
+  console.log('[Worker] Worker loop started. Ready to process generation jobs.')
+
+  while (isRunning) {
+    try {
+      const job = await claimNextJob()
+
+      if (job) {
+        console.log(`[Worker] Claimed job ${job.jobId} (${job.jobType}) for project ${job.projectId}`)
+        try {
+          await processGenerationJob(job)
+          console.log(`[Worker] Successfully completed job ${job.jobId}`)
+        } catch (jobErr: any) {
+          console.error(`[Worker] Failed processing job ${job.jobId}:`, jobErr.message)
+        }
+        // Immediately check if there is another job before sleeping
+        continue
+      }
+    } catch (err: any) {
+      console.error('[Worker] Loop cycle error:', err.message)
+    }
+
+    // Idle sleep
+    await new Promise((resolve) => setTimeout(resolve, pollIntervalMs))
+  }
+
+  console.log('[Worker] Worker loop stopped gracefully.')
+}
+
+// Graceful shutdown handlers
+process.on('SIGINT', () => {
+  console.log('\n[Worker] Caught SIGINT. Shutting down worker...')
+  isRunning = false
 })
 
-generationWorker.on('failed', (job, err) => {
-  console.error(`[Worker] Job ${job?.id} failed:`, err.message)
+process.on('SIGTERM', () => {
+  console.log('\n[Worker] Caught SIGTERM. Shutting down worker...')
+  isRunning = false
 })
 
-generationWorker.on('error', (err) => {
-  // Gracefully log Redis connection errors when Redis is not running locally
-  console.warn(`[Worker] Queue connection note: ${err.message}`)
-})
+// Start if executed directly
+if (process.argv[1]?.includes('worker')) {
+  runWorker().catch((err) => {
+    console.error('[Worker] Fatal error in worker loop:', err)
+    process.exit(1)
+  })
+}
 
-console.log(`[Worker] Listening on queue "${queueName}" (Ready for BullMQ jobs)...`)
+export { runWorker, claimNextJob }

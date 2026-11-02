@@ -17,7 +17,6 @@
     "@ds-os/design-core": "workspace:*",
     "@ds-os/design-validators": "workspace:*",
     "@ds-os/shared": "workspace:*",
-    "bullmq": "^5.16.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

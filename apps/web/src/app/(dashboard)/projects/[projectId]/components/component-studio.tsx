@@ -1096,7 +1096,7 @@ function RenderLiveComponent({
               type="text"
               disabled={disabled}
               placeholder="Enter value..."
-              defaultValue="apex.design.system"
+              defaultValue=""
               style={style}
               className={`w-full border transition-colors focus:outline-none focus:ring-1 focus:ring-neutral-900 ${hasIcon ? 'pl-8' : ''
                 } ${isDark

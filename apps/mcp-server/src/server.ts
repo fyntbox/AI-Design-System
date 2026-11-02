@@ -73,7 +73,7 @@ export function getCanonicalFallbackSystem(projectId: string): DesignSystemSpeci
   const motion = generateMotionFoundations()
 
   return {
-    name: 'Apex Design System',
+    name: `Design System ${projectId}`,
     version: '1.0.0',
     description: 'AI-Native Design System with semantic tokens, dual themes, and accessible components',
     framework: 'react',

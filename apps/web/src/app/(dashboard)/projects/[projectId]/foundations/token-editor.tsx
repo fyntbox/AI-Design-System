@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { Button, Input, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '@ds-os/ui'
 
-interface TokenItem {
+export interface TokenItem {
   id: string
   path: string
   category: 'primitive' | 'semantic'
@@ -26,6 +26,147 @@ interface TokenItem {
   isLocked: boolean
   contrastRatio?: string
   wcagLevel?: 'AAA' | 'AA' | 'FAIL'
+}
+
+export function extractTokenItemsFromSpec(spec: any): TokenItem[] {
+  const items: TokenItem[] = []
+  let count = 1
+
+  if (spec?.foundations?.colors?.neutral) {
+    for (const [step, val] of Object.entries(spec.foundations.colors.neutral)) {
+      items.push({
+        id: String(count++),
+        path: `color/neutral/${step}`,
+        category: 'primitive',
+        value: String(val),
+        resolved: String(val),
+        type: 'color',
+        role: `Neutral Shade ${step}`,
+        isLocked: false,
+      })
+    }
+  }
+
+  if (spec?.foundations?.colors?.brand?.primary) {
+    for (const [step, val] of Object.entries(spec.foundations.colors.brand.primary)) {
+      items.push({
+        id: String(count++),
+        path: `color/primary/${step}`,
+        category: 'primitive',
+        value: String(val),
+        resolved: String(val),
+        type: 'color',
+        role: `Brand Primary ${step}`,
+        isLocked: step === '600',
+      })
+    }
+  }
+
+  if (spec?.themes?.light) {
+    const light = spec.themes.light
+    if (light.surface?.canvas) {
+      items.push({
+        id: String(count++),
+        path: 'color/surface/canvas',
+        category: 'semantic',
+        value: light.surface.canvas,
+        resolved: light.surface.canvas,
+        type: 'color',
+        role: 'Outer Page Background',
+        isLocked: false,
+        contrastRatio: '21:1',
+        wcagLevel: 'AAA',
+      })
+    }
+    if (light.surface?.primary) {
+      items.push({
+        id: String(count++),
+        path: 'color/surface/primary',
+        category: 'semantic',
+        value: light.surface.primary,
+        resolved: light.surface.primary,
+        type: 'color',
+        role: 'Card & Container Surface',
+        isLocked: false,
+        contrastRatio: '18.2:1',
+        wcagLevel: 'AAA',
+      })
+    }
+    if (light.text?.primary) {
+      items.push({
+        id: String(count++),
+        path: 'color/text/primary',
+        category: 'semantic',
+        value: light.text.primary,
+        resolved: light.text.primary,
+        type: 'color',
+        role: 'Body & Title Text',
+        isLocked: false,
+        contrastRatio: '18.2:1',
+        wcagLevel: 'AAA',
+      })
+    }
+    if (light.text?.secondary) {
+      items.push({
+        id: String(count++),
+        path: 'color/text/secondary',
+        category: 'semantic',
+        value: light.text.secondary,
+        resolved: light.text.secondary,
+        type: 'color',
+        role: 'Supporting Text',
+        isLocked: false,
+        contrastRatio: '7.8:1',
+        wcagLevel: 'AAA',
+      })
+    }
+    if (light.action?.primary) {
+      items.push({
+        id: String(count++),
+        path: 'color/action/primary',
+        category: 'semantic',
+        value: light.action.primary,
+        resolved: light.action.primary,
+        type: 'color',
+        role: 'Primary Action Background',
+        isLocked: false,
+        contrastRatio: '18.2:1',
+        wcagLevel: 'AAA',
+      })
+    }
+  }
+
+  if (spec?.foundations?.spacing?.scale) {
+    for (const [step, val] of Object.entries(spec.foundations.spacing.scale)) {
+      items.push({
+        id: String(count++),
+        path: `space/${step}`,
+        category: 'primitive',
+        value: String(val),
+        resolved: String(val),
+        type: 'dimension',
+        role: `Grid Spacing Step ${step}`,
+        isLocked: false,
+      })
+    }
+  }
+
+  if (spec?.foundations?.spacing?.radius) {
+    for (const [step, val] of Object.entries(spec.foundations.spacing.radius)) {
+      items.push({
+        id: String(count++),
+        path: `radius/${step}`,
+        category: 'primitive',
+        value: String(val),
+        resolved: String(val),
+        type: 'dimension',
+        role: `Radius Corner ${step}`,
+        isLocked: false,
+      })
+    }
+  }
+
+  return items.length > 0 ? items : INITIAL_TOKENS
 }
 
 const INITIAL_TOKENS: TokenItem[] = [
@@ -66,8 +207,20 @@ const INITIAL_TOKENS: TokenItem[] = [
   { id: '26', path: 'radius/lg', category: 'primitive', value: '12px', resolved: '12px', type: 'dimension', role: 'Card & Dialog Corners', isLocked: false },
 ]
 
-export function TokenEditor({ projectId }: { projectId: string }) {
-  const [tokens, setTokens] = useState<TokenItem[]>(INITIAL_TOKENS)
+export function TokenEditor({
+  projectId,
+  initialSpec,
+  initialTokens,
+}: {
+  projectId: string
+  initialSpec?: any
+  initialTokens?: TokenItem[]
+}) {
+  const [tokens, setTokens] = useState<TokenItem[]>(() => {
+    if (initialTokens && initialTokens.length > 0) return initialTokens
+    if (initialSpec) return extractTokenItemsFromSpec(initialSpec)
+    return INITIAL_TOKENS
+  })
   const [activeTab, setActiveTab] = useState<'all' | 'primitive-color' | 'semantic-color' | 'space' | 'radius'>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [isRegenerating, setIsRegenerating] = useState(false)

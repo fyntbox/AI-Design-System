@@ -33,6 +33,9 @@ import type { ProjectAiUsageSummary, CacheStats, LatencyStats } from '@ds-os/sha
 
 interface SettingsStudioProps {
   projectId: string
+  projectName?: string
+  projectSlug?: string
+  projectDescription?: string
   initialAiUsage: ProjectAiUsageSummary
   initialCacheStats: CacheStats
   initialLatency: LatencyStats[]
@@ -40,6 +43,9 @@ interface SettingsStudioProps {
 
 export function SettingsStudio({
   projectId,
+  projectName = '',
+  projectSlug = '',
+  projectDescription = '',
   initialAiUsage,
   initialCacheStats,
   initialLatency,
@@ -149,12 +155,12 @@ export function SettingsStudio({
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="proj-name">System Name</Label>
-                <Input id="proj-name" defaultValue="Apex Design System" />
+                <Input id="proj-name" defaultValue={projectName} />
               </div>
 
               <div className="space-y-1.5">
                 <Label htmlFor="proj-slug">Namespace Slug</Label>
-                <Input id="proj-slug" defaultValue="apex" />
+                <Input id="proj-slug" defaultValue={projectSlug} />
               </div>
 
               <div className="space-y-1.5">
@@ -162,7 +168,7 @@ export function SettingsStudio({
                 <Textarea
                   id="proj-desc"
                   rows={3}
-                  defaultValue="Clean minimalist enterprise SaaS system with dual light/dark theme."
+                  defaultValue={projectDescription}
                 />
               </div>
             </CardContent>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Palette, ShieldCheck, Download } from 'lucide-react'
 import { Button, Badge } from '@ds-os/ui'
 import { TokenEditor } from './token-editor'
+import { getProjectDesignSystemSpec } from '@/lib/job-store'
 
 export const metadata: Metadata = { title: 'Foundations & Tokens' }
 
@@ -11,6 +12,7 @@ export default async function FoundationsPage({
   params: Promise<{ projectId: string }>
 }) {
   const { projectId } = await params
+  const spec = getProjectDesignSystemSpec(projectId)
 
   return (
     <div className="mx-auto max-w-6xl pb-16 space-y-8">
@@ -40,7 +42,7 @@ export default async function FoundationsPage({
       </div>
 
       {/* Interactive Two-Panel Token Editor */}
-      <TokenEditor projectId={projectId} />
+      <TokenEditor projectId={projectId} initialSpec={spec} />
     </div>
   )
 }

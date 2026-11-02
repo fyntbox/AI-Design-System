@@ -357,7 +357,7 @@ export async function generateFoundationSystem(
  * Fallback deterministic synthesizer.
  * Runs instantly when OpenRouter key is not yet set or during offline testing.
  */
-function synthesizeDeterministicSystem(
+export function synthesizeDeterministicSystem(
   input: GenerateDesignSystemPromptInput
 ): OpenRouterResponse<DesignSystemSpecification> {
   const isDarkVibe = /dark|dev|console|cyber/i.test(input.description)
@@ -559,25 +559,7 @@ function synthesizeDeterministicSystem(
       },
     },
     components: CANONICAL_COMPONENTS,
-    motion: {
-      durations: {
-        instant: '50ms',
-        fast: '150ms',
-        normal: '250ms',
-        slow: '400ms',
-      },
-      easings: {
-        linear: 'linear',
-        easeIn: 'cubic-bezier(0.4, 0, 1, 1)',
-        easeOut: 'cubic-bezier(0, 0, 0.2, 1)',
-        easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
-      },
-      springs: {
-        gentle: { stiffness: 120, damping: 20, mass: 1 },
-        standard: { stiffness: 180, damping: 22, mass: 1 },
-        snappy: { stiffness: 240, damping: 26, mass: 0.8 },
-      },
-    },
+    motion: generateMotionFoundations(),
   }
 
   input.onProgress?.('completed', 100, 'Deterministic foundation synthesis complete.')

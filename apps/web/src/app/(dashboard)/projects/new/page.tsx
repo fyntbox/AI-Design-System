@@ -76,7 +76,7 @@ const PIPELINE_STAGES = [
 
 export default function NewProjectPage() {
   const router = useRouter()
-  const [name, setName] = useState('Apex Design System')
+  const [name, setName] = useState('')
   const [description, setDescription] = useState(PRESETS[0]?.prompt ?? '')
   const [selectedPreset, setSelectedPreset] = useState('minimalist')
   const [framework, setFramework] = useState('react-tailwind')
@@ -92,7 +92,7 @@ export default function NewProjectPage() {
   const handlePresetClick = (preset: (typeof PRESETS)[0]) => {
     setSelectedPreset(preset.id)
     setDescription(preset.prompt)
-    if (!name || name === 'Apex Design System') {
+    if (!name) {
       const firstWord = preset.name.split(' ')[0] ?? 'New'
       setName(`${firstWord} Design System`)
     }
@@ -152,7 +152,7 @@ export default function NewProjectPage() {
       setStatusMessage('Design system generated and persisted! Redirecting...')
 
       setTimeout(() => {
-        router.push(`/projects/${data.projectId || 'proj-1'}` as any)
+        router.push(`/projects/${data.projectId}` as any)
       }, 800)
     } catch (err: any) {
       console.error('Generation submission failed:', err)

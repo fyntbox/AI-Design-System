@@ -137,8 +137,16 @@ export function getProjectMotion(projectId: string): MotionFoundations {
       }
     }
   }
+  const defaultMotion = generateMotionFoundations()
   if (!motion) {
-    motion = generateMotionFoundations()
+    motion = defaultMotion
+    projectMotionStore.set(projectId, motion)
+  } else if (!motion.specifications || motion.specifications.length === 0) {
+    motion = {
+      ...defaultMotion,
+      ...motion,
+      specifications: defaultMotion.specifications,
+    }
     projectMotionStore.set(projectId, motion)
   }
   return motion
@@ -226,7 +234,7 @@ export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpeci
 
   if (baseSpec && baseSpec.foundations && baseSpec.themes) {
     return {
-      name: baseSpec.name || 'Apex Design System',
+      name: baseSpec.name || `Design System ${projectId}`,
       version: baseSpec.version || '1.0.0',
       description: baseSpec.description || 'Production Design System',
       framework: baseSpec.framework || 'react',
@@ -245,7 +253,7 @@ export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpeci
   const defaultGrid = generateGridTokens()
 
   return {
-    name: 'Apex Design System',
+    name: `Design System ${projectId}`,
     version: '1.0.0',
     description: 'Canonical AI-native design system with tokens, dual themes, and React components',
     framework: 'react',

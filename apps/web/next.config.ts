@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   // Enable typed routes for type-safe navigation
   typedRoutes: true,
 
-  // Security headers
+  // Production Security Headers (PRD §20 & Phase 11)
   async headers() {
     return [
       {
@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
         ],
       },
     ]
@@ -47,4 +49,3 @@ const nextConfig: NextConfig = {
 }
 
 export default nextConfig
-

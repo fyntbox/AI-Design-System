@@ -23,3 +23,11 @@ export function createApiResponse<T>(
 ): ApiResponse<T> {
   return { data, ...(error !== undefined ? { error } : {}), ...(meta !== undefined ? { meta } : {}) }
 }
+
+// Production Hardening & Security (Phase 11)
+export * from './security'
+export * from './rate-limiter'
+export * from './cache-manager'
+export * from './worker-resilience'
+export * from './ai-cost-tracker'
+export * from './profiler'

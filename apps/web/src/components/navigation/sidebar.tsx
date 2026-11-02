@@ -4,25 +4,27 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
-  Folder,
-  Plus,
+  FolderKanban,
+  PlusCircle,
   Palette,
-  Type,
-  Grid3X3,
+  SunMoon,
   Component,
-  MousePointer2,
+  MousePointerClick,
   Code2,
-  FileText,
-  Plug,
-  Settings,
-  GitBranch,
-  ChevronDown,
+  BookOpenText,
+  Figma,
+  Cpu,
+  History,
+  Sliders,
+  ChevronRight,
+  Layers,
 } from 'lucide-react'
 
 interface NavItem {
   label: string
   href: string
   icon: React.ElementType
+  badge?: string
 }
 
 interface NavSection {
@@ -33,41 +35,38 @@ interface NavSection {
 const STATIC_NAV: NavSection[] = [
   {
     title: 'Workspace',
-    items: [{ label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard }],
-  },
-  {
-    title: 'Projects',
     items: [
-      { label: 'All Projects', href: '/projects', icon: Folder },
-      { label: 'New Project', href: '/projects/new', icon: Plus },
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+      { label: 'All Projects', href: '/projects', icon: FolderKanban },
     ],
   },
 ]
 
-// Project-level nav — shown when a project is active
 function ProjectNav({ projectId }: { projectId: string }) {
   const base = `/projects/${projectId}`
   const items: NavItem[] = [
     { label: 'Overview', href: base, icon: LayoutDashboard },
     { label: 'Foundations', href: `${base}/foundations`, icon: Palette },
-    { label: 'Themes', href: `${base}/themes`, icon: Type },
+    { label: 'Themes', href: `${base}/themes`, icon: SunMoon },
     { label: 'Components', href: `${base}/components`, icon: Component },
-    { label: 'Motion Studio', href: `${base}/motion`, icon: MousePointer2 },
-    { label: 'Style Guide', href: `${base}/guide`, icon: FileText },
+    { label: 'Motion Studio', href: `${base}/motion`, icon: MousePointerClick },
     { label: 'Code Studio', href: `${base}/code`, icon: Code2 },
+    { label: 'Style Guide', href: `${base}/guide`, icon: BookOpenText },
   ]
+
   const integrations: NavItem[] = [
-    { label: 'Figma', href: `${base}/integrations/figma`, icon: Grid3X3 },
-    { label: 'MCP', href: `${base}/integrations/mcp`, icon: Plug },
+    { label: 'Figma Sync', href: `${base}/integrations/figma`, icon: Figma },
+    { label: 'MCP Server', href: `${base}/integrations/mcp`, icon: Cpu },
   ]
+
   const manage: NavItem[] = [
-    { label: 'Versions', href: `${base}/versions`, icon: GitBranch },
-    { label: 'Settings', href: `${base}/settings`, icon: Settings },
+    { label: 'Version History', href: `${base}/versions`, icon: History },
+    { label: 'Project Settings', href: `${base}/settings`, icon: Sliders },
   ]
 
   return (
     <>
-      <NavSection title="Current Project" items={items} />
+      <NavSection title="Design System" items={items} />
       <NavSection title="Integrations" items={integrations} />
       <NavSection title="Manage" items={manage} />
     </>
@@ -77,25 +76,45 @@ function ProjectNav({ projectId }: { projectId: string }) {
 function NavSection({ title, items }: { title: string; items: NavItem[] }) {
   const pathname = usePathname()
   return (
-    <div className="mb-5">
-      <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-tertiary)]">
+    <div className="mb-6">
+      <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
         {title}
       </p>
-      <ul className="space-y-0.5">
-        {items.map(({ label, href, icon: Icon }) => {
+      <ul className="space-y-1">
+        {items.map(({ label, href, icon: Icon, badge }) => {
           const active = pathname === href
           return (
             <li key={href}>
               <Link
                 href={href as any}
-                className={`flex items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-colors ${
+                className={`group flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium transition-all ${
                   active
-                    ? 'bg-[var(--surface-tertiary)] font-medium text-[var(--text-primary)]'
+                    ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <Icon size={15} />
-                {label}
+                <div className="flex items-center gap-2.5">
+                  <Icon
+                    size={16}
+                    className={
+                      active
+                        ? 'text-white'
+                        : 'text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors'
+                    }
+                  />
+                  <span>{label}</span>
+                </div>
+                {badge && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                      active
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
+                    }`}
+                  >
+                    {badge}
+                  </span>
+                )}
               </Link>
             </li>
           )
@@ -107,39 +126,69 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
 
 export function Sidebar() {
   const pathname = usePathname()
-  // Extract projectId from /projects/[id]/... routes
   const projectMatch = pathname.match(/^\/projects\/([^/]+)/)
   const projectId = projectMatch?.[1]
   const isNewProject = projectId === 'new'
 
   return (
-    <aside className="flex h-full w-56 flex-shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--surface-primary)]">
-      {/* Wordmark */}
-      <div className="flex h-14 items-center border-b border-[var(--border-default)] px-4">
-        <span className="text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
-          Design System OS
-        </span>
+    <aside className="flex h-full w-64 flex-shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--surface-primary)] select-none">
+      {/* Brand Header */}
+      <div className="flex h-16 items-center justify-between border-b border-[var(--border-default)] px-4">
+        <Link href="/dashboard" className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[var(--action-primary)] text-white shadow-xs">
+            <Layers size={16} />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+              Design System OS
+            </span>
+            <span className="text-[10px] text-[var(--text-tertiary)]">
+              AI-Native Platform
+            </span>
+          </div>
+        </Link>
       </div>
 
-      {/* Nav */}
-      <nav className="flex-1 overflow-y-auto px-2 py-4">
+      {/* Quick Create Action */}
+      <div className="px-3 pt-4 pb-2">
+        <Link
+          href="/projects/new"
+          className={`flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-semibold transition-all ${
+            pathname === '/projects/new'
+              ? 'bg-[var(--action-primary)] text-white'
+              : 'border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-tertiary)]'
+          }`}
+        >
+          <PlusCircle size={14} />
+          <span>New Design System</span>
+        </Link>
+      </div>
+
+      {/* Navigation Links */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3">
         {STATIC_NAV.map((section) => (
           <NavSection key={section.title} title={section.title} items={section.items} />
         ))}
         {projectId && !isNewProject && <ProjectNav projectId={projectId} />}
       </nav>
 
-      {/* Footer */}
-      <div className="border-t border-[var(--border-default)] px-3 py-3">
-        <button className="flex w-full items-center gap-2 rounded-[var(--radius-sm)] px-2 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]">
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--surface-tertiary)] text-[10px] font-semibold text-[var(--text-primary)]">
+      {/* User Footer with ample bottom padding to clear dev badges */}
+      <div className="border-t border-[var(--border-default)] p-3 pb-8">
+        <div className="flex items-center gap-3 rounded-[var(--radius-md)] p-2 hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--action-primary)] text-xs font-bold text-white shadow-xs">
             D
           </div>
-          <span className="flex-1 truncate text-left text-xs">Dev User</span>
-          <ChevronDown size={12} />
-        </button>
+          <div className="flex flex-1 flex-col min-w-0">
+            <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
+              Dev Workspace
+            </span>
+            <span className="flex items-center gap-1.5 text-[10px] text-[var(--text-tertiary)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Admin • OpenRouter Ready
+            </span>
+          </div>
+        </div>
       </div>
     </aside>
   )
 }
-

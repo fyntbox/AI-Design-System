@@ -13,6 +13,8 @@ export const badgeVariants = cva(
           'bg-[var(--action-primary)] text-[var(--action-primary-foreground)]',
         secondary:
           'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-default)]',
+        outline:
+          'bg-transparent text-[var(--text-secondary)] border border-[var(--border-default)]',
         success:
           'bg-emerald-50 text-emerald-700 border border-emerald-200',
         warning:
@@ -29,9 +31,14 @@ export const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
-
-export function Badge({ className, variant, ...props }: BadgeProps) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />
+    VariantProps<typeof badgeVariants> {
+  children?: React.ReactNode
 }
 
+export function Badge({ className, variant, children, ...props }: BadgeProps) {
+  return (
+    <div className={cn(badgeVariants({ variant }), className)} {...props}>
+      {children}
+    </div>
+  )
+}

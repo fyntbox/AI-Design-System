@@ -1,126 +1,78 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Layers, ArrowRight, ShieldCheck } from 'lucide-react'
+import {
+  Button,
+  Input,
+  Label,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from '@ds-os/ui'
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+}
+
 /**
  * Empty login page — placeholder only.
- * No real authentication is implemented yet.
- * A stubbed dev session is used throughout the app (DEV_USER_ID).
+ * No real authentication is implemented yet (as specified).
+ * A stubbed dev session is used throughout the app.
  */
 export default function LoginPage() {
   return (
-    <div
-      style={{
-        minHeight: '100dvh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'var(--background)',
-      }}
-    >
-      <div style={{ width: '100%', maxWidth: '360px', padding: '0 24px' }}>
-        {/* Wordmark */}
-        <div style={{ marginBottom: '40px', textAlign: 'center' }}>
-          <span
-            style={{
-              fontSize: '20px',
-              fontWeight: '600',
-              letterSpacing: '-0.02em',
-              color: 'var(--text-primary)',
-            }}
-          >
-            Design System OS
-          </span>
-        </div>
-
-        {/* Card */}
-        <div
-          style={{
-            border: '1px solid var(--border-default)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '32px',
-          }}
-        >
-          <h1
-            style={{
-              fontSize: '18px',
-              fontWeight: '600',
-              color: 'var(--text-primary)',
-              marginBottom: '8px',
-            }}
-          >
-            Sign in
-          </h1>
-          <p
-            style={{
-              fontSize: '14px',
-              color: 'var(--text-secondary)',
-              marginBottom: '28px',
-            }}
-          >
-            Authentication is not implemented yet. Continue to use the app as a dev user.
-          </p>
-
-          {/* Email field — visual placeholder */}
-          <div style={{ marginBottom: '16px' }}>
-            <label
-              style={{
-                display: 'block',
-                fontSize: '13px',
-                fontWeight: '500',
-                color: 'var(--text-primary)',
-                marginBottom: '6px',
-              }}
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              placeholder="you@example.com"
-              disabled
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                fontSize: '14px',
-                border: '1px solid var(--border-default)',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--surface-secondary)',
-                color: 'var(--text-tertiary)',
-                cursor: 'not-allowed',
-                boxSizing: 'border-box',
-              }}
-            />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--background)] px-4 py-12 select-none">
+      <div className="w-full max-w-sm space-y-6">
+        {/* Brand Header */}
+        <div className="flex flex-col items-center text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--action-primary)] text-white shadow-xs mb-3">
+            <Layers size={22} />
           </div>
-
-          {/* Continue button — links straight to dashboard */}
-          <a
-            href="/dashboard"
-            style={{
-              display: 'block',
-              width: '100%',
-              padding: '11px 20px',
-              fontSize: '14px',
-              fontWeight: '500',
-              textAlign: 'center',
-              color: 'var(--action-primary-foreground)',
-              backgroundColor: 'var(--action-primary)',
-              borderRadius: 'var(--radius-md)',
-              textDecoration: 'none',
-              transition: 'background-color 150ms ease',
-            }}
-          >
-            Continue to Dashboard →
-          </a>
+          <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            Design System OS
+          </h1>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            AI-Native Platform for Canonical Design Systems
+          </p>
         </div>
 
-        <p
-          style={{
-            marginTop: '20px',
-            textAlign: 'center',
-            fontSize: '12px',
-            color: 'var(--text-tertiary)',
-          }}
-        >
-          Auth placeholder — no credentials required
-        </p>
+        {/* Login Card */}
+        <Card className="shadow-xs">
+          <CardHeader className="space-y-1 pb-4">
+            <CardTitle className="text-base font-semibold">Sign in to workspace</CardTitle>
+            <CardDescription className="text-xs">
+              Authentication is stubbed for development. Continue to dashboard directly.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="email">Workspace Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value="dev@designsystem.internal"
+                disabled
+                className="bg-[var(--surface-secondary)] text-[var(--text-secondary)] cursor-not-allowed"
+              />
+            </div>
+
+            <Button asChild size="lg" className="w-full gap-2">
+              <Link href="/dashboard">
+                <span>Enter Workspace</span>
+                <ArrowRight size={14} />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Development Mode Notice */}
+        <div className="flex items-center justify-center gap-2 text-center text-xs text-[var(--text-tertiary)]">
+          <ShieldCheck size={14} className="text-emerald-500" />
+          <span>Local Developer Session Active (DEV_USER_ID)</span>
+        </div>
       </div>
     </div>
   )
 }
-

@@ -27,7 +27,7 @@ export function Topbar() {
   const breadcrumbs = getBreadcrumbs(pathname)
 
   return (
-    <header className="flex h-16 flex-shrink-0 items-center justify-between border-b border-[var(--border-default)] bg-[var(--surface-primary)] px-6 select-none">
+    <header className="flex h-16 flex-shrink-0 shrink-0 min-w-0 items-center justify-between border-b border-[var(--border-default)] bg-[var(--surface-primary)] px-6 select-none">
       {/* Breadcrumbs */}
       <nav className="flex items-center gap-1.5 text-xs text-[var(--text-tertiary)]">
         <Link

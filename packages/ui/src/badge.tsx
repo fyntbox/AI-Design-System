@@ -10,7 +10,7 @@ export const badgeVariants = cva(
         default:
           'bg-[var(--surface-tertiary)] text-[var(--text-primary)] border border-[var(--border-default)]',
         primary:
-          'bg-[var(--action-primary)] text-[var(--action-primary-foreground)]',
+          'bg-[#121212] text-white',
         secondary:
           'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-default)]',
         outline:

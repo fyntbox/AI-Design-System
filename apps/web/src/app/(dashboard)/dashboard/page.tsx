@@ -72,8 +72,8 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <Button asChild size="md" className="gap-2 self-start sm:self-auto shadow-xs">
-          <Link href="/projects/new">
+        <Button asChild size="md" className="gap-2 self-start sm:self-auto shadow-xs text-white">
+          <Link href="/projects/new" className="text-white">
             <PlusCircle size={15} />
             <span>New Design System</span>
           </Link>

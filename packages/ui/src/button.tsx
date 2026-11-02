@@ -9,7 +9,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-[var(--action-primary)] text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)]',
+          'bg-[#121212] text-white hover:bg-[#262626] [&_*]:text-white shadow-xs',
         secondary:
           'bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:bg-[var(--surface-tertiary)] border border-[var(--border-default)]',
         outline:
@@ -17,11 +17,11 @@ export const buttonVariants = cva(
         ghost:
           'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]',
         danger:
-          'bg-red-600 text-white hover:bg-red-700',
+          'bg-red-600 text-white hover:bg-red-700 [&_*]:text-white',
       },
       size: {
         sm: 'h-8 px-3 text-xs',
-        md: 'h-9 px-4 text-sm',
+        md: 'h-9 px-4 text-xs font-medium',
         lg: 'h-10 px-5 text-sm',
         icon: 'h-9 w-9 p-0',
       },

@@ -89,7 +89,7 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
                 href={href as any}
                 className={`group flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium transition-all ${
                   active
-                    ? 'bg-[var(--action-primary)] text-white shadow-xs'
+                    ? 'bg-[#121212] text-white shadow-xs [&_*]:text-white'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -131,11 +131,11 @@ export function Sidebar() {
   const isNewProject = projectId === 'new'
 
   return (
-    <aside className="flex h-full w-64 flex-shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--surface-primary)] select-none">
+    <aside className="flex h-full w-64 min-w-[256px] max-w-[256px] flex-shrink-0 shrink-0 flex-col border-r border-[var(--border-default)] bg-[var(--surface-primary)] select-none">
       {/* Brand Header */}
       <div className="flex h-16 items-center justify-between border-b border-[var(--border-default)] px-4">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[var(--action-primary)] text-white shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[#121212] text-white shadow-xs">
             <Layers size={16} />
           </div>
           <div className="flex flex-col">
@@ -155,7 +155,7 @@ export function Sidebar() {
           href="/projects/new"
           className={`flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-semibold transition-all ${
             pathname === '/projects/new'
-              ? 'bg-[var(--action-primary)] text-white'
+              ? 'bg-[#121212] text-white [&_*]:text-white'
               : 'border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-tertiary)]'
           }`}
         >
@@ -173,9 +173,9 @@ export function Sidebar() {
       </nav>
 
       {/* User Footer with ample bottom padding to clear dev badges */}
-      <div className="border-t border-[var(--border-default)] p-3 pb-8">
+      <div className="border-t border-[var(--border-default)] p-3 pb-12">
         <div className="flex items-center gap-3 rounded-[var(--radius-md)] p-2 hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--action-primary)] text-xs font-bold text-white shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#121212] text-xs font-bold text-white shadow-xs">
             D
           </div>
           <div className="flex flex-1 flex-col min-w-0">

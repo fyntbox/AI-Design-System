@@ -12,7 +12,9 @@
   },
   "dependencies": {
     "@ds-os/ai-model-router": "workspace:*",
+    "@ds-os/ai-prompts": "workspace:*",
     "@ds-os/design-core": "workspace:*",
+    "@ds-os/design-tokens": "workspace:*",
     "@ds-os/design-validators": "workspace:*",
     "@ds-os/shared": "workspace:*",
     "zod": "^3.23.8"

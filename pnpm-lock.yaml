@@ -109,12 +109,24 @@ importers:
 
   apps/web:
     dependencies:
+      '@ds-os/ai-engine':
+        specifier: workspace:*
+        version: link:../../packages/ai-engine
+      '@ds-os/ai-model-router':
+        specifier: workspace:*
+        version: link:../../packages/ai-model-router
       '@ds-os/database':
         specifier: workspace:*
         version: link:../../packages/database
       '@ds-os/design-core':
         specifier: workspace:*
         version: link:../../packages/design-core
+      '@ds-os/design-tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-tokens
+      '@ds-os/design-validators':
+        specifier: workspace:*
+        version: link:../../packages/design-validators
       '@ds-os/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -264,9 +276,15 @@ importers:
       '@ds-os/ai-model-router':
         specifier: workspace:*
         version: link:../ai-model-router
+      '@ds-os/ai-prompts':
+        specifier: workspace:*
+        version: link:../ai-prompts
       '@ds-os/design-core':
         specifier: workspace:*
         version: link:../design-core
+      '@ds-os/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
       '@ds-os/design-validators':
         specifier: workspace:*
         version: link:../design-validators
@@ -301,6 +319,9 @@ importers:
       '@ds-os/design-core':
         specifier: workspace:*
         version: link:../design-core
+      zod:
+        specifier: ^3.23.8
+        version: 3.23.8
     devDependencies:
       '@ds-os/config-typescript':
         specifier: workspace:*

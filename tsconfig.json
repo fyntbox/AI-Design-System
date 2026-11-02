@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "baseUrl": ".",
+    "paths": {
+      "@ds-os/design-core": ["./packages/design-core/src/index.ts"],
+      "@ds-os/design-tokens": ["./packages/design-tokens/src/index.ts"],
+      "@ds-os/design-validators": ["./packages/design-validators/src/index.ts"],
+      "@ds-os/ai-model-router": ["./packages/ai-model-router/src/index.ts"],
+      "@ds-os/ai-prompts": ["./packages/ai-prompts/src/index.ts"],
+      "@ds-os/ai-engine": ["./packages/ai-engine/src/index.ts"],
+      "@ds-os/shared": ["./packages/shared/src/index.ts"],
+      "@ds-os/ui": ["./packages/ui/src/index.ts"]
+    }
+  }
+}

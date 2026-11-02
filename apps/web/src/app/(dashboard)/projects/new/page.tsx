@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   Sparkles,
   ArrowRight,
@@ -14,6 +15,8 @@ import {
   Globe,
   Image as ImageIcon,
   FileCode2,
+  AlertCircle,
+  Loader2,
 } from 'lucide-react'
 import {
   Button,
@@ -60,13 +63,31 @@ const PRESETS = [
   },
 ]
 
+const PIPELINE_STAGES = [
+  { id: 'intent_analysis', label: 'Intent Analysis', model: 'GLM 5.3 Flash' },
+  { id: 'brand_strategy', label: 'Brand Architecture', model: 'Kimi k2.6' },
+  { id: 'color_generation', label: '11-Step Color Scales', model: 'Kimi k2.6' },
+  { id: 'typography_generation', label: 'Typography Hierarchy', model: 'Kimi k2.6' },
+  { id: 'deterministic_scales', label: '4px Spacing & Grid', model: 'Deterministic TS' },
+  { id: 'theme_mapping', label: 'Dual Theme Inversion', model: 'Kimi k2.6' },
+  { id: 'contrast_verification', label: 'WCAG AA/AAA Audit', model: 'Deterministic TS' },
+  { id: 'canonical_assembly', label: 'Canonical Assembly', model: 'Design Core' },
+]
+
 export default function NewProjectPage() {
+  const router = useRouter()
   const [name, setName] = useState('Apex Design System')
   const [description, setDescription] = useState(PRESETS[0]?.prompt ?? '')
   const [selectedPreset, setSelectedPreset] = useState('minimalist')
   const [framework, setFramework] = useState('react-tailwind')
   const [colorMode, setColorMode] = useState('dual')
+
+  // Generation state
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [currentStage, setCurrentStage] = useState('')
+  const [progress, setProgress] = useState(0)
+  const [statusMessage, setStatusMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
 
   const handlePresetClick = (preset: (typeof PRESETS)[0]) => {
     setSelectedPreset(preset.id)
@@ -77,14 +98,67 @@ export default function NewProjectPage() {
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    // Simulates project creation trigger (Phase 4 AI engine queue)
-    setTimeout(() => {
+    setErrorMessage('')
+    setProgress(10)
+    setCurrentStage('intent_analysis')
+    setStatusMessage('Initiating OpenRouter AI orchestrator...')
+
+    try {
+      // Simulate real-time progress steps for UI responsiveness
+      const stepTimer1 = setTimeout(() => {
+        setProgress(30)
+        setCurrentStage('brand_strategy')
+        setStatusMessage('Synthesizing brand architecture & color harmonies...')
+      }, 700)
+
+      const stepTimer2 = setTimeout(() => {
+        setProgress(60)
+        setCurrentStage('color_generation')
+        setStatusMessage('Generating 11-step primitive scales & semantic mappings...')
+      }, 1500)
+
+      const stepTimer3 = setTimeout(() => {
+        setProgress(85)
+        setCurrentStage('contrast_verification')
+        setStatusMessage('Auditing WCAG 2.1 AA/AAA contrast ratios...')
+      }, 2300)
+
+      const response = await fetch('/api/v1/generations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectName: name,
+          description,
+          framework,
+          platform: 'web',
+        }),
+      })
+
+      clearTimeout(stepTimer1)
+      clearTimeout(stepTimer2)
+      clearTimeout(stepTimer3)
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || 'Generation failed')
+      }
+
+      const data = await response.json()
+      setProgress(100)
+      setCurrentStage('canonical_assembly')
+      setStatusMessage('Design system generated and persisted! Redirecting...')
+
+      setTimeout(() => {
+        router.push(`/projects/${data.projectId || 'proj-1'}` as any)
+      }, 800)
+    } catch (err: any) {
+      console.error('Generation submission failed:', err)
+      setErrorMessage(err.message || 'Generation failed. Please try again.')
       setIsSubmitting(false)
-      window.location.href = '/dashboard'
-    }, 1200)
+    }
   }
 
   return (
@@ -102,6 +176,65 @@ export default function NewProjectPage() {
           Define your product vision. OpenRouter AI transforms your prompt into canonical design tokens, themes, and production-ready components.
         </p>
       </div>
+
+      {/* Live Generation Progress Overlay / Modal */}
+      {isSubmitting && (
+        <Card className="mb-8 border-[var(--action-primary)] bg-[var(--surface-primary)] p-6 shadow-md">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--action-primary)] text-white">
+                  <Loader2 size={18} className="animate-spin" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Generating Canonical Design System
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)]">{statusMessage}</p>
+                </div>
+              </div>
+              <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
+                {progress}%
+              </span>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-tertiary)]">
+              <div
+                className="h-full bg-[var(--action-primary)] transition-all duration-500 ease-out"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+
+            {/* Stage Badges */}
+            <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-4">
+              {PIPELINE_STAGES.map((stg) => {
+                const isCurrent = currentStage === stg.id
+                return (
+                  <div
+                    key={stg.id}
+                    className={`rounded-[var(--radius-sm)] border p-2 text-xs transition-colors ${
+                      isCurrent
+                        ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-default)] text-[var(--text-tertiary)]'
+                    }`}
+                  >
+                    <p className="truncate">{stg.label}</p>
+                    <p className="text-[10px] text-[var(--text-tertiary)]">{stg.model}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {errorMessage && (
+        <div className="mb-6 flex items-center gap-2.5 rounded-[var(--radius-md)] border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+          <AlertCircle size={16} className="flex-shrink-0" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Main Creation Form (2 columns on desktop) */}
@@ -126,6 +259,7 @@ export default function NewProjectPage() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Acme Design System"
                     required
+                    disabled={isSubmitting}
                   />
                 </div>
 
@@ -136,6 +270,7 @@ export default function NewProjectPage() {
                       id="framework"
                       value={framework}
                       onChange={(e) => setFramework(e.target.value)}
+                      disabled={isSubmitting}
                     >
                       <option value="react-tailwind">React 19 + Tailwind CSS v4</option>
                       <option value="nextjs">Next.js App Router</option>
@@ -150,6 +285,7 @@ export default function NewProjectPage() {
                       id="color-mode"
                       value={colorMode}
                       onChange={(e) => setColorMode(e.target.value)}
+                      disabled={isSubmitting}
                     >
                       <option value="dual">Dual Light & Dark (Auto-paired)</option>
                       <option value="light">Light Theme Only</option>
@@ -187,6 +323,7 @@ export default function NewProjectPage() {
                         key={preset.id}
                         type="button"
                         onClick={() => handlePresetClick(preset)}
+                        disabled={isSubmitting}
                         className={`flex flex-col items-start rounded-[var(--radius-md)] border p-3 text-left transition-all cursor-pointer ${
                           selectedPreset === preset.id
                             ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] ring-1 ring-[var(--action-primary)]'
@@ -224,6 +361,7 @@ export default function NewProjectPage() {
                     }}
                     placeholder="Describe your product vibe, target user, primary brand colors, typography mood, and component requirements..."
                     required
+                    disabled={isSubmitting}
                   />
                 </div>
               </CardContent>
@@ -243,7 +381,7 @@ export default function NewProjectPage() {
               >
                 {isSubmitting ? (
                   <>
-                    <span className="h-4 w-4 rounded-full border-2 border-white/20 border-t-white animate-spin"></span>
+                    <Loader2 size={16} className="animate-spin" />
                     <span>Orchestrating AI...</span>
                   </>
                 ) : (

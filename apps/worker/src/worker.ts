@@ -4,7 +4,7 @@ import { processGenerationJob, type GenerationJobPayload } from './processors/ge
 const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379'
 const queueName = 'generation-jobs'
 
-console.log(`[Worker] Connecting to Redis at ${redisUrl}...`)
+console.log(`[Worker] Initializing queue listener for "${queueName}" at ${redisUrl}...`)
 
 export const generationWorker = new Worker(
   queueName,
@@ -16,6 +16,7 @@ export const generationWorker = new Worker(
   {
     connection: {
       url: redisUrl,
+      maxRetriesPerRequest: null,
     },
     concurrency: 2,
   }
@@ -29,4 +30,9 @@ generationWorker.on('failed', (job, err) => {
   console.error(`[Worker] Job ${job?.id} failed:`, err.message)
 })
 
-console.log(`[Worker] Listening on queue "${queueName}"...`)
+generationWorker.on('error', (err) => {
+  // Gracefully log Redis connection errors when Redis is not running locally
+  console.warn(`[Worker] Queue connection note: ${err.message}`)
+})
+
+console.log(`[Worker] Listening on queue "${queueName}" (Ready for BullMQ jobs)...`)

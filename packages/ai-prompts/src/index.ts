@@ -1,3 +1,10 @@
-// Versioned AI prompts — implemented in Phase 3
-
 export const PROMPT_VERSION = '1.0.0'
+
+export * from './intent.prompt'
+export * from './brand.prompt'
+export * from './color.prompt'
+export * from './typography.prompt'
+export * from './theme.prompt'
+export * from './component.prompt'
+export * from './motion.prompt'
+export * from './validator.prompt'

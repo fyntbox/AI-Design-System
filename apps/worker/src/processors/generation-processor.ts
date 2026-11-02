@@ -111,10 +111,10 @@ export async function processGenerationJob(payload: GenerationJobPayload): Promi
               designSystemId: designSystem.id,
               name: comp.name,
               category: comp.category,
-              specification: comp as unknown as Record<string, unknown>,
+              specification: comp as any,
             },
             update: {
-              specification: comp as unknown as Record<string, unknown>,
+              specification: comp as any,
             },
           })
         }
@@ -125,9 +125,9 @@ export async function processGenerationJob(payload: GenerationJobPayload): Promi
         where: { id: jobId },
         data: {
           status: JobStatus.COMPLETED,
-          output: spec as unknown as Record<string, unknown>,
+          output: spec as any,
           model: response.model,
-          usage: response.usage as unknown as Record<string, unknown>,
+          usage: response.usage as any,
           completedAt: new Date(),
         },
       })

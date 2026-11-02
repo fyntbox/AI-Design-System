@@ -76,10 +76,13 @@ export function rgbToHsl({ r, g, b }: RgbColor): HslColor {
  * https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
  */
 export function getRelativeLuminance({ r, g, b }: RgbColor): number {
-  const [sR, sG, sB] = [r, g, b].map((val) => {
+  const transform = (val: number) => {
     const c = val / 255
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
-  })
+  }
+  const sR = transform(r)
+  const sG = transform(g)
+  const sB = transform(b)
   return 0.2126 * sR + 0.7152 * sG + 0.0722 * sB
 }
 

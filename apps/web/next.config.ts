@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     '@ds-os/shared',
     '@ds-os/design-core',
     '@ds-os/design-tokens',
+    '@ds-os/design-validators',
+    '@ds-os/ai-model-router',
+    '@ds-os/ai-prompts',
+    '@ds-os/ai-engine',
     '@ds-os/database',
   ],
 
@@ -29,6 +33,13 @@ const nextConfig: NextConfig = {
         ],
       },
     ]
+  },
+
+  // Fix for Node 24 WasmHash on Windows
+  webpack: (config) => {
+    config.output = config.output || {}
+    config.output.hashFunction = 'sha256'
+    return config
   },
 }
 

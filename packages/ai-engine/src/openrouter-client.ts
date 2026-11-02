@@ -32,22 +32,29 @@ export interface OpenRouterCallOptions<T> {
 }
 
 export class OpenRouterClient {
-  private apiKey: string
   private baseUrl: string
   private siteUrl: string
   private appName: string
 
   constructor() {
-    this.apiKey = process.env.OPENROUTER_API_KEY || ''
     this.baseUrl = process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1'
     this.siteUrl = process.env.OPENROUTER_SITE_URL || 'http://localhost:3000'
     this.appName = process.env.OPENROUTER_APP_NAME || 'Design System OS'
   }
 
+  get apiKey(): string {
+    return process.env.OPENROUTER_API_KEY || ''
+  }
+
+  isConfigured(): boolean {
+    const key = this.apiKey.trim()
+    return Boolean(key && key !== 'your_openrouter_api_key' && key !== 'dummy' && key.length > 8)
+  }
+
   private ensureApiKey(): void {
-    if (!this.apiKey || this.apiKey === 'your_openrouter_api_key' || this.apiKey === 'dummy') {
+    if (!this.isConfigured()) {
       throw new AppError(
-        'OPENROUTER_API_KEY is missing or invalid in server environment',
+        'OPENROUTER_API_KEY is missing or invalid in server environment. Please set OPENROUTER_API_KEY in .env',
         'AUTH_MISSING_API_KEY',
         500
       )
@@ -104,7 +111,7 @@ export class OpenRouterClient {
           )
         }
 
-        const json = await response.json()
+        const json = (await response.json()) as any
         const rawText = json.choices?.[0]?.message?.content ?? ''
         const usage: OpenRouterUsage = {
           promptTokens: json.usage?.prompt_tokens ?? 0,
@@ -146,9 +153,7 @@ export class OpenRouterClient {
       } catch (err: unknown) {
         lastError = err instanceof Error ? err : new Error(String(err))
 
-        // Don't retry client-side schema validation failures without feedback loop
         if (err instanceof AppError && err.code === 'AI_VALIDATION_ERROR') {
-          // If we have retries left, append feedback to messages
           if (attempt < maxRetries) {
             options.messages.push({
               role: 'user',
@@ -159,7 +164,6 @@ export class OpenRouterClient {
         }
 
         if (attempt < maxRetries) {
-          // Exponential backoff
           const delay = Math.pow(2, attempt) * 1000
           await new Promise((resolve) => setTimeout(resolve, delay))
           continue
@@ -208,4 +212,3 @@ export class OpenRouterClient {
 }
 
 export const openRouterClient = new OpenRouterClient()
-

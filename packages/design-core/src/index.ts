@@ -16,6 +16,7 @@ export * from './utilities/color-utils'
 export * from './utilities/naming-utils'
 export * from './utilities/token-resolver'
 export * from './utilities/canonical-components'
+export * from './utilities/version-diff'
 export {
   CANONICAL_COMPONENTS,
   findCanonicalComponent,

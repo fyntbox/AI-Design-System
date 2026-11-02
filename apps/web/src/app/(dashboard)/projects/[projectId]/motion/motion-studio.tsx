@@ -17,6 +17,8 @@ import {
   RefreshCw,
   Eye,
   Zap,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import {
   Button,
@@ -47,6 +49,9 @@ export function MotionStudio({ projectId, initialMotion }: MotionStudioProps) {
   const [selectedSpecName, setSelectedSpecName] = useState<string>(
     initialMotion.specifications?.[0]?.name ?? 'button-hover-scale'
   )
+
+  // Dual theme preview mode: 'light' | 'dark'
+  const [previewTheme, setPreviewTheme] = useState<'light' | 'dark'>('light')
 
   // Simulation controls
   const [isPlaying, setIsPlaying] = useState(false)
@@ -317,6 +322,32 @@ export function Animated${comp}() {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Dual Theme Switcher (PRD §7.1) */}
+          <div className="flex items-center rounded-lg border border-[var(--border-default)] p-0.5 bg-[var(--surface-secondary)] text-xs">
+            <button
+              type="button"
+              onClick={() => setPreviewTheme('light')}
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${previewTheme === 'light'
+                  ? 'bg-[var(--action-primary)] text-white shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+            >
+              <Sun size={12} />
+              <span>Light</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreviewTheme('dark')}
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${previewTheme === 'dark'
+                  ? 'bg-[var(--action-primary)] text-white shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+            >
+              <Moon size={12} />
+              <span>Dark</span>
+            </button>
+          </div>
+
           {/* Reduced Motion Toggle Badge */}
           <button
             type="button"
@@ -497,7 +528,13 @@ export function Animated${comp}() {
 
             <CardContent className="p-4 space-y-4">
               {/* INTERACTIVE STAGE CANVAS */}
-              <div className="relative flex min-h-[300px] flex-col items-center justify-center rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-gradient-to-b from-[var(--surface-primary)] to-[var(--surface-secondary)] p-8">
+              <div
+                className={`relative flex min-h-[300px] flex-col items-center justify-center rounded-[var(--radius-lg)] border p-8 transition-colors ${
+                  previewTheme === 'dark'
+                    ? 'border-neutral-800 bg-neutral-950 text-neutral-100 shadow-inner'
+                    : 'border-[var(--border-default)] bg-gradient-to-b from-[var(--surface-primary)] to-[var(--surface-secondary)] text-[var(--text-primary)]'
+                }`}
+              >
                 {/* Visual Target Container */}
                 <div
                   style={dynamicTransformStyle}
@@ -509,14 +546,21 @@ export function Animated${comp}() {
                   <RenderMotionTarget
                     componentName={activeSpec.componentName || 'Button'}
                     isTriggered={isTriggered}
+                    theme={previewTheme}
                   />
                 </div>
 
                 {/* Physics State Indicators */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)] pt-2">
+                <div
+                  className={`absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono pt-2 ${
+                    previewTheme === 'dark' ? 'text-neutral-400' : 'text-[var(--text-tertiary)]'
+                  }`}
+                >
                   <span>State: {isTriggered ? 'ANIMATED / ACTIVE' : 'INITIAL'}</span>
                   <span>Duration: {tuningDuration}ms</span>
-                  <span>Reduced Motion: {simulateReducedMotion ? 'ACTIVE' : 'OFF'}</span>
+                  <span>
+                    Mode: {previewTheme.toUpperCase()} • Reduced Motion: {simulateReducedMotion ? 'ACTIVE' : 'OFF'}
+                  </span>
                 </div>
               </div>
 
@@ -781,82 +825,161 @@ export function Animated${comp}() {
 
 /**
  * Visual Mock Representation for Active Motion Target
+ * Fully Theme-Based with AAA contrast for both Light and Dark modes
  */
 function RenderMotionTarget({
   componentName,
   isTriggered,
+  theme = 'light',
 }: {
   componentName: string
   isTriggered: boolean
+  theme?: 'light' | 'dark'
 }) {
+  const isDark = theme === 'dark'
+
   switch (componentName) {
     case 'Dialog':
-      return (
-        <div className="w-64 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-5 shadow-lg space-y-3">
+      return isDark ? (
+        <div className="w-68 rounded-[var(--radius-lg)] border border-neutral-700 bg-neutral-900 p-5 shadow-2xl space-y-3 text-neutral-100">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-xs">Confirm Action</span>
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="font-bold text-xs text-white">Confirm Action</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
           </div>
-          <p className="text-[11px] text-neutral-500">
+          <p className="text-[11px] text-neutral-400 leading-relaxed">
             Modal reveal spring micro-interaction with realistic mass and deceleration.
           </p>
           <div className="flex justify-end gap-2 pt-2">
-            <span className="px-2.5 py-1 text-[11px] rounded bg-neutral-100 dark:bg-neutral-800 font-medium">Cancel</span>
-            <span className="px-2.5 py-1 text-[11px] rounded bg-neutral-900 text-white font-medium">Confirm</span>
+            <span className="px-2.5 py-1 text-[11px] rounded bg-neutral-800 text-neutral-300 border border-neutral-700 font-medium cursor-pointer">
+              Cancel
+            </span>
+            <span className="px-3 py-1 text-[11px] rounded bg-white text-neutral-900 font-semibold shadow-xs cursor-pointer">
+              Confirm
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="w-68 rounded-[var(--radius-lg)] border border-slate-200 bg-white p-5 shadow-xl space-y-3 text-slate-900">
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-xs text-slate-900">Confirm Action</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          </div>
+          <p className="text-[11px] text-slate-600 leading-relaxed">
+            Modal reveal spring micro-interaction with realistic mass and deceleration.
+          </p>
+          <div className="flex justify-end gap-2 pt-2">
+            <span className="px-2.5 py-1 text-[11px] rounded bg-slate-100 text-slate-700 border border-slate-200 font-medium cursor-pointer">
+              Cancel
+            </span>
+            <span className="px-3 py-1 text-[11px] rounded bg-[#121212] text-white font-semibold shadow-xs cursor-pointer">
+              Confirm
+            </span>
           </div>
         </div>
       )
 
     case 'Drawer':
-      return (
-        <div className="w-56 h-48 rounded-l-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 shadow-lg space-y-2">
-          <span className="font-bold text-xs block">Side Panel Drawer</span>
-          <p className="text-[10px] text-neutral-500">Smooth edge reveal animation.</p>
+      return isDark ? (
+        <div className="w-56 h-48 rounded-l-[var(--radius-lg)] border border-neutral-700 bg-neutral-900 p-4 shadow-2xl space-y-2 text-neutral-100">
+          <span className="font-bold text-xs text-white block">Side Panel Drawer</span>
+          <p className="text-[10px] text-neutral-400 leading-relaxed">Smooth edge reveal animation.</p>
+        </div>
+      ) : (
+        <div className="w-56 h-48 rounded-l-[var(--radius-lg)] border border-slate-200 bg-white p-4 shadow-xl space-y-2 text-slate-900">
+          <span className="font-bold text-xs text-slate-900 block">Side Panel Drawer</span>
+          <p className="text-[10px] text-slate-600 leading-relaxed">Smooth edge reveal animation.</p>
         </div>
       )
 
     case 'Card':
-      return (
-        <div className="w-60 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 shadow-sm space-y-2">
-          <span className="font-semibold text-xs block">Hover Lift Card</span>
-          <p className="text-[11px] text-neutral-500">Subtle elevation change and shadow scaling.</p>
+      return isDark ? (
+        <div className="w-64 rounded-[var(--radius-lg)] border border-neutral-700 bg-neutral-900 p-5 shadow-xl space-y-2 text-neutral-100">
+          <span className="font-semibold text-xs text-white block">Hover Lift Card</span>
+          <p className="text-[11px] text-neutral-400 leading-relaxed">
+            Subtle elevation change and shadow scaling.
+          </p>
+        </div>
+      ) : (
+        <div className="w-64 rounded-[var(--radius-lg)] border border-slate-200 bg-white p-5 shadow-lg space-y-2 text-slate-900">
+          <span className="font-semibold text-xs text-slate-900 block">Hover Lift Card</span>
+          <p className="text-[11px] text-slate-600 leading-relaxed">
+            Subtle elevation change and shadow scaling.
+          </p>
         </div>
       )
 
     case 'Tooltip':
-      return (
-        <div className="rounded-md border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-white shadow-md">
+      return isDark ? (
+        <div className="rounded-[var(--radius-md)] border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-xs text-white shadow-xl font-medium">
+          <span>Tooltip pop & fade</span>
+        </div>
+      ) : (
+        <div className="rounded-[var(--radius-md)] border border-neutral-800 bg-[#121212] px-3 py-1.5 text-xs text-white shadow-lg font-medium">
           <span>Tooltip pop & fade</span>
         </div>
       )
 
     case 'Switch':
-      return (
-        <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full bg-neutral-900 transition-colors p-0.5">
+      return isDark ? (
+        <div
+          className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors p-0.5 cursor-pointer ${
+            isTriggered ? 'bg-white' : 'bg-neutral-800 border border-neutral-700'
+          }`}
+        >
           <span
-            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-200 ${isTriggered ? 'translate-x-5' : 'translate-x-0'
-              }`}
+            className={`inline-block h-5 w-5 transform rounded-full shadow-md transition-transform duration-200 ${
+              isTriggered ? 'translate-x-5 bg-neutral-900' : 'translate-x-0 bg-neutral-400'
+            }`}
+          />
+        </div>
+      ) : (
+        <div
+          className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors p-0.5 cursor-pointer ${
+            isTriggered ? 'bg-[#121212]' : 'bg-slate-200 border border-slate-300'
+          }`}
+        >
+          <span
+            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-200 ${
+              isTriggered ? 'translate-x-5' : 'translate-x-0'
+            }`}
           />
         </div>
       )
 
     case 'Toast':
-      return (
-        <div className="flex items-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-2.5 text-xs shadow-md">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          <span className="font-medium">Changes saved successfully</span>
+      return isDark ? (
+        <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-xs shadow-2xl text-neutral-100">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
+          <span className="font-semibold text-white">Changes saved successfully</span>
+        </div>
+      ) : (
+        <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-slate-200 bg-white px-4 py-2.5 text-xs shadow-lg text-slate-900">
+          <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+          <span className="font-semibold text-slate-900">Changes saved successfully</span>
         </div>
       )
 
     case 'Accordion':
-      return (
-        <div className="w-64 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 space-y-2">
+      return isDark ? (
+        <div className="w-68 rounded-[var(--radius-md)] border border-neutral-700 bg-neutral-900 p-3.5 space-y-2 text-neutral-100 shadow-xl">
           <div className="flex items-center justify-between font-medium text-xs">
-            <span>Accordion Panel</span>
-            <span className="text-[10px] text-neutral-400">Expand</span>
+            <span className="text-white font-semibold">Accordion Panel</span>
+            <span className="text-[10px] text-neutral-400 font-mono">Expand</span>
           </div>
           {isTriggered && (
-            <p className="text-[11px] text-neutral-500 pt-2">
+            <p className="text-[11px] text-neutral-400 pt-2 border-t border-neutral-800 leading-relaxed">
+              Expanded disclosure body text animated smoothly.
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="w-68 rounded-[var(--radius-md)] border border-slate-200 bg-white p-3.5 space-y-2 text-slate-900 shadow-sm">
+          <div className="flex items-center justify-between font-medium text-xs">
+            <span className="text-slate-900 font-semibold">Accordion Panel</span>
+            <span className="text-[10px] text-slate-500 font-mono">Expand</span>
+          </div>
+          {isTriggered && (
+            <p className="text-[11px] text-slate-600 pt-2 border-t border-slate-100 leading-relaxed">
               Expanded disclosure body text animated smoothly.
             </p>
           )}
@@ -864,8 +987,12 @@ function RenderMotionTarget({
       )
 
     default: // Button
-      return (
-        <div className="inline-flex items-center justify-center rounded-lg bg-[#121212] dark:bg-white text-white dark:text-neutral-900 px-5 py-2.5 text-sm font-medium shadow-sm">
+      return isDark ? (
+        <div className="inline-flex items-center justify-center rounded-[var(--radius-md)] bg-white text-neutral-900 px-5 py-2.5 text-sm font-semibold shadow-lg hover:bg-neutral-100 transition-colors cursor-pointer">
+          <span>Interactive Button</span>
+        </div>
+      ) : (
+        <div className="inline-flex items-center justify-center rounded-[var(--radius-md)] bg-[#121212] text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-[#262626] transition-colors cursor-pointer">
           <span>Interactive Button</span>
         </div>
       )

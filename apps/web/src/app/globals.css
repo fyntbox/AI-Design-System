@@ -26,10 +26,12 @@
   --color-action-primary-hover: #1f2937;
   --color-action-primary-foreground: #ffffff;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
 }
 
 /* ============================================================
@@ -57,10 +59,12 @@
   --accent-primary: var(--action-primary);
   --text-on-accent: var(--action-primary-foreground);
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
 
   --font-size-xs: 12px;
   --font-size-sm: 14px;
@@ -127,13 +131,35 @@ button {
 .border-\[var\(--border-default\)\] { border-color: var(--border-default); }
 .border-\[var\(--border-strong\)\] { border-color: var(--border-strong); }
 
-.rounded-\[var\(--radius-sm\)\] { border-radius: var(--radius-sm); }
-.rounded-\[var\(--radius-md\)\] { border-radius: var(--radius-md); }
-.rounded-\[var\(--radius-lg\)\] { border-radius: var(--radius-lg); }
-.rounded-\[var\(--radius-xl\)\] { border-radius: var(--radius-xl); }
+.rounded-\[var\(--radius-xs\)\] { border-radius: 2px !important; }
+.rounded-\[var\(--radius-sm\)\] { border-radius: 2px !important; }
+.rounded-\[var\(--radius-md\)\] { border-radius: 2px !important; }
+.rounded-\[var\(--radius-lg\)\] { border-radius: 2px !important; }
+.rounded-\[var\(--radius-xl\)\] { border-radius: 2px !important; }
+.rounded-\[var\(--radius-2xl\)\] { border-radius: 2px !important; }
+
+/* Uniform 2px border-radius default across all cards, buttons, search, inputs */
+button,
+input,
+select,
+textarea,
+kbd,
+.rounded,
+.rounded-sm,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl {
+  border-radius: 2px !important;
+}
+
+/* Explicitly preserve circular geometry only for status indicators, avatars, and swatches */
+.rounded-full {
+  border-radius: 9999px !important;
+}
 
 /* ============================================================
-   SCROLLBAR & FOCUS
+   SCROLLBAR & FOCUS (1 Ring)
    ============================================================ */
 ::-webkit-scrollbar {
   width: 6px;
@@ -144,16 +170,17 @@ button {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-tertiary);
 }
 
-:focus-visible {
-  outline: 2px solid var(--action-primary);
-  outline-offset: 2px;
-  border-radius: 2px;
+:focus-visible,
+:active {
+  outline: 1px solid var(--action-primary) !important;
+  outline-offset: 1px !important;
+  border-radius: 2px !important;
 }
 
 ::selection {

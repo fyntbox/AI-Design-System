@@ -21,6 +21,7 @@ import {
 import {
   Button,
   Input,
+  NumberInput,
   Textarea,
   Label,
   Card,
@@ -530,11 +531,20 @@ export function Animated${comp}() {
                   </span>
                 </div>
 
-                {/* Duration Slider */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-[var(--text-secondary)]">Duration</span>
-                    <span className="font-mono font-semibold">{tuningDuration}ms</span>
+                {/* Duration Stepper & Slider */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--text-secondary)] font-medium">Duration</span>
+                    <NumberInput
+                      value={tuningDuration}
+                      onChange={(val) => setTuningDuration(Number(String(val).replace(/\D/g, '')) || 50)}
+                      min={50}
+                      max={800}
+                      step={10}
+                      unit="ms"
+                      size="sm"
+                      className="w-24"
+                    />
                   </div>
                   <input
                     type="range"
@@ -547,11 +557,19 @@ export function Animated${comp}() {
                   />
                 </div>
 
-                {/* Stiffness Slider */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-[var(--text-secondary)]">Spring Stiffness</span>
-                    <span className="font-mono font-semibold">{tuningStiffness}</span>
+                {/* Stiffness Stepper & Slider */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--text-secondary)] font-medium">Spring Stiffness</span>
+                    <NumberInput
+                      value={tuningStiffness}
+                      onChange={(val) => setTuningStiffness(Number(String(val).replace(/\D/g, '')) || 50)}
+                      min={50}
+                      max={450}
+                      step={5}
+                      size="sm"
+                      className="w-20"
+                    />
                   </div>
                   <input
                     type="range"
@@ -564,11 +582,19 @@ export function Animated${comp}() {
                   />
                 </div>
 
-                {/* Damping Slider */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-[var(--text-secondary)]">Spring Damping</span>
-                    <span className="font-mono font-semibold">{tuningDamping}</span>
+                {/* Damping Stepper & Slider */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[var(--text-secondary)] font-medium">Spring Damping</span>
+                    <NumberInput
+                      value={tuningDamping}
+                      onChange={(val) => setTuningDamping(Number(String(val).replace(/\D/g, '')) || 5)}
+                      min={5}
+                      max={50}
+                      step={1}
+                      size="sm"
+                      className="w-20"
+                    />
                   </div>
                   <input
                     type="range"

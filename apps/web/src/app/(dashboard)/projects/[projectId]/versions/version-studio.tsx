@@ -26,6 +26,7 @@ import type {
   VersionDiffReport,
   SyncAuditLog,
 } from '@ds-os/design-core'
+import { CustomSelect } from '@ds-os/ui'
 
 interface VersionStudioProps {
   projectId: string
@@ -374,37 +375,29 @@ export function VersionStudio({
           <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-[140px]">
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">Base:</span>
-                  <select
+                  <CustomSelect
                     value={selectedVersionA}
-                    onChange={(e) => handleCompare(e.target.value, selectedVersionB)}
-                    className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]"
-                  >
-                    {versions.map((v) => (
-                      <option key={v.version} value={v.version}>
-                        v{v.version}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => handleCompare(val, selectedVersionB)}
+                    options={versions.map((v) => ({ value: v.version, label: `v${v.version}` }))}
+                    size="sm"
+                  />
                 </div>
 
-                <ArrowRight size={14} className="text-[var(--text-tertiary)]" />
+                <ArrowRight size={14} className="text-[var(--text-tertiary)] shrink-0" />
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-[170px]">
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">Target:</span>
-                  <select
+                  <CustomSelect
                     value={selectedVersionB}
-                    onChange={(e) => handleCompare(selectedVersionA, e.target.value)}
-                    className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)]"
-                  >
-                    <option value="draft">Draft (Working Copy)</option>
-                    {versions.map((v) => (
-                      <option key={v.version} value={v.version}>
-                        v{v.version}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => handleCompare(selectedVersionA, val)}
+                    options={[
+                      { value: 'draft', label: 'Draft (Working Copy)' },
+                      ...versions.map((v) => ({ value: v.version, label: `v${v.version}` })),
+                    ]}
+                    size="sm"
+                  />
                 </div>
               </div>
 

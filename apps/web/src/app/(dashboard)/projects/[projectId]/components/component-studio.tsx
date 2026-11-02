@@ -29,6 +29,8 @@ import {
 import {
   Button,
   Input,
+  NumberInput,
+  CustomSelect,
   Textarea,
   Label,
   Card,
@@ -426,7 +428,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               </div>
             </CardHeader>
 
-            <CardContent className="p-4 space-y-4">
+            <CardContent className="p-4 space-y-4 min-w-0 overflow-hidden">
               {/* Playground Controls Bar */}
               <div className="space-y-3 rounded-[var(--radius-md)] border border-[var(--border-default)] p-3 bg-[var(--surface-secondary)] text-xs">
                 {/* Variants Switcher */}
@@ -490,17 +492,12 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                     <span className="font-semibold text-[11px]  tracking-wider text-[var(--text-secondary)]">
                       Interaction State
                     </span>
-                    <select
+                    <CustomSelect
                       value={activeState}
-                      onChange={(e) => setActiveState(e.target.value)}
-                      className="w-full rounded border border-[var(--border-default)] bg-[var(--surface-primary)] px-2 py-1 text-xs text-[var(--text-primary)] focus:outline-none"
-                    >
-                      {currentComponent.states.map((st) => (
-                        <option key={st} value={st}>
-                          {st.charAt(0).toUpperCase() + st.slice(1)}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setActiveState}
+                      options={currentComponent.states}
+                      size="sm"
+                    />
                   </div>
                 </div>
 
@@ -578,8 +575,8 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
         {/* ============================================================
             PANEL 3: Inspector, Anatomy, Dimensions, Code, AI (4 cols)
             ============================================================ */}
-        <div className="lg:col-span-4 space-y-4">
-          <Card className="border-[var(--border-default)]">
+        <div className="lg:col-span-4 min-w-0 space-y-4">
+          <Card className="border-[var(--border-default)] min-w-0 overflow-hidden">
             {/* Inspector Navigation Tabs */}
             <div className="flex bg-[var(--surface-primary)] p-1 text-xs">
               <button
@@ -634,7 +631,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               </button>
             </div>
 
-            <CardContent className="p-4 space-y-4">
+            <CardContent className="p-4 space-y-4 min-w-0 overflow-hidden">
               {/* TAB 1: ANATOMY BREAKDOWN */}
               {inspectorTab === 'anatomy' && (
                 <div className="space-y-3">
@@ -725,13 +722,14 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                       <Label htmlFor="dim-height" className="text-xs">
                         Height / Min-Height
                       </Label>
-                      <Input
+                      <NumberInput
                         id="dim-height"
                         value={editDimensions.height}
-                        onChange={(e) =>
-                          setEditDimensions({ ...editDimensions, height: e.target.value })
+                        onChange={(val) =>
+                          setEditDimensions({ ...editDimensions, height: val })
                         }
-                        className="h-8 font-mono text-xs"
+                        step={2}
+                        unit="px"
                       />
                     </div>
 
@@ -740,26 +738,28 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                         <Label htmlFor="dim-px" className="text-xs">
                           Padding X
                         </Label>
-                        <Input
+                        <NumberInput
                           id="dim-px"
                           value={editDimensions.paddingX}
-                          onChange={(e) =>
-                            setEditDimensions({ ...editDimensions, paddingX: e.target.value })
+                          onChange={(val) =>
+                            setEditDimensions({ ...editDimensions, paddingX: val })
                           }
-                          className="h-8 font-mono text-xs"
+                          step={2}
+                          unit="px"
                         />
                       </div>
                       <div className="space-y-1">
                         <Label htmlFor="dim-py" className="text-xs">
                           Padding Y
                         </Label>
-                        <Input
+                        <NumberInput
                           id="dim-py"
                           value={editDimensions.paddingY}
-                          onChange={(e) =>
-                            setEditDimensions({ ...editDimensions, paddingY: e.target.value })
+                          onChange={(val) =>
+                            setEditDimensions({ ...editDimensions, paddingY: val })
                           }
-                          className="h-8 font-mono text-xs"
+                          step={2}
+                          unit="px"
                         />
                       </div>
                     </div>
@@ -769,26 +769,28 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                         <Label htmlFor="dim-radius" className="text-xs">
                           Border Radius
                         </Label>
-                        <Input
+                        <NumberInput
                           id="dim-radius"
                           value={editDimensions.borderRadius}
-                          onChange={(e) =>
-                            setEditDimensions({ ...editDimensions, borderRadius: e.target.value })
+                          onChange={(val) =>
+                            setEditDimensions({ ...editDimensions, borderRadius: val })
                           }
-                          className="h-8 font-mono text-xs"
+                          step={1}
+                          unit="px"
                         />
                       </div>
                       <div className="space-y-1">
                         <Label htmlFor="dim-fs" className="text-xs">
                           Font Size
                         </Label>
-                        <Input
+                        <NumberInput
                           id="dim-fs"
                           value={editDimensions.fontSize}
-                          onChange={(e) =>
-                            setEditDimensions({ ...editDimensions, fontSize: e.target.value })
+                          onChange={(val) =>
+                            setEditDimensions({ ...editDimensions, fontSize: val })
                           }
-                          className="h-8 font-mono text-xs"
+                          step={1}
+                          unit="px"
                         />
                       </div>
                     </div>
@@ -857,7 +859,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
 
               {/* TAB 4: CODE OUTPUT */}
               {inspectorTab === 'code' && (
-                <div className="space-y-3">
+                <div className="space-y-3 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
                       Production React Code
@@ -883,9 +885,9 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                     </Button>
                   </div>
 
-                  <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-neutral-900 p-3 text-[11px] font-mono text-neutral-100 overflow-x-auto max-h-[300px]">
-                    <pre>
-                      <code>
+                  <div className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-neutral-900 p-3 text-[11px] font-mono text-neutral-100 overflow-x-auto max-w-full max-h-[300px]">
+                    <pre className="overflow-x-auto whitespace-pre font-mono block w-full">
+                      <code className="block whitespace-pre">
                         {currentComponent.codeOutput?.react ||
                           `export function ${currentComponent.name}({ variant = 'primary', size = 'md', ...props }) {\n  return <div className="${currentComponent.codeOutput?.tailwind || ''}" {...props} />;\n}`}
                       </code>
@@ -893,13 +895,13 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                   </div>
 
                   {currentComponent.codeOutput?.types && (
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <span className="text-[10px]  font-semibold text-[var(--text-tertiary)]">
                         TypeScript Interface
                       </span>
-                      <div className="rounded border border-[var(--border-default)] bg-neutral-900 p-2 text-[10px] font-mono text-neutral-200">
-                        <pre>
-                          <code>{currentComponent.codeOutput.types}</code>
+                      <div className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-neutral-900 p-2.5 text-[10px] font-mono text-neutral-200 overflow-x-auto max-w-full">
+                        <pre className="overflow-x-auto whitespace-pre font-mono block w-full">
+                          <code className="block whitespace-pre">{currentComponent.codeOutput.types}</code>
                         </pre>
                       </div>
                     </div>

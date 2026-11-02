@@ -170,9 +170,9 @@ export function Sidebar() {
       </nav>
 
       {/* User Footer with ample bottom padding to clear dev badges */}
-      <div className="p-3 pb-12">
+      <div className="p-3 pb-16 mb-2">
         <div className="flex items-center gap-3 rounded-[var(--radius-md)] p-2 hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#121212] text-xs font-bold text-white shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#121212] text-xs font-bold text-white shadow-xs shrink-0">
             D
           </div>
           <div className="flex flex-1 flex-col min-w-0">

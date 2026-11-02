@@ -18,6 +18,7 @@
     "@ds-os/design-core": "workspace:*",
     "@ds-os/design-tokens": "workspace:*",
     "@ds-os/design-validators": "workspace:*",
+    "@ds-os/figma-adapter": "workspace:*",
     "@ds-os/shared": "workspace:*",
     "@ds-os/ui": "workspace:*",
     "@radix-ui/react-dialog": "^1.1.0",

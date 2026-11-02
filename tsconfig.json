@@ -12,6 +12,7 @@
       "@ds-os/ai-prompts": ["./packages/ai-prompts/src/index.ts"],
       "@ds-os/ai-engine": ["./packages/ai-engine/src/index.ts"],
       "@ds-os/code-generator": ["./packages/code-generator/src/index.ts"],
+      "@ds-os/figma-adapter": ["./packages/figma-adapter/src/index.ts"],
       "@ds-os/shared": ["./packages/shared/src/index.ts"],
       "@ds-os/ui": ["./packages/ui/src/index.ts"]
     }

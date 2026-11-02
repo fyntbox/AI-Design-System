@@ -13,6 +13,7 @@ export interface FigmaVariablePayload {
   collectionName: string
   resolvedType: 'COLOR' | 'FLOAT' | 'STRING'
   value: FigmaColorValue | number | string
+  valuesByMode?: Record<string, FigmaColorValue | number | string>
   description?: string
   scopes?: string[]
 }
@@ -23,7 +24,7 @@ export interface FigmaCollectionPayload {
   variables: FigmaVariablePayload[]
 }
 
-function hexToFigmaColor(hex: string): FigmaColorValue {
+export function hexToFigmaColor(hex: string): FigmaColorValue {
   const { r, g, b } = hexToRgb(hex)
   return {
     r: Math.round((r / 255) * 1000) / 1000,
@@ -32,106 +33,306 @@ function hexToFigmaColor(hex: string): FigmaColorValue {
   }
 }
 
+export function figmaColorToHex(color: FigmaColorValue): string {
+  const r = Math.round(Math.min(1, Math.max(0, color.r)) * 255)
+  const g = Math.round(Math.min(1, Math.max(0, color.g)) * 255)
+  const b = Math.round(Math.min(1, Math.max(0, color.b)) * 255)
+  const toHex = (n: number) => n.toString(16).padStart(2, '0')
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toLowerCase()
+}
+
 /**
  * Maps canonical design tokens to Figma variable collections.
- * Per PRD §11.4: Collections for Primitives, Semantic / Light, Semantic / Dark, Spacing.
+ * Per PRD §11.4: Collections for Primitives, Semantic Colors (Light/Dark), Spacing & Radius, Typography.
  */
 export function mapTokensToFigmaCollections(
   spec: DesignSystemSpecification
 ): FigmaCollectionPayload[] {
   const collections: FigmaCollectionPayload[] = []
 
-  // 1. Spacing & Radius collection
-  if (spec.foundations.spacing) {
-    const spacingVars: FigmaVariablePayload[] = []
+  // 1. Color Primitives Collection
+  if (spec.foundations.colors) {
+    const primitiveVars: FigmaVariablePayload[] = []
+    const colors = spec.foundations.colors
 
-    for (const [key, val] of Object.entries(spec.foundations.spacing.scale)) {
-      const num = parseInt(val.replace('px', ''), 10)
-      if (!isNaN(num)) {
-        spacingVars.push({
-          name: `spacing/${key}`,
-          collectionName: 'Spacing',
-          resolvedType: 'FLOAT',
-          value: num,
-          description: `Spacing step ${key}`,
-        })
-      }
-    }
-
-    for (const [key, val] of Object.entries(spec.foundations.spacing.radius)) {
-      if (val) {
-        const num = parseInt(val.replace('px', ''), 10)
-        if (!isNaN(num)) {
-          spacingVars.push({
-            name: `radius/${key}`,
-            collectionName: 'Spacing',
-            resolvedType: 'FLOAT',
-            value: num,
-            description: `Border radius ${key}`,
+    // Brand Primary scale
+    if (colors.brand?.primary && typeof colors.brand.primary === 'object') {
+      for (const [step, hex] of Object.entries(colors.brand.primary)) {
+        if (typeof hex === 'string' && hex.startsWith('#')) {
+          primitiveVars.push({
+            name: `primary/${step}`,
+            collectionName: 'Primitives',
+            resolvedType: 'COLOR',
+            value: hexToFigmaColor(hex),
+            description: `Primary brand scale step ${step}`,
           })
         }
       }
     }
 
-    collections.push({
-      name: 'Spacing & Radius',
-      modes: ['Value'],
-      variables: spacingVars,
-    })
+    // Neutral scale
+    if (colors.neutral && typeof colors.neutral === 'object') {
+      for (const [step, hex] of Object.entries(colors.neutral)) {
+        if (typeof hex === 'string' && hex.startsWith('#')) {
+          primitiveVars.push({
+            name: `neutral/${step}`,
+            collectionName: 'Primitives',
+            resolvedType: 'COLOR',
+            value: hexToFigmaColor(hex),
+            description: `Neutral scale step ${step}`,
+          })
+        }
+      }
+    }
+
+    // Status colors
+    if (colors.status) {
+      const statusGroups: Array<'success' | 'warning' | 'danger' | 'info'> = [
+        'success',
+        'warning',
+        'danger',
+        'info',
+      ]
+      for (const group of statusGroups) {
+        const val = colors.status[group]
+        if (val) {
+          const valAny: any = val
+          if (typeof valAny === 'string' && valAny.startsWith('#')) {
+            primitiveVars.push({
+              name: `status/${group}`,
+              collectionName: 'Primitives',
+              resolvedType: 'COLOR',
+              value: hexToFigmaColor(valAny),
+              description: `Status ${group} base color`,
+            })
+          } else if (typeof valAny === 'object') {
+            for (const [step, hex] of Object.entries(valAny)) {
+              if (typeof hex === 'string' && hex.startsWith('#')) {
+                primitiveVars.push({
+                  name: `status/${group}/${step}`,
+                  collectionName: 'Primitives',
+                  resolvedType: 'COLOR',
+                  value: hexToFigmaColor(hex),
+                  description: `Status ${group} step ${step}`,
+                })
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (primitiveVars.length > 0) {
+      collections.push({
+        name: 'Primitives',
+        modes: ['Value'],
+        variables: primitiveVars,
+      })
+    }
   }
 
-  // 2. Semantic Color collection with Light & Dark modes
+  // 2. Semantic Color Collection with Light & Dark modes
   if (spec.themes) {
-    const colorVars: FigmaVariablePayload[] = []
+    const semanticVars: FigmaVariablePayload[] = []
+    const light = spec.themes.light
+    const dark = spec.themes.dark
 
-    // Light theme variables
-    colorVars.push({
-      name: 'background/default',
-      collectionName: 'Semantic Colors',
-      resolvedType: 'COLOR',
-      value: hexToFigmaColor(spec.themes.light.background.default),
-      description: 'Default page background',
-    })
+    const addSemanticVar = (
+      name: string,
+      lightHex: string | undefined,
+      darkHex: string | undefined,
+      description: string
+    ) => {
+      if (!lightHex || !darkHex) return
+      const lightColor = hexToFigmaColor(lightHex)
+      const darkColor = hexToFigmaColor(darkHex)
 
-    colorVars.push({
-      name: 'text/primary',
-      collectionName: 'Semantic Colors',
-      resolvedType: 'COLOR',
-      value: hexToFigmaColor(spec.themes.light.text.primary),
-      description: 'Primary body text',
-    })
+      semanticVars.push({
+        name,
+        collectionName: 'Semantic Colors',
+        resolvedType: 'COLOR',
+        value: lightColor,
+        valuesByMode: {
+          Light: lightColor,
+          Dark: darkColor,
+        },
+        description,
+      })
+    }
 
-    colorVars.push({
-      name: 'surface/primary',
-      collectionName: 'Semantic Colors',
-      resolvedType: 'COLOR',
-      value: hexToFigmaColor(spec.themes.light.surface.primary),
-      description: 'Primary container surface',
-    })
+    // Backgrounds
+    addSemanticVar('background/default', light.background.default, dark.background.default, 'Default page background')
+    addSemanticVar('background/subtle', light.background.subtle, dark.background.subtle, 'Subtle background tint')
+    addSemanticVar('background/canvas', light.background.canvas, dark.background.canvas, 'Canvas background')
 
-    colorVars.push({
-      name: 'border/default',
-      collectionName: 'Semantic Colors',
-      resolvedType: 'COLOR',
-      value: hexToFigmaColor(spec.themes.light.border.default),
-      description: 'Default structural border',
-    })
+    // Surfaces
+    addSemanticVar('surface/primary', light.surface.primary, dark.surface.primary, 'Primary container surface')
+    addSemanticVar('surface/secondary', light.surface.secondary, dark.surface.secondary, 'Secondary surface card')
+    addSemanticVar('surface/tertiary', light.surface.tertiary, dark.surface.tertiary, 'Tertiary muted surface')
+    addSemanticVar('surface/raised', light.surface.raised, dark.surface.raised, 'Raised elevated surface')
 
-    colorVars.push({
-      name: 'action/primary',
-      collectionName: 'Semantic Colors',
-      resolvedType: 'COLOR',
-      value: hexToFigmaColor(spec.themes.light.action.primary),
-      description: 'Primary interactive action',
-    })
+    // Text
+    addSemanticVar('text/primary', light.text.primary, dark.text.primary, 'Primary body text')
+    addSemanticVar('text/secondary', light.text.secondary, dark.text.secondary, 'Secondary muted text')
+    addSemanticVar('text/tertiary', light.text.tertiary, dark.text.tertiary, 'Tertiary placeholder text')
+    addSemanticVar('text/inverse', light.text.inverse, dark.text.inverse, 'Inverse contrasting text')
+
+    // Border
+    addSemanticVar('border/default', light.border.default, dark.border.default, 'Default structural border')
+    addSemanticVar('border/subtle', light.border.subtle, dark.border.subtle, 'Subtle divider border')
+    addSemanticVar('border/strong', light.border.strong, dark.border.strong, 'High-emphasis border')
+
+    // Actions
+    addSemanticVar('action/primary', light.action.primary, dark.action.primary, 'Primary interactive action')
+    addSemanticVar('action/primaryHover', light.action.primaryHover, dark.action.primaryHover, 'Primary button hover state')
+    addSemanticVar('action/primaryForeground', light.action.primaryForeground, dark.action.primaryForeground, 'Primary button text')
+    addSemanticVar('action/secondary', light.action.secondary, dark.action.secondary, 'Secondary button background')
+    addSemanticVar('action/secondaryHover', light.action.secondaryHover, dark.action.secondaryHover, 'Secondary button hover state')
+
+    // Status
+    addSemanticVar('status/success', light.status.success, dark.status.success, 'Success semantic indicator')
+    addSemanticVar('status/warning', light.status.warning, dark.status.warning, 'Warning semantic indicator')
+    addSemanticVar('status/danger', light.status.danger, dark.status.danger, 'Danger semantic indicator')
+    addSemanticVar('status/info', light.status.info, dark.status.info, 'Information indicator')
+
+    // Focus
+    addSemanticVar('focus/ring', light.focus.ring, dark.focus.ring, 'Accessible focus ring outline')
 
     collections.push({
       name: 'Semantic Colors',
       modes: ['Light', 'Dark'],
-      variables: colorVars,
+      variables: semanticVars,
     })
+  }
+
+  // 3. Spacing & Radius Collection
+  if (spec.foundations.spacing) {
+    const spacingVars: FigmaVariablePayload[] = []
+
+    if (spec.foundations.spacing.scale) {
+      for (const [key, val] of Object.entries(spec.foundations.spacing.scale)) {
+        const num = parseInt(val.replace('px', ''), 10)
+        if (!isNaN(num)) {
+          spacingVars.push({
+            name: `spacing/${key}`,
+            collectionName: 'Spacing & Radius',
+            resolvedType: 'FLOAT',
+            value: num,
+            description: `Spacing step ${key} (${num}px)`,
+          })
+        }
+      }
+    }
+
+    if (spec.foundations.spacing.radius) {
+      for (const [key, val] of Object.entries(spec.foundations.spacing.radius)) {
+        if (val) {
+          const num = parseInt(val.replace('px', ''), 10)
+          if (!isNaN(num)) {
+            spacingVars.push({
+              name: `radius/${key}`,
+              collectionName: 'Spacing & Radius',
+              resolvedType: 'FLOAT',
+              value: num,
+              description: `Border radius ${key} (${num}px)`,
+            })
+          }
+        }
+      }
+    }
+
+    if (spacingVars.length > 0) {
+      collections.push({
+        name: 'Spacing & Radius',
+        modes: ['Value'],
+        variables: spacingVars,
+      })
+    }
+  }
+
+  // 4. Typography Collection
+  if (spec.foundations.typography) {
+    const typographyVars: FigmaVariablePayload[] = []
+    const typo = spec.foundations.typography
+
+    // Font Families
+    if (typo.fontFamilies) {
+      if (typo.fontFamilies.primary) {
+        typographyVars.push({
+          name: 'fontFamily/primary',
+          collectionName: 'Typography',
+          resolvedType: 'STRING',
+          value: typo.fontFamilies.primary,
+          description: 'Primary body font family',
+        })
+      }
+      if (typo.fontFamilies.secondary) {
+        typographyVars.push({
+          name: 'fontFamily/secondary',
+          collectionName: 'Typography',
+          resolvedType: 'STRING',
+          value: typo.fontFamilies.secondary,
+          description: 'Secondary heading font family',
+        })
+      }
+      if (typo.fontFamilies.mono) {
+        typographyVars.push({
+          name: 'fontFamily/mono',
+          collectionName: 'Typography',
+          resolvedType: 'STRING',
+          value: typo.fontFamilies.mono,
+          description: 'Monospace code font family',
+        })
+      }
+    }
+
+    // Font Sizes and Line Heights
+    if (typo.scale) {
+      for (const [scaleKey, textStyle] of Object.entries(typo.scale)) {
+        if (!textStyle) continue
+        const fontSizeNum = parseInt(String(textStyle.fontSize).replace('px', ''), 10)
+        if (!isNaN(fontSizeNum)) {
+          typographyVars.push({
+            name: `fontSize/${scaleKey}`,
+            collectionName: 'Typography',
+            resolvedType: 'FLOAT',
+            value: fontSizeNum,
+            description: `Font size for ${scaleKey} (${fontSizeNum}px)`,
+          })
+        }
+
+        const lineHeightNum = parseFloat(String(textStyle.lineHeight).replace('px', ''))
+        if (!isNaN(lineHeightNum)) {
+          typographyVars.push({
+            name: `lineHeight/${scaleKey}`,
+            collectionName: 'Typography',
+            resolvedType: 'FLOAT',
+            value: lineHeightNum,
+            description: `Line height for ${scaleKey}`,
+          })
+        }
+
+        const fontWeightNum = parseInt(String(textStyle.fontWeight), 10)
+        if (!isNaN(fontWeightNum)) {
+          typographyVars.push({
+            name: `fontWeight/${scaleKey}`,
+            collectionName: 'Typography',
+            resolvedType: 'FLOAT',
+            value: fontWeightNum,
+            description: `Font weight for ${scaleKey}`,
+          })
+        }
+      }
+    }
+
+    if (typographyVars.length > 0) {
+      collections.push({
+        name: 'Typography',
+        modes: ['Value'],
+        variables: typographyVars,
+      })
+    }
   }
 
   return collections
 }
-

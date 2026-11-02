@@ -98,3 +98,4 @@ ${componentExports.join('\n')}
 
   return files
 }
+

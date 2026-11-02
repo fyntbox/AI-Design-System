@@ -33,6 +33,7 @@ const globalForJobs = globalThis as unknown as {
   activeJobs: Map<string, JobState> | undefined
   projectComponents: Map<string, ComponentSpecification[]> | undefined
   projectMotion: Map<string, MotionFoundations> | undefined
+  projectSpecs: Map<string, DesignSystemSpecification> | undefined
 }
 
 export const activeJobs = globalForJobs.activeJobs ?? new Map<string, JobState>()
@@ -40,11 +41,14 @@ export const projectComponentsStore =
   globalForJobs.projectComponents ?? new Map<string, ComponentSpecification[]>()
 export const projectMotionStore =
   globalForJobs.projectMotion ?? new Map<string, MotionFoundations>()
+export const projectSpecsStore =
+  globalForJobs.projectSpecs ?? new Map<string, DesignSystemSpecification>()
 
 if (process.env.NODE_ENV !== 'production') {
   globalForJobs.activeJobs = activeJobs
   globalForJobs.projectComponents = projectComponentsStore
   globalForJobs.projectMotion = projectMotionStore
+  globalForJobs.projectSpecs = projectSpecsStore
 }
 
 export function getProjectComponents(projectId: string): ComponentSpecification[] {
@@ -198,7 +202,16 @@ export function updateProjectMotionSpec(
   return merged
 }
 
+export function saveProjectDesignSystemSpec(projectId: string, spec: DesignSystemSpecification): void {
+  projectSpecsStore.set(projectId, spec)
+}
+
 export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpecification {
+  const existingCustom = projectSpecsStore.get(projectId)
+  if (existingCustom) {
+    return existingCustom
+  }
+
   let baseSpec: Partial<DesignSystemSpecification> | undefined
 
   for (const job of activeJobs.values()) {

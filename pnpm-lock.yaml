@@ -130,6 +130,9 @@ importers:
       '@ds-os/design-validators':
         specifier: workspace:*
         version: link:../../packages/design-validators
+      '@ds-os/figma-adapter':
+        specifier: workspace:*
+        version: link:../../packages/figma-adapter
       '@ds-os/shared':
         specifier: workspace:*
         version: link:../../packages/shared

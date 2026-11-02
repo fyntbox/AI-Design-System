@@ -66,3 +66,6 @@ export function generateDesignSystemDocs(spec: DesignSystemSpecification): strin
   return lines.join('\n')
 }
 
+export const generateStyleGuideMarkdown = generateDesignSystemDocs
+
+

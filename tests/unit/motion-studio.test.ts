@@ -94,3 +94,4 @@ describe('motion-studio (Phase 6)', () => {
     assert.ok(prompt.user.includes('Smooth edge deceleration'))
   })
 })
+

@@ -13,6 +13,7 @@
   "dependencies": {
     "@ds-os/ai-engine": "workspace:*",
     "@ds-os/ai-model-router": "workspace:*",
+    "@ds-os/code-generator": "workspace:*",
     "@ds-os/database": "workspace:*",
     "@ds-os/design-core": "workspace:*",
     "@ds-os/design-tokens": "workspace:*",

@@ -12,10 +12,12 @@
   },
   "dependencies": {
     "@ds-os/design-core": "workspace:*",
-    "@ds-os/design-tokens": "workspace:*"
+    "@ds-os/design-tokens": "workspace:*",
+    "jszip": "^3.10.2"
   },
   "devDependencies": {
     "@ds-os/config-typescript": "workspace:*",
+    "@types/jszip": "^3.4.1",
     "typescript": "^5.6.3"
   }
 }

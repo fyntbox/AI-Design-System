@@ -1,0 +1,25 @@
+export class AppError extends Error {
+  code: string
+  statusCode: number
+
+  constructor(message: string, code: string, statusCode: number) {
+    super(message)
+    this.name = 'AppError'
+    this.code = code
+    this.statusCode = statusCode
+  }
+}
+
+export type ApiResponse<T> = {
+  data: T
+  error?: string
+  meta?: Record<string, unknown>
+}
+
+export function createApiResponse<T>(
+  data: T,
+  error?: string,
+  meta?: Record<string, unknown>
+): ApiResponse<T> {
+  return { data, ...(error !== undefined ? { error } : {}), ...(meta !== undefined ? { meta } : {}) }
+}

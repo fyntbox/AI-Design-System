@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM OS — APPLICATION DESIGN TOKENS
+   These are the platform UI tokens, NOT user-generated project tokens.
+   Keep completely separate from any user's design system output.
+   ============================================================ */
+
+@theme inline {
+  /* --- Colors --- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-action-primary: var(--action-primary);
+  --color-action-primary-hover: var(--action-primary-hover);
+  --color-action-primary-foreground: var(--action-primary-foreground);
+
+  /* --- Border Radius --- */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  /* --- Font Sizes --- */
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-md: var(--font-size-md);
+  --text-lg: var(--font-size-lg);
+}
+
+/* ============================================================
+   ROOT — LIGHT THEME (application default)
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #121212;
+
+  --surface-primary: #ffffff;
+  --surface-secondary: #f8f8f8;
+  --surface-tertiary: #f1f1f1;
+
+  --text-primary: #121212;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+
+  --border-default: #e8e8e8;
+  --border-strong: #d4d4d4;
+
+  --action-primary: #121212;
+  --action-primary-hover: #333333;
+  --action-primary-foreground: #ffffff;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+}
+
+/* ============================================================
+   BASE RESETS
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+/* ============================================================
+   SCROLLBAR — minimal, consistent
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ============================================================
+   FOCUS VISIBLE — accessible, clean
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background-color: var(--action-primary);
+  color: var(--action-primary-foreground);
+}
+

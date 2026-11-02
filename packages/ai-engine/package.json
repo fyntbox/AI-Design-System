@@ -1,0 +1,25 @@
+{
+  "name": "@ds-os/ai-engine",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ds-os/ai-model-router": "workspace:*",
+    "@ds-os/design-core": "workspace:*",
+    "@ds-os/design-validators": "workspace:*",
+    "@ds-os/shared": "workspace:*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "workspace:*",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.3"
+  }
+}

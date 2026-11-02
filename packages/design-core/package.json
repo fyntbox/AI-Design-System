@@ -1,0 +1,20 @@
+{
+  "name": "@ds-os/design-core",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "workspace:*",
+    "typescript": "^5.6.3"
+  }
+}

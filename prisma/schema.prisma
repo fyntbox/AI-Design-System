@@ -1,0 +1,335 @@
+// This is your Prisma schema file — keep it in sync with the canonical design model
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../packages/database/src/generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled connection for runtime (PgBouncer)
+  url       = env("DATABASE_URL")
+  // Direct connection for migrations (no pooler)
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// USERS & WORKSPACES
+// ============================================================
+
+model User {
+  id         String    @id @default(cuid())
+  email      String    @unique
+  name       String?
+  avatarUrl  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  workspaces WorkspaceMember[]
+  ownedWorkspaces Workspace[]
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner        User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  members      WorkspaceMember[]
+  projects     Project[]
+  integrations Integration[]
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        MemberRole @default(MEMBER)
+  createdAt   DateTime  @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+// ============================================================
+// PROJECTS & DESIGN SYSTEMS
+// ============================================================
+
+model Project {
+  id          String        @id @default(cuid())
+  workspaceId String
+  name        String
+  description String?
+  framework   String        @default("react")
+  platform    String        @default("web")
+  status      ProjectStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace     Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  designSystem  DesignSystem?
+  generationJobs GenerationJob[]
+  exports       Export[]
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+model DesignSystem {
+  id               String   @id @default(cuid())
+  projectId        String   @unique
+  name             String
+  schemaVersion    String   @default("1.0.0")
+  currentVersionId String?  @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  project              Project                @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tokens               DesignToken[]
+  components           ComponentDefinition[]
+  motionSpecs          MotionSpecification[]
+  versions             DesignSystemVersion[]  @relation("AllVersions")
+  currentVersion       DesignSystemVersion?   @relation("CurrentVersion", fields: [currentVersionId], references: [id])
+}
+
+// ============================================================
+// DESIGN TOKENS
+// ============================================================
+
+model DesignToken {
+  id             String     @id @default(cuid())
+  designSystemId String
+  path           String     // e.g. "color/text/primary"
+  category       TokenCategory
+  type           String     // W3C DTCG $type: "color" | "dimension" | "fontFamily" etc.
+  value          Json       // Raw or reference value
+  resolvedValue  String?    // Cached resolved value (hex, px, etc.)
+  description    String?
+  theme          String?    // "light" | "dark" | null (theme-agnostic)
+  isLocked       Boolean    @default(false)
+  metadata       Json?      // extra data: contrast ratio, usage examples, etc.
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  designSystem DesignSystem @relation(fields: [designSystemId], references: [id], onDelete: Cascade)
+
+  @@unique([designSystemId, path, theme])
+  @@index([designSystemId, category])
+}
+
+enum TokenCategory {
+  PRIMITIVE
+  SEMANTIC
+  COMPONENT
+}
+
+// ============================================================
+// COMPONENTS
+// ============================================================
+
+model ComponentDefinition {
+  id             String   @id @default(cuid())
+  designSystemId String
+  name           String
+  category       String   // "actions" | "forms" | "feedback" | "surfaces" | "navigation" | "data"
+  specification  Json     // Full component spec JSON (anatomy, variants, states, tokens, motion)
+  isLocked       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  designSystem  DesignSystem          @relation(fields: [designSystemId], references: [id], onDelete: Cascade)
+  motionSpecs   MotionSpecification[]
+
+  @@unique([designSystemId, name])
+  @@index([designSystemId, category])
+}
+
+// ============================================================
+// MOTION
+// ============================================================
+
+model MotionSpecification {
+  id             String   @id @default(cuid())
+  designSystemId String
+  componentId    String?
+  name           String
+  trigger        String   // "hover" | "focus" | "click" | "mount" | "unmount" etc.
+  specification  Json     // duration, delay, easing, from, to, reducedMotion alt
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  designSystem DesignSystem         @relation(fields: [designSystemId], references: [id], onDelete: Cascade)
+  component    ComponentDefinition? @relation(fields: [componentId], references: [id], onDelete: SetNull)
+
+  @@index([designSystemId])
+}
+
+// ============================================================
+// VERSIONING
+// ============================================================
+
+model DesignSystemVersion {
+  id             String   @id @default(cuid())
+  designSystemId String
+  version        String   // Semver e.g. "1.0.0"
+  snapshot       Json     // Full design system snapshot at this version
+  changeSummary  String?
+  isDraft        Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  createdBy      String   // User ID or "system"
+
+  designSystem       DesignSystem  @relation("AllVersions", fields: [designSystemId], references: [id], onDelete: Cascade)
+  currentForSystem   DesignSystem? @relation("CurrentVersion")
+
+  @@index([designSystemId])
+}
+
+// ============================================================
+// AI GENERATION JOBS
+// ============================================================
+
+model GenerationJob {
+  id          String    @id @default(cuid())
+  projectId   String
+  jobType     String    // "full_system" | "foundations" | "themes" | "components" | "motion" | "code"
+  status      JobStatus @default(PENDING)
+  input       Json      // User prompt + config
+  output      Json?     // Generated result
+  model       String?   // Model used
+  usage       Json?     // Token usage + cost
+  error       String?
+  stages      Json?     // Stage-by-stage progress log
+  createdAt   DateTime  @default(now())
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, status])
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+// ============================================================
+// EXPORTS
+// ============================================================
+
+model Export {
+  id          String       @id @default(cuid())
+  projectId   String
+  format      ExportFormat
+  version     String?
+  storageKey  String?      // S3 object key
+  status      JobStatus    @default(PENDING)
+  createdAt   DateTime     @default(now())
+  expiresAt   DateTime?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+enum ExportFormat {
+  CSS
+  TAILWIND
+  REACT
+  JSON_DTCG
+  ZIP
+  FIGMA
+  DOCS
+}
+
+// ============================================================
+// INTEGRATIONS
+// ============================================================
+
+model Integration {
+  id                   String            @id @default(cuid())
+  workspaceId          String
+  provider             IntegrationProvider
+  status               IntegrationStatus @default(DISCONNECTED)
+  encryptedCredentials String?           // AES-256 encrypted JSON
+  metadata             Json?             // Non-sensitive provider metadata
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  syncJobs  SyncJob[]
+
+  @@unique([workspaceId, provider])
+}
+
+enum IntegrationProvider {
+  FIGMA
+  MCP
+}
+
+enum IntegrationStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+  PENDING
+}
+
+// ============================================================
+// SYNC JOBS (Figma ↔ Platform)
+// ============================================================
+
+model SyncJob {
+  id                    String      @id @default(cuid())
+  integrationId         String
+  designSystemVersionId String?
+  direction             SyncDirection
+  status                JobStatus   @default(PENDING)
+  changes               Json?       // Detected change set
+  conflicts             Json?       // Conflict details
+  resolution            Json?       // How conflicts were resolved
+  createdAt             DateTime    @default(now())
+  completedAt           DateTime?
+
+  integration Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+
+  @@index([integrationId])
+}
+
+enum SyncDirection {
+  PLATFORM_TO_FIGMA
+  FIGMA_TO_PLATFORM
+}
+
+// ============================================================
+// MCP CONNECTIONS
+// ============================================================
+
+model McpConnection {
+  id          String   @id @default(cuid())
+  projectId   String
+  name        String   // e.g. "Cursor - Main Project"
+  tokenHash   String   @unique // bcrypt hash of access token
+  lastUsedAt  DateTime?
+  isRevoked   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([projectId])
+}
+

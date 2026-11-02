@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     '@ds-os/ai-model-router',
     '@ds-os/ai-prompts',
     '@ds-os/ai-engine',
+    '@ds-os/code-generator',
+    '@ds-os/figma-adapter',
+    '@ds-os/mcp-contracts',
     '@ds-os/database',
   ],
 

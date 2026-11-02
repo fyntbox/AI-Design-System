@@ -133,6 +133,9 @@ importers:
       '@ds-os/figma-adapter':
         specifier: workspace:*
         version: link:../../packages/figma-adapter
+      '@ds-os/mcp-contracts':
+        specifier: workspace:*
+        version: link:../../packages/mcp-contracts
       '@ds-os/shared':
         specifier: workspace:*
         version: link:../../packages/shared

@@ -234,3 +234,4 @@ test('figma-adapter: importFigmaVariables applies updates to canonical spec', ()
   assert.strictEqual(updatedSpec.foundations.spacing.scale.md, '20px')
   assert.ok(changes.length >= 3)
 })
+

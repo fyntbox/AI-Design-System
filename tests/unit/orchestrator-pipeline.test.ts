@@ -40,3 +40,4 @@ describe('orchestrator-pipeline', () => {
     assert.ok(progressLog[progressLog.length - 1]?.startsWith('completed:100'))
   })
 })
+

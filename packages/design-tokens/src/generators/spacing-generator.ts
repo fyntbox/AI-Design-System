@@ -37,3 +37,4 @@ export function generateSpacingScale(): Record<string, DesignToken> {
 
   return tokens
 }
+

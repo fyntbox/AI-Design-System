@@ -7,6 +7,8 @@ import {
   type MotionSpecification,
   getContrastRatio,
   type ComponentCategory,
+  CANONICAL_COMPONENTS,
+  findCanonicalComponent,
 } from '@ds-os/design-core'
 import {
   generateSpacingScale,
@@ -308,57 +310,7 @@ export async function generateFoundationSystem(
           },
         },
       },
-      components: [
-        {
-          name: 'Button',
-          category: 'actions',
-          description: 'Primary interactive button component with full variant anatomy',
-          variants: ['primary', 'secondary', 'outline', 'ghost', 'danger'],
-          sizes: ['sm', 'md', 'lg'],
-          states: ['default', 'hover', 'focus', 'active', 'disabled'],
-          tokens: {
-            bg: 'color/action/primary',
-            text: 'color/action/primaryForeground',
-            hoverBg: 'color/action/primaryHover',
-          },
-        },
-        {
-          name: 'Input',
-          category: 'forms',
-          description: 'Accessible form field with focus ring and error states',
-          variants: ['default'],
-          sizes: ['sm', 'md', 'lg'],
-          states: ['default', 'focus', 'disabled', 'error'],
-          tokens: {
-            border: 'color/border/default',
-            focusBorder: 'color/action/primary',
-          },
-        },
-        {
-          name: 'Card',
-          category: 'surfaces',
-          description: 'Surface container for structured content and modules',
-          variants: ['default', 'secondary'],
-          sizes: ['md'],
-          states: ['default'],
-          tokens: {
-            bg: 'color/surface/primary',
-            border: 'color/border/default',
-          },
-        },
-        {
-          name: 'Badge',
-          category: 'feedback',
-          description: 'Compact status pill and numerical metadata tag',
-          variants: ['default', 'secondary', 'outline'],
-          sizes: ['sm', 'md'],
-          states: ['default'],
-          tokens: {
-            bg: 'color/surface/secondary',
-            text: 'color/text/primary',
-          },
-        },
-      ],
+      components: CANONICAL_COMPONENTS,
       motion: {
         durations: {
           instant: '50ms',
@@ -604,57 +556,7 @@ function synthesizeDeterministicSystem(
         },
       },
     },
-    components: [
-      {
-        name: 'Button',
-        category: 'actions',
-        description: 'Primary interactive button component with full variant anatomy',
-        variants: ['primary', 'secondary', 'outline', 'ghost', 'danger'],
-        sizes: ['sm', 'md', 'lg'],
-        states: ['default', 'hover', 'focus', 'active', 'disabled'],
-        tokens: {
-          bg: 'color/action/primary',
-          text: 'color/action/primaryForeground',
-          hoverBg: 'color/action/primaryHover',
-        },
-      },
-      {
-        name: 'Input',
-        category: 'forms',
-        description: 'Standard text input with focus ring and label bindings',
-        variants: ['default'],
-        sizes: ['sm', 'md', 'lg'],
-        states: ['default', 'focus', 'disabled', 'error'],
-        tokens: {
-          border: 'color/border/default',
-          focusBorder: 'color/action/primary',
-        },
-      },
-      {
-        name: 'Card',
-        category: 'surfaces',
-        description: 'Surface container for structured content and modules',
-        variants: ['default', 'secondary'],
-        sizes: ['md'],
-        states: ['default'],
-        tokens: {
-          bg: 'color/surface/primary',
-          border: 'color/border/default',
-        },
-      },
-      {
-        name: 'Badge',
-        category: 'feedback',
-        description: 'Compact status pill and numerical metadata tag',
-        variants: ['default', 'secondary', 'outline'],
-        sizes: ['sm', 'md'],
-        states: ['default'],
-        tokens: {
-          bg: 'color/surface/secondary',
-          text: 'color/text/primary',
-        },
-      },
-    ],
+    components: CANONICAL_COMPONENTS,
     motion: {
       durations: {
         instant: '50ms',
@@ -702,14 +604,20 @@ export async function generateDesignSystem(
  */
 export async function generateComponentSpecification(
   componentName: string,
-  context: { category: string; designSystemSummary?: string }
+  context?: {
+    category?: string
+    designSystemSummary?: string
+    primaryAccent?: string
+    neutralBase?: string
+  }
 ): Promise<OpenRouterResponse<ComponentSpecification>> {
-  const category = (['actions', 'forms', 'feedback', 'surfaces', 'navigation', 'data'].includes(context.category)
-    ? context.category
-    : 'actions') as ComponentCategory
+  const existingCanonical = findCanonicalComponent(componentName)
+  const category = (['actions', 'forms', 'feedback', 'surfaces', 'navigation', 'data'].includes(context?.category ?? '')
+    ? context?.category
+    : existingCanonical?.category ?? 'actions') as ComponentCategory
 
   if (!openRouterClient.isConfigured()) {
-    const fallback: ComponentSpecification = {
+    const fallback: ComponentSpecification = existingCanonical ?? {
       name: componentName,
       category,
       description: `Production specification for ${componentName}`,
@@ -721,15 +629,103 @@ export async function generateComponentSpecification(
     return {
       data: fallback,
       rawText: JSON.stringify(fallback),
-      model: 'deterministic/component-engine',
+      model: 'deterministic/component-catalog-v1',
       usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
       latencyMs: 5,
     }
   }
 
-  const prompt = buildComponentPrompt(componentName, category, {
-    primaryAccent: '#4f46e5',
-    neutralBase: '#0f172a',
+  const prompt = buildComponentPrompt({
+    componentName,
+    category,
+    themeSummary: {
+      primaryAccent: context?.primaryAccent || '#121212',
+      neutralBase: context?.neutralBase || '#64748b',
+    },
+    currentSpec: existingCanonical,
+  })
+
+  try {
+    return await openRouterClient.generate<ComponentSpecification>({
+      role: 'components',
+      messages: [
+        { role: 'system', content: prompt.system },
+        { role: 'user', content: prompt.user },
+      ],
+      schema: ComponentSpecificationSchema as any,
+    })
+  } catch (err) {
+    console.error(`[Orchestrator] AI generation failed for ${componentName}, falling back to canonical catalog:`, err)
+    const fallback: ComponentSpecification = existingCanonical ?? {
+      name: componentName,
+      category,
+      description: `Production specification for ${componentName}`,
+      variants: ['primary', 'secondary', 'outline'],
+      sizes: ['sm', 'md', 'lg'],
+      states: ['default', 'hover', 'focus', 'disabled'],
+      tokens: { bg: 'color/action/primary' },
+    }
+    return {
+      data: fallback,
+      rawText: JSON.stringify(fallback),
+      model: 'deterministic/component-fallback',
+      usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+      latencyMs: 8,
+    }
+  }
+}
+
+/**
+ * Regenerate an individual component with targeted user instructions.
+ * Model: DeepSeek V4.1 Flash (role: 'components')
+ * Does not mutate or affect other components in the system.
+ */
+export async function regenerateComponentSpecification(
+  componentName: string,
+  instructions: string,
+  context?: {
+    category?: string
+    currentSpec?: Partial<ComponentSpecification>
+    primaryAccent?: string
+    neutralBase?: string
+  }
+): Promise<OpenRouterResponse<ComponentSpecification>> {
+  const existingCanonical = findCanonicalComponent(componentName)
+  const current = context?.currentSpec || existingCanonical
+  const category = (['actions', 'forms', 'feedback', 'surfaces', 'navigation', 'data'].includes(context?.category ?? '')
+    ? context?.category
+    : current?.category ?? 'actions') as ComponentCategory
+
+  if (!openRouterClient.isConfigured()) {
+    const updated: ComponentSpecification = {
+      ...(current ?? {
+        name: componentName,
+        category,
+        variants: ['primary', 'secondary'],
+        sizes: ['sm', 'md', 'lg'],
+        states: ['default'],
+      }),
+      description: `${current?.description || componentName} (Refined: ${instructions})`,
+    } as any
+
+    return {
+      data: updated,
+      rawText: JSON.stringify(updated),
+      model: 'deterministic/component-refinement-v1',
+      usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+      latencyMs: 10,
+    }
+  }
+
+  const prompt = buildComponentPrompt({
+    componentName,
+    category,
+    themeSummary: {
+      primaryAccent: context?.primaryAccent || '#121212',
+      neutralBase: context?.neutralBase || '#64748b',
+    },
+    instructions,
+    currentSpec: current,
   })
 
   return openRouterClient.generate<ComponentSpecification>({

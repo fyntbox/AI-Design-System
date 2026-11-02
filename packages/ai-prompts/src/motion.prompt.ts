@@ -9,3 +9,4 @@ Return pure valid JSON matching MotionSpecificationSchema.`,
 Interaction: ${interactionType}`,
   }
 }
+

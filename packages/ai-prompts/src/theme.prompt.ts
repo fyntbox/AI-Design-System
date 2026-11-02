@@ -51,3 +51,4 @@ Primary scale: ${JSON.stringify(colors.primary)}
 Functional: ${JSON.stringify(colors.functional)}`,
   }
 }
+

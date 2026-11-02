@@ -148,7 +148,7 @@ export function VersionStudio({
   return (
     <div className="space-y-6">
       {/* Studio Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-default)] pb-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-2">
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-[#121212] text-white">
@@ -226,7 +226,7 @@ export function VersionStudio({
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex border-b border-[var(--border-default)]">
+      <div className="flex">
         <button
           onClick={() => setActiveTab('timeline')}
           className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
@@ -356,7 +356,7 @@ export function VersionStudio({
                       </p>
                     )}
 
-                    <div className="mt-3 pt-3 border-t border-[var(--border-default)] flex items-center justify-between text-[10px] text-[var(--text-tertiary)]">
+                    <div className="mt-3 pt-3 flex items-center justify-between text-[10px] text-[var(--text-tertiary)]">
                       <span>Published by {ver.createdBy}</span>
                       <span>Snapshot ID: {ver.id}</span>
                     </div>
@@ -428,7 +428,7 @@ export function VersionStudio({
             </div>
 
             {/* Counts Breakdown */}
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--border-default)] pt-3 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 pt-3 sm:grid-cols-4">
               <div className="text-xs">
                 <span className="text-[var(--text-tertiary)]">Total Changes:</span>{' '}
                 <strong className="text-[var(--text-primary)]">{diffReport.totalChanges}</strong>
@@ -447,7 +447,7 @@ export function VersionStudio({
 
           {/* Diff Table */}
           <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
-            <div className="border-b border-[var(--border-default)] bg-[var(--surface-secondary)] px-4 py-2.5 flex items-center justify-between">
+            <div className="bg-[var(--surface-secondary)] px-4 py-2.5 flex items-center justify-between">
               <h4 className="text-xs font-semibold text-[var(--text-primary)]">Itemized Differences</h4>
               <button
                 onClick={() => handleCopy('diff-json', JSON.stringify(diffReport, null, 2))}
@@ -469,7 +469,7 @@ export function VersionStudio({
             ) : (
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[var(--border-default)] text-[11px] font-semibold text-[var(--text-secondary)]">
+                  <tr className="text-[11px] font-semibold text-[var(--text-secondary)]">
                     <th className="py-2 px-3">Token Path</th>
                     <th className="py-2 px-3">Category</th>
                     <th className="py-2 px-3">Change</th>
@@ -478,7 +478,7 @@ export function VersionStudio({
                     <th className="py-2 px-3">Summary</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-default)] font-mono text-[11px]">
+                <tbody className="font-mono text-[11px]">
                   {diffReport.items.map((item, idx) => {
                     const isAdded = item.changeType === 'ADDED'
                     const isRemoved = item.changeType === 'REMOVED'
@@ -548,14 +548,14 @@ export function VersionStudio({
       {activeTab === 'audit' && (
         <div className="space-y-4">
           <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)]">
-            <div className="border-b border-[var(--border-default)] bg-[var(--surface-secondary)] px-4 py-2.5">
+            <div className="bg-[var(--surface-secondary)] px-4 py-2.5">
               <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                 Multi-Channel Synchronization Audit Log
               </h4>
             </div>
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[var(--border-default)] text-[11px] font-semibold text-[var(--text-secondary)]">
+                <tr className="text-[11px] font-semibold text-[var(--text-secondary)]">
                   <th className="py-2.5 px-3">Timestamp</th>
                   <th className="py-2.5 px-3">Target Channel</th>
                   <th className="py-2.5 px-3">Action</th>
@@ -563,7 +563,7 @@ export function VersionStudio({
                   <th className="py-2.5 px-3">Actor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border-default)]">
+              <tbody>
                 {syncLogs.map((log) => {
                   let targetBadge = 'bg-gray-100 text-gray-800'
                   let TargetIcon = Layers
@@ -656,7 +656,7 @@ export function VersionStudio({
             </div>
 
             {/* Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-default)]">
+            <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setIsPublishModalOpen(false)}
@@ -696,7 +696,7 @@ export function VersionStudio({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[var(--border-default)]">
+            <div className="flex items-center justify-end gap-2 pt-3">
               <button
                 type="button"
                 onClick={() => setIsRollbackModalOpen(false)}

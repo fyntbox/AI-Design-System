@@ -265,9 +265,9 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
   return (
     <div className="mx-auto max-w-7xl pb-16 space-y-6">
       {/* Studio Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <ComponentIcon size={14} />
             <span>Phase 5 — Component Studio</span>
           </div>
@@ -287,11 +287,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
             <button
               type="button"
               onClick={() => setPreviewTheme('light')}
-              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                previewTheme === 'light'
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${previewTheme === 'light'
                   ? 'bg-[var(--action-primary)] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
+                }`}
             >
               <Sun size={13} />
               <span>Light</span>
@@ -299,11 +298,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
             <button
               type="button"
               onClick={() => setPreviewTheme('dark')}
-              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                previewTheme === 'dark'
+              className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${previewTheme === 'dark'
                   ? 'bg-[var(--action-primary)] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
+                }`}
             >
               <Moon size={13} />
               <span>Dark</span>
@@ -324,17 +322,15 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                  isSelected
+                className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${isSelected
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${
-                    isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
-                  }`}
+                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
+                    }`}
                 >
                   {count}
                 </span>
@@ -362,7 +358,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
             ============================================================ */}
         <div className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Component Inventory ({filteredComponents.length})
             </span>
           </div>
@@ -375,11 +371,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                   key={comp.name}
                   type="button"
                   onClick={() => handleSelectComponent(comp)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all cursor-pointer ${
-                    isSelected
+                  className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all cursor-pointer ${isSelected
                       ? 'border border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
                       : 'border border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-semibold text-xs text-[var(--text-primary)]">
@@ -408,12 +403,12 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
             ============================================================ */}
         <div className="lg:col-span-5 space-y-4">
           <Card className="overflow-hidden border-[var(--border-default)]">
-            <CardHeader className="border-b border-[var(--border-default)] bg-[var(--surface-primary)] pb-3">
+            <CardHeader className="bg-[var(--surface-primary)] pb-3">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
                     <CardTitle className="text-base">{currentComponent.name}</CardTitle>
-                    <Badge variant="secondary" className="text-[10px] uppercase font-mono">
+                    <Badge variant="secondary" className="text-[10px]  font-mono">
                       {currentComponent.category}
                     </Badge>
                   </div>
@@ -436,7 +431,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               <div className="space-y-3 rounded-[var(--radius-md)] border border-[var(--border-default)] p-3 bg-[var(--surface-secondary)] text-xs">
                 {/* Variants Switcher */}
                 <div className="space-y-1.5">
-                  <span className="font-semibold text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                  <span className="font-semibold text-[11px]  tracking-wider text-[var(--text-secondary)]">
                     Variant
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -445,11 +440,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                         key={v}
                         type="button"
                         onClick={() => setActiveVariant(v)}
-                        className={`rounded px-2.5 py-1 text-xs font-medium capitalize transition-colors cursor-pointer ${
-                          activeVariant === v
+                        className={`rounded px-2.5 py-1 text-xs font-medium capitalize transition-colors cursor-pointer ${activeVariant === v
                             ? 'bg-[var(--action-primary)] text-white shadow-xs'
                             : 'border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                        }`}
+                          }`}
                       >
                         {v}
                       </button>
@@ -458,10 +452,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                 </div>
 
                 {/* Size & State Row */}
-                <div className="grid grid-cols-2 gap-3 pt-1 border-t border-[var(--border-default)]">
+                <div className="grid grid-cols-2 gap-3 pt-1">
                   {/* Size Switcher */}
                   <div className="space-y-1.5">
-                    <span className="font-semibold text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[11px]  tracking-wider text-[var(--text-secondary)]">
                       Size
                     </span>
                     <div className="flex gap-1.5">
@@ -480,11 +474,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                               fontSize: String(d.fontSize || '14px'),
                             })
                           }}
-                          className={`rounded px-2 py-0.5 text-xs font-mono font-medium uppercase transition-colors cursor-pointer ${
-                            activeSize === s
+                          className={`rounded px-2 py-0.5 text-xs font-mono font-medium  transition-colors cursor-pointer ${activeSize === s
                               ? 'bg-[var(--action-primary)] text-white shadow-xs'
                               : 'border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                          }`}
+                            }`}
                         >
                           {s}
                         </button>
@@ -494,7 +487,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
 
                   {/* State Switcher */}
                   <div className="space-y-1.5">
-                    <span className="font-semibold text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[11px]  tracking-wider text-[var(--text-secondary)]">
                       Interaction State
                     </span>
                     <select
@@ -512,7 +505,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                 </div>
 
                 {/* Interactive Props Inputs */}
-                <div className="pt-2 border-t border-[var(--border-default)] flex flex-wrap items-center gap-4">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   <div className="flex-1 min-w-[140px]">
                     <Input
                       value={customLabel}
@@ -553,11 +546,10 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
 
               {/* RENDERED PLAYGROUND CANVAS */}
               <div
-                className={`relative flex min-h-[260px] items-center justify-center rounded-[var(--radius-lg)] border p-8 transition-colors ${
-                  previewTheme === 'dark'
+                className={`relative flex min-h-[260px] items-center justify-center rounded-[var(--radius-lg)] border p-8 transition-colors ${previewTheme === 'dark'
                     ? 'border-neutral-800 bg-neutral-950 text-neutral-100'
                     : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 {/* Live Rendered Target */}
                 <RenderLiveComponent
@@ -589,59 +581,54 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
         <div className="lg:col-span-4 space-y-4">
           <Card className="border-[var(--border-default)]">
             {/* Inspector Navigation Tabs */}
-            <div className="flex border-b border-[var(--border-default)] bg-[var(--surface-primary)] p-1 text-xs">
+            <div className="flex bg-[var(--surface-primary)] p-1 text-xs">
               <button
                 type="button"
                 onClick={() => setInspectorTab('anatomy')}
-                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'anatomy'
+                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${inspectorTab === 'anatomy'
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 Anatomy
               </button>
               <button
                 type="button"
                 onClick={() => setInspectorTab('dimensions')}
-                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'dimensions'
+                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${inspectorTab === 'dimensions'
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 Geometry
               </button>
               <button
                 type="button"
                 onClick={() => setInspectorTab('tokens')}
-                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'tokens'
+                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${inspectorTab === 'tokens'
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 Tokens
               </button>
               <button
                 type="button"
                 onClick={() => setInspectorTab('code')}
-                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'code'
+                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${inspectorTab === 'code'
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 Code
               </button>
               <button
                 type="button"
                 onClick={() => setInspectorTab('ai')}
-                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${
-                  inspectorTab === 'ai'
+                className={`flex-1 rounded py-1.5 text-center font-medium transition-colors cursor-pointer ${inspectorTab === 'ai'
                     ? 'bg-[var(--action-primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
+                  }`}
               >
                 Regenerate
               </button>
@@ -652,7 +639,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               {inspectorTab === 'anatomy' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+                    <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
                       Component Anatomy
                     </span>
                     <Badge variant="outline" className="text-[10px]">
@@ -724,7 +711,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] block">
+                      <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)] block">
                         Inline Geometry Editor
                       </span>
                       <span className="text-[11px] text-[var(--text-secondary)]">
@@ -837,7 +824,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               {inspectorTab === 'tokens' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+                    <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
                       Semantic Token Bindings
                     </span>
                     <Badge variant="outline" className="text-[10px]">
@@ -872,7 +859,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
               {inspectorTab === 'code' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+                    <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
                       Production React Code
                     </span>
                     <Button
@@ -907,7 +894,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
 
                   {currentComponent.codeOutput?.types && (
                     <div className="space-y-1">
-                      <span className="text-[10px] uppercase font-semibold text-[var(--text-tertiary)]">
+                      <span className="text-[10px]  font-semibold text-[var(--text-tertiary)]">
                         TypeScript Interface
                       </span>
                       <div className="rounded border border-[var(--border-default)] bg-neutral-900 p-2 text-[10px] font-mono text-neutral-200">
@@ -925,7 +912,7 @@ export function ComponentStudio({ projectId, initialComponents }: ComponentStudi
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] block">
+                      <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)] block">
                         AI Single Component Refinement
                       </span>
                       <span className="text-[10px] text-[var(--text-secondary)]">
@@ -1030,9 +1017,8 @@ function RenderLiveComponent({
           type="button"
           disabled={disabled}
           style={style}
-          className={`inline-flex items-center justify-center font-medium transition-all shadow-xs cursor-pointer select-none ${variantClasses} ${
-            disabled ? 'opacity-50 pointer-events-none' : ''
-          }`}
+          className={`inline-flex items-center justify-center font-medium transition-all shadow-xs cursor-pointer select-none ${variantClasses} ${disabled ? 'opacity-50 pointer-events-none' : ''
+            }`}
         >
           {isLoading && <Loader2 size={14} className="animate-spin mr-1.5" />}
           {hasIcon && !isLoading && <Sparkles size={14} className="mr-1.5 opacity-80" />}
@@ -1047,11 +1033,10 @@ function RenderLiveComponent({
           type="button"
           disabled={disabled}
           style={{ width: style.height, height: style.height, borderRadius: style.borderRadius }}
-          className={`inline-flex items-center justify-center border transition-all cursor-pointer ${
-            isDark
+          className={`inline-flex items-center justify-center border transition-all cursor-pointer ${isDark
               ? 'border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800'
               : 'border-neutral-200 bg-white text-neutral-900 hover:bg-neutral-100'
-          } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
+            } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
         >
           <Sparkles size={16} />
         </button>
@@ -1063,31 +1048,28 @@ function RenderLiveComponent({
         <div className="inline-flex rounded-md shadow-xs -space-x-px" role="group">
           <button
             type="button"
-            className={`px-3 py-1.5 text-xs font-medium rounded-l-md border ${
-              isDark
+            className={`px-3 py-1.5 text-xs font-medium rounded-l-md border ${isDark
                 ? 'border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800'
                 : 'border-neutral-200 bg-white text-neutral-900 hover:bg-neutral-50'
-            }`}
+              }`}
           >
             Left Action
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 text-xs font-medium border ${
-              isDark
+            className={`px-3 py-1.5 text-xs font-medium border ${isDark
                 ? 'border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800'
                 : 'border-neutral-200 bg-white text-neutral-900 hover:bg-neutral-50'
-            }`}
+              }`}
           >
             Center
           </button>
           <button
             type="button"
-            className={`px-3 py-1.5 text-xs font-medium rounded-r-md border ${
-              isDark
+            className={`px-3 py-1.5 text-xs font-medium rounded-r-md border ${isDark
                 ? 'border-neutral-700 bg-neutral-900 text-neutral-100 hover:bg-neutral-800'
                 : 'border-neutral-200 bg-white text-neutral-900 hover:bg-neutral-50'
-            }`}
+              }`}
           >
             Right Action
           </button>
@@ -1114,13 +1096,11 @@ function RenderLiveComponent({
               placeholder="Enter value..."
               defaultValue="apex.design.system"
               style={style}
-              className={`w-full border transition-colors focus:outline-none focus:ring-1 focus:ring-neutral-900 ${
-                hasIcon ? 'pl-8' : ''
-              } ${
-                isDark
+              className={`w-full border transition-colors focus:outline-none focus:ring-1 focus:ring-neutral-900 ${hasIcon ? 'pl-8' : ''
+                } ${isDark
                   ? 'border-neutral-700 bg-neutral-900 text-neutral-100 placeholder:text-neutral-500'
                   : 'border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400'
-              } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
+                } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
             />
           </div>
         </div>
@@ -1138,11 +1118,10 @@ function RenderLiveComponent({
             disabled={disabled}
             defaultValue="Canonical multi-line textarea with accessible border focus ring."
             style={{ borderRadius: style.borderRadius, fontSize: style.fontSize }}
-            className={`w-full border p-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-neutral-900 ${
-              isDark
+            className={`w-full border p-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-neutral-900 ${isDark
                 ? 'border-neutral-700 bg-neutral-900 text-neutral-100'
                 : 'border-neutral-200 bg-white text-neutral-900'
-            } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
+              } ${disabled ? 'opacity-50 pointer-events-none' : ''}`}
           />
         </div>
       )
@@ -1176,11 +1155,10 @@ function RenderLiveComponent({
       return (
         <div
           style={{ borderRadius: style.borderRadius }}
-          className={`flex items-start gap-3 border p-4 max-w-md ${
-            isDark
+          className={`flex items-start gap-3 border p-4 max-w-md ${isDark
               ? 'border-neutral-700 bg-neutral-900 text-neutral-100'
               : 'border-neutral-200 bg-neutral-50 text-neutral-900'
-          }`}
+            }`}
         >
           <Info size={16} className="mt-0.5 text-blue-500 shrink-0" />
           <div className="space-y-0.5 text-left text-xs">
@@ -1197,11 +1175,10 @@ function RenderLiveComponent({
       return (
         <div
           style={style}
-          className={`border max-w-sm text-left shadow-xs space-y-3 ${
-            isDark
+          className={`border max-w-sm text-left shadow-xs space-y-3 ${isDark
               ? 'border-neutral-800 bg-neutral-900 text-neutral-100'
               : 'border-neutral-200 bg-white text-neutral-900'
-          }`}
+            }`}
         >
           <div className="flex items-center justify-between">
             <span className="font-bold text-sm">{label}</span>
@@ -1212,7 +1189,7 @@ function RenderLiveComponent({
           <p className="text-xs text-neutral-500 dark:text-neutral-400">
             Structured surface module grouping child actions, tokens, and data metrics into a single cohesive frame.
           </p>
-          <div className="pt-2 flex items-center justify-end gap-2 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="pt-2 flex items-center justify-end gap-2">
             <Button size="sm" variant="outline">
               Details
             </Button>
@@ -1226,9 +1203,8 @@ function RenderLiveComponent({
       return (
         <div className="flex items-center gap-3">
           <div
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-              disabled ? 'opacity-50' : ''
-            } ${isDark ? 'bg-emerald-500' : 'bg-neutral-900'}`}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${disabled ? 'opacity-50' : ''
+              } ${isDark ? 'bg-emerald-500' : 'bg-neutral-900'}`}
           >
             <span
               className="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out"
@@ -1245,9 +1221,8 @@ function RenderLiveComponent({
       return (
         <label className="flex items-center gap-2.5 cursor-pointer select-none">
           <div
-            className={`flex h-4 w-4 items-center justify-center rounded border transition-colors ${
-              isDark ? 'bg-neutral-100 text-neutral-900' : 'bg-neutral-900 text-white'
-            }`}
+            className={`flex h-4 w-4 items-center justify-center rounded border transition-colors ${isDark ? 'bg-neutral-100 text-neutral-900' : 'bg-neutral-900 text-white'
+              }`}
           >
             <CheckIcon size={12} strokeWidth={3} />
           </div>
@@ -1296,11 +1271,10 @@ function RenderLiveComponent({
       return (
         <div
           style={{ width: style.height || '36px', height: style.height || '36px', borderRadius: style.borderRadius }}
-          className={`flex items-center justify-center border font-bold text-xs shadow-xs ${
-            isDark
+          className={`flex items-center justify-center border font-bold text-xs shadow-xs ${isDark
               ? 'border-neutral-700 bg-neutral-800 text-neutral-100'
               : 'border-neutral-200 bg-neutral-900 text-white'
-          }`}
+            }`}
         >
           DS
         </div>
@@ -1311,11 +1285,10 @@ function RenderLiveComponent({
       return (
         <div
           style={style}
-          className={`border max-w-xs text-left space-y-1.5 shadow-xs ${
-            isDark
+          className={`border max-w-xs text-left space-y-1.5 shadow-xs ${isDark
               ? 'border-neutral-800 bg-neutral-900 text-neutral-100'
               : 'border-neutral-200 bg-white text-neutral-900'
-          }`}
+            }`}
         >
           <span className="text-xs text-neutral-500 dark:text-neutral-400 font-medium">
             {label}
@@ -1332,11 +1305,10 @@ function RenderLiveComponent({
       return (
         <div
           style={style}
-          className={`border inline-flex items-center justify-center font-medium shadow-xs ${
-            isDark
+          className={`border inline-flex items-center justify-center font-medium shadow-xs ${isDark
               ? 'border-neutral-700 bg-neutral-900 text-neutral-100'
               : 'border-neutral-200 bg-white text-neutral-900'
-          }`}
+            }`}
         >
           <span>{label}</span>
         </div>

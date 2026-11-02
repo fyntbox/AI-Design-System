@@ -301,9 +301,9 @@ export function Animated${comp}() {
   return (
     <div className="mx-auto max-w-7xl pb-16 space-y-6">
       {/* Studio Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <MousePointerClick size={14} />
             <span>Phase 6 — Motion Studio</span>
           </div>
@@ -320,11 +320,10 @@ export function Animated${comp}() {
           <button
             type="button"
             onClick={() => setSimulateReducedMotion(!simulateReducedMotion)}
-            className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-              simulateReducedMotion
+            className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${simulateReducedMotion
                 ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                 : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+              }`}
           >
             <ShieldCheck size={14} className={simulateReducedMotion ? 'text-emerald-600' : 'text-[var(--text-tertiary)]'} />
             <span>Reduced Motion: {simulateReducedMotion ? 'Simulated (Safe)' : 'Standard'}</span>
@@ -337,7 +336,7 @@ export function Animated${comp}() {
         {/* Durations Scale Card */}
         <Card className="p-4 border-[var(--border-default)] bg-[var(--surface-primary)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Duration Tokens
             </span>
             <Badge variant="outline" className="text-[10px]">
@@ -359,7 +358,7 @@ export function Animated${comp}() {
         {/* Easing Curves Card */}
         <Card className="p-4 border-[var(--border-default)] bg-[var(--surface-primary)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Easing Curves
             </span>
             <Badge variant="outline" className="text-[10px]">
@@ -383,7 +382,7 @@ export function Animated${comp}() {
         {/* Springs Card */}
         <Card className="p-4 border-[var(--border-default)] bg-[var(--surface-primary)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Spring Physics
             </span>
             <Badge variant="outline" className="text-[10px]">
@@ -412,7 +411,7 @@ export function Animated${comp}() {
             ============================================================ */}
         <div className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Interaction Presets ({motion.specifications?.length || 0})
             </span>
           </div>
@@ -425,17 +424,16 @@ export function Animated${comp}() {
                   key={spec.name}
                   type="button"
                   onClick={() => handleSelectSpec(spec)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all cursor-pointer ${
-                    isSelected
+                  className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all cursor-pointer ${isSelected
                       ? 'border border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
                       : 'border border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-semibold text-xs text-[var(--text-primary)] font-mono">
                       {spec.name}
                     </span>
-                    <Badge variant="outline" className="text-[9px] uppercase font-mono">
+                    <Badge variant="outline" className="text-[9px]  font-mono">
                       {spec.trigger}
                     </Badge>
                   </div>
@@ -456,12 +454,12 @@ export function Animated${comp}() {
             ============================================================ */}
         <div className="lg:col-span-5 space-y-4">
           <Card className="border-[var(--border-default)] overflow-hidden">
-            <CardHeader className="border-b border-[var(--border-default)] bg-[var(--surface-primary)] pb-3">
+            <CardHeader className="bg-[var(--surface-primary)] pb-3">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
                     <CardTitle className="text-base font-mono">{activeSpec.name}</CardTitle>
-                    <Badge variant="secondary" className="text-[10px] font-mono uppercase">
+                    <Badge variant="secondary" className="text-[10px] font-mono ">
                       {activeSpec.trigger}
                     </Badge>
                   </div>
@@ -514,7 +512,7 @@ export function Animated${comp}() {
                 </div>
 
                 {/* Physics State Indicators */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)] border-t border-[var(--border-default)] pt-2">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)] pt-2">
                   <span>State: {isTriggered ? 'ANIMATED / ACTIVE' : 'INITIAL'}</span>
                   <span>Duration: {tuningDuration}ms</span>
                   <span>Reduced Motion: {simulateReducedMotion ? 'ACTIVE' : 'OFF'}</span>
@@ -524,7 +522,7 @@ export function Animated${comp}() {
               {/* Tunable Physics Sliders Box */}
               <div className="space-y-3 rounded-[var(--radius-md)] border border-[var(--border-default)] p-3 bg-[var(--surface-secondary)] text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                  <span className="font-semibold text-[11px]  tracking-wider text-[var(--text-secondary)]">
                     Real-Time Physics Tuning
                   </span>
                   <span className="text-[10px] text-[var(--text-tertiary)] font-mono">
@@ -617,10 +615,10 @@ export function Animated${comp}() {
             ============================================================ */}
         <div className="lg:col-span-4 space-y-4">
           <Card className="border-[var(--border-default)]">
-            <CardHeader className="border-b border-[var(--border-default)] bg-[var(--surface-primary)] pb-3">
+            <CardHeader className="bg-[var(--surface-primary)] pb-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  <CardTitle className="text-xs font-semibold  tracking-wider text-[var(--text-secondary)]">
                     Code Generation & Export
                   </CardTitle>
                   <CardDescription className="text-xs mt-0.5">
@@ -653,44 +651,40 @@ export function Animated${comp}() {
                 <button
                   type="button"
                   onClick={() => setCodeTab('css-transition')}
-                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                    codeTab === 'css-transition'
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${codeTab === 'css-transition'
                       ? 'bg-[var(--action-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   CSS
                 </button>
                 <button
                   type="button"
                   onClick={() => setCodeTab('css-keyframes')}
-                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                    codeTab === 'css-keyframes'
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${codeTab === 'css-keyframes'
                       ? 'bg-[var(--action-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   Keyframes
                 </button>
                 <button
                   type="button"
                   onClick={() => setCodeTab('react-motion')}
-                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                    codeTab === 'react-motion'
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${codeTab === 'react-motion'
                       ? 'bg-[var(--action-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   React Motion
                 </button>
                 <button
                   type="button"
                   onClick={() => setCodeTab('reduced-motion')}
-                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                    codeTab === 'reduced-motion'
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${codeTab === 'reduced-motion'
                       ? 'bg-[var(--action-primary)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   Reduced Motion
                 </button>
@@ -705,10 +699,10 @@ export function Animated${comp}() {
               </div>
 
               {/* AI Micro-Interaction Generator Section */}
-              <div className="pt-3 border-t border-[var(--border-default)] space-y-3">
+              <div className="pt-3 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)] block">
+                    <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)] block">
                       AI Micro-Interaction Generator
                     </span>
                     <span className="text-[10px] text-[var(--text-secondary)]">
@@ -780,7 +774,7 @@ function RenderMotionTarget({
           <p className="text-[11px] text-neutral-500">
             Modal reveal spring micro-interaction with realistic mass and deceleration.
           </p>
-          <div className="flex justify-end gap-2 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="flex justify-end gap-2 pt-2">
             <span className="px-2.5 py-1 text-[11px] rounded bg-neutral-100 dark:bg-neutral-800 font-medium">Cancel</span>
             <span className="px-2.5 py-1 text-[11px] rounded bg-neutral-900 text-white font-medium">Confirm</span>
           </div>
@@ -814,9 +808,8 @@ function RenderMotionTarget({
       return (
         <div className="relative inline-flex h-6 w-11 shrink-0 rounded-full bg-neutral-900 transition-colors p-0.5">
           <span
-            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-200 ${
-              isTriggered ? 'translate-x-5' : 'translate-x-0'
-            }`}
+            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition-transform duration-200 ${isTriggered ? 'translate-x-5' : 'translate-x-0'
+              }`}
           />
         </div>
       )
@@ -837,7 +830,7 @@ function RenderMotionTarget({
             <span className="text-[10px] text-neutral-400">Expand</span>
           </div>
           {isTriggered && (
-            <p className="text-[11px] text-neutral-500 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+            <p className="text-[11px] text-neutral-500 pt-2">
               Expanded disclosure body text animated smoothly.
             </p>
           )}

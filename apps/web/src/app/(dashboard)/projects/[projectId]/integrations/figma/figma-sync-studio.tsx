@@ -203,7 +203,7 @@ export function FigmaSyncStudio({
   return (
     <div className="space-y-6">
       {/* Studio Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-default)] pb-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-2">
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-[#121212] text-white">
@@ -280,47 +280,43 @@ export function FigmaSyncStudio({
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex border-b border-[var(--border-default)]">
+      <div className="flex">
         <button
           onClick={() => setActiveTab('collections')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'collections'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'collections'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Sliders size={14} />
           <span>Variable Collections ({initialCollections.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('components')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'components'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'components'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Box size={14} />
           <span>Auto Layout Components ({initialComponentSets.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('drift')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'drift'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'drift'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <ArrowRightLeft size={14} />
           <span>Drift Detector ({driftReport.driftScore}%)</span>
         </button>
         <button
           onClick={() => setActiveTab('setup')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'setup'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'setup'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <FileCode2 size={14} />
           <span>Plugin Setup & Manifest</span>
@@ -332,7 +328,7 @@ export function FigmaSyncStudio({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
           {/* Collection Selector Sidebar */}
           <div className="space-y-2 lg:col-span-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] px-1">
+            <div className="text-[11px] font-semibold  tracking-wider text-[var(--text-tertiary)] px-1">
               Figma Collections
             </div>
             {initialCollections.map((col) => {
@@ -341,11 +337,10 @@ export function FigmaSyncStudio({
                 <button
                   key={col.name}
                   onClick={() => setSelectedCollection(col.name)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${
-                    active
+                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${active
                       ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
                       : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[var(--text-primary)]">{col.name}</span>
@@ -537,7 +532,7 @@ export function FigmaSyncStudio({
                       {comp.description}
                     </p>
                   </div>
-                  <span className="rounded bg-[var(--surface-secondary)] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--text-secondary)]">
+                  <span className="rounded bg-[var(--surface-secondary)] px-2 py-0.5 text-[10px] font-semibold  text-[var(--text-secondary)]">
                     {comp.category}
                   </span>
                 </div>
@@ -558,7 +553,7 @@ export function FigmaSyncStudio({
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[var(--border-default)] grid grid-cols-2 gap-2 text-[10px] text-[var(--text-secondary)]">
+                <div className="mt-4 pt-3 grid grid-cols-2 gap-2 text-[10px] text-[var(--text-secondary)]">
                   <div>
                     <span className="text-[var(--text-tertiary)]">Layout:</span> Auto Layout (H)
                   </div>
@@ -587,11 +582,10 @@ export function FigmaSyncStudio({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-full border-4 text-base font-bold ${
-                    driftReport.driftScore === 100
+                  className={`flex h-16 w-16 items-center justify-center rounded-full border-4 text-base font-bold ${driftReport.driftScore === 100
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                       : 'border-amber-500 bg-amber-50 text-amber-700'
-                  }`}
+                    }`}
                 >
                   {driftReport.driftScore}%
                 </div>
@@ -637,7 +631,7 @@ export function FigmaSyncStudio({
             </div>
 
             {/* Counts Breakdown */}
-            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border-default)] pt-4 sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 <span className="text-xs text-[var(--text-secondary)]">
@@ -782,7 +776,7 @@ export function FigmaSyncStudio({
             </div>
 
             <pre className="rounded-[var(--radius-md)] bg-[#18181b] p-3 font-mono text-[11px] text-[#e4e4e7] overflow-x-auto">
-{`{
+              {`{
   "name": "Design System OS",
   "id": "design-system-os",
   "api": "1.0.0",

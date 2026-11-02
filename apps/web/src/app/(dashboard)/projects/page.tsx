@@ -104,7 +104,7 @@ export default function ProjectsPage() {
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[var(--border-default)] flex items-center justify-between text-[11px] text-[var(--text-tertiary)]">
+            <div className="mt-5 pt-3 flex items-center justify-between text-[11px] text-[var(--text-tertiary)]">
               <div className="flex items-center gap-3">
                 <span>{proj.tokensCount} tokens</span>
                 <span>•</span>

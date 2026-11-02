@@ -165,7 +165,7 @@ export default function NewProjectPage() {
     <div className="mx-auto max-w-6xl pb-16">
       {/* Page Title & Intro */}
       <div className="mb-8">
-        <div className="flex items-center gap-2 mb-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+        <div className="flex items-center gap-2 mb-1 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
           <Sparkles size={14} className="text-amber-500" />
           <span>AI-Native Generation</span>
         </div>
@@ -213,11 +213,10 @@ export default function NewProjectPage() {
                 return (
                   <div
                     key={stg.id}
-                    className={`rounded-[var(--radius-sm)] border p-2 text-xs transition-colors ${
-                      isCurrent
+                    className={`rounded-[var(--radius-sm)] border p-2 text-xs transition-colors ${isCurrent
                         ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] font-semibold text-[var(--text-primary)]'
                         : 'border-[var(--border-default)] text-[var(--text-tertiary)]'
-                    }`}
+                      }`}
                   >
                     <p className="truncate">{stg.label}</p>
                     <p className="text-[10px] text-[var(--text-tertiary)]">{stg.model}</p>
@@ -324,11 +323,10 @@ export default function NewProjectPage() {
                         type="button"
                         onClick={() => handlePresetClick(preset)}
                         disabled={isSubmitting}
-                        className={`flex flex-col items-start rounded-[var(--radius-md)] border p-3 text-left transition-all cursor-pointer ${
-                          selectedPreset === preset.id
+                        className={`flex flex-col items-start rounded-[var(--radius-md)] border p-3 text-left transition-all cursor-pointer ${selectedPreset === preset.id
                             ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] ring-1 ring-[var(--action-primary)]'
                             : 'border-[var(--border-default)] hover:border-[var(--border-strong)] bg-[var(--surface-primary)]'
-                        }`}
+                          }`}
                       >
                         <span className="text-xs font-semibold text-[var(--text-primary)]">
                           {preset.name}
@@ -484,7 +482,7 @@ export default function NewProjectPage() {
           {/* Alternative Modalities Card */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+              <CardTitle className="text-xs font-semibold  tracking-wider text-[var(--text-secondary)]">
                 Multi-Modal Inputs
               </CardTitle>
             </CardHeader>

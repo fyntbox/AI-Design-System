@@ -243,8 +243,8 @@ export function TokenEditor({ projectId }: { projectId: string }) {
 
       {/* Tokens Grid / Table */}
       <Card>
-        <CardContent className="p-0">
-          <div className="divide-y divide-[var(--border-default)]">
+        <CardContent className="p-2">
+          <div className="space-y-1">
             {filteredTokens.map((t) => (
               <div
                 key={t.id}

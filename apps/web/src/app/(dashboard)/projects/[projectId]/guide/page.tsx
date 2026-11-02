@@ -14,9 +14,9 @@ export default async function GuidePage({
   return (
     <div className="mx-auto max-w-6xl pb-16 space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <BookOpenText size={14} />
             <span>Living Documentation</span>
           </div>
@@ -60,7 +60,7 @@ export default async function GuidePage({
         <div>
           <Card className="bg-[var(--surface-secondary)] border-[var(--border-default)]">
             <CardHeader>
-              <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+              <CardTitle className="text-xs font-semibold  tracking-wider text-[var(--text-secondary)]">
                 AI Agent Context
               </CardTitle>
             </CardHeader>

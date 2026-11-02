@@ -12,7 +12,7 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
       <label
         ref={ref}
         className={cn(
-          'text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] select-none flex items-center gap-1',
+          'text-xs font-semibold  tracking-wider text-[var(--text-secondary)] select-none flex items-center gap-1',
           className
         )}
         {...props}

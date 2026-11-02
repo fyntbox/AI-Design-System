@@ -130,7 +130,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
   return (
     <div className="space-y-6">
       {/* Studio Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-default)] pb-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-2">
         <div>
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-[#121212] text-white">
@@ -178,47 +178,43 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex border-b border-[var(--border-default)]">
+      <div className="flex">
         <button
           onClick={() => setActiveTab('setup')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'setup'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'setup'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Bot size={14} />
           <span>IDE Agent Setup</span>
         </button>
         <button
           onClick={() => setActiveTab('tools')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'tools'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'tools'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Sliders size={14} />
           <span>Tools Playground ({tools.length})</span>
         </button>
         <button
           onClick={() => setActiveTab('resources')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'resources'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'resources'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Globe size={14} />
           <span>Resource URIs (8)</span>
         </button>
         <button
           onClick={() => setActiveTab('security')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'security'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'security'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <ShieldCheck size={14} />
           <span>Security & Tokens</span>
@@ -230,7 +226,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Client Selector */}
           <div className="space-y-2 lg:col-span-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] px-1">
+            <div className="text-[11px] font-semibold  tracking-wider text-[var(--text-tertiary)] px-1">
               Select IDE or Agent
             </div>
             {[
@@ -245,11 +241,10 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                 <button
                   key={client.id}
                   onClick={() => setSelectedClient(client.id as any)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${
-                    active
+                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${active
                       ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
                       : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[var(--text-primary)]">{client.name}</span>
@@ -293,7 +288,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
               </div>
 
               {/* Instructions */}
-              <div className="mt-4 pt-4 border-t border-[var(--border-default)] text-xs text-[var(--text-secondary)] space-y-2">
+              <div className="mt-4 pt-4 text-xs text-[var(--text-secondary)] space-y-2">
                 <div className="font-semibold text-[var(--text-primary)]">Quick Setup:</div>
                 <p>
                   1. Run <code className="bg-[var(--surface-secondary)] px-1 py-0.5 rounded text-[11px]">pnpm --filter @ds-os/mcp-server build</code> to produce production binaries.
@@ -315,7 +310,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Tool Selector */}
           <div className="space-y-3 lg:col-span-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] px-1">
+            <div className="text-[11px] font-semibold  tracking-wider text-[var(--text-tertiary)] px-1">
               Select Tool ({tools.length})
             </div>
             <div className="max-h-[560px] overflow-y-auto space-y-1.5 pr-1">
@@ -333,11 +328,10 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                       else if (t.name === 'validate_design_usage') setToolArgs(JSON.stringify({ codeSnippet: '<div className="bg-[#121212] p-[13px]">' }, null, 2))
                       else setToolArgs('{}')
                     }}
-                    className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all ${
-                      active
+                    className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all ${active
                         ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
                         : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[11.5px] text-[var(--text-primary)]">{t.name}</span>
@@ -385,7 +379,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
 
               {/* Output Viewer */}
               {toolResult && (
-                <div className="pt-2 border-t border-[var(--border-default)]">
+                <div className="pt-2">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[11px] font-semibold text-[var(--text-secondary)]">Response Output:</span>
                     <button
@@ -410,7 +404,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
       {activeTab === 'resources' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="space-y-2 lg:col-span-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-tertiary)] px-1">
+            <div className="text-[11px] font-semibold  tracking-wider text-[var(--text-tertiary)] px-1">
               Standard Resource URIs
             </div>
             {resourceList.map((res) => {
@@ -419,11 +413,10 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                 <button
                   key={res.type}
                   onClick={() => handleSelectResource(res.type)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${
-                    active
+                  className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${active
                       ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
                       : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="text-xs text-[var(--text-primary)]">{res.name}</div>
                   <div className="mt-1 font-mono text-[10px] text-[var(--text-tertiary)] truncate">{res.uri}</div>

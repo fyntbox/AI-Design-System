@@ -53,9 +53,9 @@ export default async function ThemesPage({
   return (
     <div className="mx-auto max-w-6xl pb-16 space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <SunMoon size={14} />
             <span>Theme Architecture</span>
           </div>
@@ -78,7 +78,7 @@ export default async function ThemesPage({
         {/* Light Theme Card Preview */}
         <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-6 text-slate-900 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-semibold  tracking-wider text-slate-500">
               ☀️ Light Theme Preview
             </span>
             <Badge variant="outline" className="text-[10px]">
@@ -91,7 +91,11 @@ export default async function ThemesPage({
               <p className="text-xs text-slate-600 mt-1">
                 Rendered with semantic tokens color/surface/primary and text/primary.
               </p>
-              <button className="mt-3 px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white">
+              <button
+                type="button"
+                className="mt-3 inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-semibold rounded-md bg-[#121212] !text-white hover:bg-[#262626] transition-colors"
+                style={{ backgroundColor: '#121212', color: '#ffffff' }}
+              >
                 Primary Action
               </button>
             </div>
@@ -101,7 +105,7 @@ export default async function ThemesPage({
         {/* Dark Theme Card Preview */}
         <div className="rounded-[var(--radius-lg)] border border-slate-800 bg-slate-950 p-6 text-slate-50 shadow-xs">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold  tracking-wider text-slate-400">
               🌙 Dark Theme Preview
             </span>
             <Badge variant="secondary" className="text-[10px] bg-slate-800 text-slate-200">
@@ -114,7 +118,11 @@ export default async function ThemesPage({
               <p className="text-xs text-slate-400 mt-1">
                 Inverted automatically using semantic references with zero manual CSS hacks.
               </p>
-              <button className="mt-3 px-3 py-1.5 text-xs font-medium rounded-md bg-white text-slate-950 font-semibold">
+              <button
+                type="button"
+                className="mt-3 inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-semibold rounded-md bg-white !text-[#0f172a] hover:bg-slate-100 transition-colors"
+                style={{ backgroundColor: '#ffffff', color: '#0f172a' }}
+              >
                 Primary Action
               </button>
             </div>
@@ -130,12 +138,12 @@ export default async function ThemesPage({
             How canonical tokens resolve dynamically depending on user or OS mode.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="divide-y divide-[var(--border-default)]">
+        <CardContent className="p-2">
+          <div className="space-y-1">
             {THEME_MAPPINGS.map((row) => (
               <div
                 key={row.semantic}
-                className="flex items-center justify-between px-6 py-3 text-xs"
+                className="flex items-center justify-between px-4 py-2.5 rounded-md hover:bg-[var(--surface-secondary)] text-xs transition-colors"
               >
                 <span className="font-mono font-medium text-[var(--text-primary)]">
                   {row.semantic}

@@ -75,7 +75,7 @@ export default async function ProjectOverviewPage({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
             <span>Design System • ID: {projectId}</span>
           </div>
@@ -147,7 +147,7 @@ export default async function ProjectOverviewPage({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Cpu size={16} className="text-blue-500" />
-                <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                <CardTitle className="text-xs font-semibold  tracking-wider text-[var(--text-secondary)]">
                   MCP AI Agent Server
                 </CardTitle>
               </div>
@@ -169,7 +169,7 @@ export default async function ProjectOverviewPage({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Figma size={16} className="text-purple-500" />
-                <CardTitle className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                <CardTitle className="text-xs font-semibold  tracking-wider text-[var(--text-secondary)]">
                   Figma Plugin Status
                 </CardTitle>
               </div>

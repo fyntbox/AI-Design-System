@@ -109,9 +109,9 @@ export function CodeStudio({
   return (
     <div className="mx-auto max-w-7xl pb-16 space-y-6">
       {/* Studio Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <Code2 size={14} />
             <span>Phase 7 — Code Studio & Export</span>
           </div>
@@ -181,17 +181,15 @@ export function CodeStudio({
               key={tab.id}
               type="button"
               onClick={() => setActiveTabGroup(tab.id as any)}
-              className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                isSelected
+              className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${isSelected
                   ? 'bg-[var(--action-primary)] text-white shadow-xs'
                   : 'border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
+                }`}
             >
               <span>{tab.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
-                }`}
+                className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
+                  }`}
               >
                 {tab.count}
               </span>
@@ -207,7 +205,7 @@ export function CodeStudio({
             ============================================================ */}
         <div className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+            <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
               Package Tree ({filteredFiles.length})
             </span>
           </div>
@@ -224,11 +222,10 @@ export function CodeStudio({
                   key={file}
                   type="button"
                   onClick={() => setSelectedFile(file)}
-                  className={`w-full text-left rounded-[var(--radius-md)] px-2.5 py-2 transition-all flex items-center justify-between cursor-pointer ${
-                    isSelected
+                  className={`w-full text-left rounded-[var(--radius-md)] px-2.5 py-2 transition-all flex items-center justify-between cursor-pointer ${isSelected
                       ? 'border border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
                       : 'border border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <Icon size={14} className="text-[var(--text-tertiary)] shrink-0" />
@@ -251,7 +248,7 @@ export function CodeStudio({
         <div className="lg:col-span-9 space-y-4">
           <Card className="border-[var(--border-default)] overflow-hidden">
             {/* File Info Breadcrumb Bar */}
-            <div className="flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--surface-primary)] px-4 py-2.5">
+            <div className="flex items-center justify-between bg-[var(--surface-primary)] px-4 py-2.5">
               <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-primary)]">
                 <FolderTree size={14} className="text-[var(--text-tertiary)]" />
                 <span className="font-semibold">{selectedFile}</span>

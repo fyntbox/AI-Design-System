@@ -74,9 +74,9 @@ export function SettingsStudio({
   return (
     <div className="mx-auto max-w-4xl pb-16 space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border-default)] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
+          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
             <Sliders size={14} />
             <span>Platform Hardening</span>
           </div>
@@ -103,36 +103,33 @@ export function SettingsStudio({
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[var(--border-default)] gap-2">
+      <div className="flex gap-2">
         <button
           onClick={() => setActiveTab('config')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'config'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'config'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Sliders size={14} />
           <span>General & Models</span>
         </button>
         <button
           onClick={() => setActiveTab('costs')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'costs'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'costs'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Coins size={14} />
           <span>AI Cost & Spend</span>
         </button>
         <button
           onClick={() => setActiveTab('health')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
-            activeTab === 'health'
+          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'health'
               ? 'border-[#121212] text-[#121212]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-          }`}
+            }`}
         >
           <Activity size={14} />
           <span>Production Health & Observability</span>

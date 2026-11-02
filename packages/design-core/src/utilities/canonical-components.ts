@@ -430,7 +430,7 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
     anatomy: {
       container: 'Pill-shaped compact badge container with inline typography',
       icon: 'Optional leading status dot or icon',
-      label: 'Uppercase or capitalized status label',
+      label: ' or capitalized status label',
     },
     dimensions: {
       sm: { height: '20px', paddingX: '6px', paddingY: '2px', iconGap: '4px', fontSize: '11px', borderRadius: '9999px' },

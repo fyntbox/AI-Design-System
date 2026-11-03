@@ -176,11 +176,75 @@ kbd,
   background: var(--text-tertiary);
 }
 
-:focus-visible,
-:active {
+/* ============================================================
+   CLICK & FOCUS OUTLINE RULES
+   Ensure clicking NEVER highlights borders/outlines on text, cards, nav items, buttons, or containers.
+   ============================================================ */
+
+/* Universally remove outlines, rings, and box-shadow highlights on click and active states */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+*:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Navigation items, links, cards, buttons, text must NEVER highlight borders on click */
+a,
+a:hover,
+a:focus,
+a:active,
+a:focus-visible,
+button,
+button:active,
+button:focus:not(:focus-visible),
+div,
+div:active,
+div:focus,
+p,
+p:active,
+span,
+span:active,
+ul,
+li,
+li:active,
+nav,
+nav:active,
+header,
+main,
+aside {
+  outline: none !important;
+}
+
+/* Only form inputs get a clean 1-ring on active focus */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--action-primary) !important;
+  box-shadow: 0 0 0 1px var(--action-primary) !important;
+}
+
+/* Subtle keyboard focus indicator strictly for keyboard users */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 1px solid var(--action-primary) !important;
   outline-offset: 1px !important;
-  border-radius: 2px !important;
 }
 
 ::selection {

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { createWholeDesignSystem, getAllProjects } from '@/lib/project-store'
+import { createWholeDesignSystem } from '@/lib/design-system-generator'
+import { getAllProjects } from '@/lib/project-store'
 import { activeJobs } from '@/lib/job-store'
 
 const GenerateRequestSchema = z.object({

@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
   // Enable typed routes for type-safe navigation
   typedRoutes: true,
 
+  // Externalize packages from server bundling to prevent broken vendor chunks
+  serverExternalPackages: [
+    '@prisma/client',
+    'prisma',
+    'zod',
+  ],
+
   // Production Security Headers (PRD §20 & Phase 11)
   async headers() {
     return [

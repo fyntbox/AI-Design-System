@@ -11,7 +11,7 @@
  */
 
 // Show the plugin UI
-figma.showUI(__html__, { width: 500, height: 640, title: 'Design System OS — Figma Studio' })
+figma.showUI(__html__, { width: 480, height: 640, title: 'ADS — AI Design System' })
 
 interface FigmaColorValue {
   r: number
@@ -808,7 +808,7 @@ async function publishFullDesignSystem(manifest: any) {
     try {
       titleNode.fontName = { family: 'Inter', style: 'Bold' }
     } catch {}
-    titleNode.characters = manifest.designSystemName || 'Design System OS'
+    titleNode.characters = manifest.designSystemName || 'ADS'
     titleNode.fontSize = 64
     titleNode.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
     titleNode.x = 120

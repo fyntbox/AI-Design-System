@@ -1,5 +1,5 @@
 {
-  "name": "Design System OS",
+  "name": "ADS",
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/index.html",
@@ -20,7 +20,6 @@
       "https://*.vercel.app",
       "https://*"
     ],
-    "reasoning": "Synchronize design tokens and components with Design System OS live and local servers"
+    "reasoning": "Synchronize design tokens and components with ADS live and local servers"
   }
 }
-

@@ -78,8 +78,19 @@ function toCssVarName(tokenPath: string): string {
   )
 }
 
+function getMonorepoRoot(): string {
+  let curr = __dirname
+  while (curr && curr !== path.dirname(curr)) {
+    if (fs.existsSync(path.join(curr, 'pnpm-workspace.yaml'))) {
+      return curr
+    }
+    curr = path.dirname(curr)
+  }
+  return process.cwd()
+}
+
 function compile() {
-  const rootDir = process.cwd()
+  const rootDir = getMonorepoRoot()
   const tokensDir = path.resolve(rootDir, 'tokens')
   const outDir = path.resolve(rootDir, 'packages/tokens/src')
 

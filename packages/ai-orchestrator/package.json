@@ -18,6 +18,10 @@
     "@dso/ai-agents": "workspace:*",
     "@dso/ai-guardrails": "workspace:*",
     "@ds-os/ai-model-router": "workspace:*",
+    "@ds-os/design-core": "workspace:*",
+    "@ds-os/shared": "workspace:*",
+    "@ds-os/code-generator": "workspace:*",
+    "@ds-os/figma-adapter": "workspace:*",
     "zod": "^3.23.0"
   },
   "devDependencies": {

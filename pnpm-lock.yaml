@@ -330,6 +330,15 @@ importers:
       '@ds-os/ai-prompts':
         specifier: workspace:*
         version: link:../ai-prompts
+      '@ds-os/code-generator':
+        specifier: workspace:*
+        version: link:../code-generator
+      '@ds-os/design-core':
+        specifier: workspace:*
+        version: link:../design-core
+      '@ds-os/design-tokens':
+        specifier: workspace:*
+        version: link:../design-tokens
       '@dso/ai-guardrails':
         specifier: workspace:*
         version: link:../ai-guardrails
@@ -432,6 +441,18 @@ importers:
       '@ds-os/ai-model-router':
         specifier: workspace:*
         version: link:../ai-model-router
+      '@ds-os/code-generator':
+        specifier: workspace:*
+        version: link:../code-generator
+      '@ds-os/design-core':
+        specifier: workspace:*
+        version: link:../design-core
+      '@ds-os/figma-adapter':
+        specifier: workspace:*
+        version: link:../figma-adapter
+      '@ds-os/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@dso/ai-agents':
         specifier: workspace:*
         version: link:../ai-agents
@@ -629,6 +650,9 @@ importers:
 
   packages/documentation-engine:
     dependencies:
+      '@ds-os/design-core':
+        specifier: workspace:*
+        version: link:../design-core
       '@dso/design-system-core':
         specifier: workspace:*
         version: link:../design-system-core

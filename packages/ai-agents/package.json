@@ -18,6 +18,9 @@
     "@dso/ai-guardrails": "workspace:*",
     "@ds-os/ai-prompts": "workspace:*",
     "@ds-os/ai-model-router": "workspace:*",
+    "@ds-os/design-core": "workspace:*",
+    "@ds-os/code-generator": "workspace:*",
+    "@ds-os/design-tokens": "workspace:*",
     "zod": "^3.23.0"
   },
   "devDependencies": {

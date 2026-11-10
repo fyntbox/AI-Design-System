@@ -15,6 +15,7 @@
     "@dso/schemas": "workspace:*",
     "@dso/types": "workspace:*",
     "@dso/design-system-core": "workspace:*",
+    "@ds-os/design-core": "workspace:*",
     "jszip": "^3.10.2"
   },
   "devDependencies": {

@@ -1,10 +1,36 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
     "baseUrl": ".",
     "paths": {
+      "@dso/schemas": ["./packages/schemas/src/index.ts"],
+      "@dso/schemas/*": ["./packages/schemas/src/*"],
+      "@dso/types": ["./packages/types/src/index.ts"],
+      "@dso/types/*": ["./packages/types/src/*"],
+      "@dso/design-system-core": ["./packages/design-system-core/src/index.ts"],
+      "@dso/design-system-core/*": ["./packages/design-system-core/src/*"],
+      "@dso/ai-guardrails": ["./packages/ai-guardrails/src/index.ts"],
+      "@dso/ai-guardrails/*": ["./packages/ai-guardrails/src/*"],
+      "@dso/ai-agents": ["./packages/ai-agents/src/index.ts"],
+      "@dso/ai-agents/*": ["./packages/ai-agents/src/*"],
+      "@dso/ai-orchestrator": ["./packages/ai-orchestrator/src/index.ts"],
+      "@dso/ai-orchestrator/*": ["./packages/ai-orchestrator/src/*"],
+      "@dso/token-engine": ["./packages/token-engine/src/index.ts"],
+      "@dso/token-engine/*": ["./packages/token-engine/src/*"],
+      "@dso/component-engine": ["./packages/component-engine/src/index.ts"],
+      "@dso/component-engine/*": ["./packages/component-engine/src/*"],
+      "@dso/documentation-engine": ["./packages/documentation-engine/src/index.ts"],
+      "@dso/documentation-engine/*": ["./packages/documentation-engine/src/*"],
+      "@dso/generation-engine": ["./packages/generation-engine/src/index.ts"],
+      "@dso/generation-engine/*": ["./packages/generation-engine/src/*"],
+      "@dso/figma-integration": ["./packages/figma-integration/src/index.ts"],
+      "@dso/figma-integration/*": ["./packages/figma-integration/src/*"],
+      "@dso/mcp-core": ["./packages/mcp-core/src/index.ts"],
+      "@dso/mcp-core/*": ["./packages/mcp-core/src/*"],
+      "@dso/security": ["./packages/security/src/index.ts"],
+      "@dso/security/*": ["./packages/security/src/*"],
+      "@dso/code-generator": ["./packages/code-generator/src/index.ts"],
+      "@dso/code-generator/*": ["./packages/code-generator/src/*"],
       "@ds-os/design-core": ["./packages/design-core/src/index.ts"],
       "@ds-os/design-tokens": ["./packages/design-tokens/src/index.ts"],
       "@ds-os/design-validators": ["./packages/design-validators/src/index.ts"],
@@ -19,4 +45,3 @@
     }
   }
 }
-

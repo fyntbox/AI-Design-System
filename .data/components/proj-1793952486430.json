@@ -1,0 +1,1753 @@
+[
+  {
+    "name": "Button",
+    "category": "actions",
+    "description": "Primary interactive button triggering immediate actions or workflows.",
+    "variants": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "danger"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled",
+      "loading"
+    ],
+    "anatomy": {
+      "container": "Inline-flex interactive container with flex alignment and rounded corners",
+      "leadingElement": "Optional leading icon or loading spinner",
+      "label": "Centered button label text with font-medium weight",
+      "trailingElement": "Optional trailing shortcut or chevron icon"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "minHeight": "32px",
+        "paddingX": "12px",
+        "paddingY": "6px",
+        "iconGap": "6px",
+        "fontSize": "12px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "minHeight": "36px",
+        "paddingX": "16px",
+        "paddingY": "8px",
+        "iconGap": "8px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "minHeight": "42px",
+        "paddingX": "20px",
+        "paddingY": "10px",
+        "iconGap": "10px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/action/primary",
+      "text": "color/action/primaryForeground",
+      "hoverBg": "color/action/primaryHover",
+      "border": "color/border/default",
+      "focusRing": "color/action/primary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "button",
+      "keyboardInteractions": [
+        "Space or Enter activates the button",
+        "Tab navigates focus"
+      ],
+      "ariaAttributes": {
+        "aria-disabled": "true when disabled",
+        "aria-busy": "true during loading state"
+      },
+      "focusGuidance": "Visible 2px outline with 2px offset on focus-visible."
+    },
+    "motion": {
+      "duration": "150ms",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    "codeOutput": {
+      "react": "export function Button({ variant = 'primary', size = 'md', children, disabled, isLoading, ...props }) {\n  return (\n    <button\n      className={cn(buttonVariants({ variant, size }))}\n      disabled={disabled || isLoading}\n      aria-busy={isLoading}\n      {...props}\n    >\n      {isLoading ? <Spinner size=\"sm\" /> : children}\n    </button>\n  );\n}",
+      "types": "export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  size?: 'sm' | 'md' | 'lg';\n  isLoading?: boolean;\n}",
+      "tailwind": "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:opacity-50 disabled:pointer-events-none"
+    },
+    "id": "component.button"
+  },
+  {
+    "name": "IconButton",
+    "category": "actions",
+    "description": "Square compact button designed exclusively for icon-only interactions.",
+    "variants": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "danger",
+      "focus"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "active",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Square aspect ratio button container with centered icon",
+      "icon": "Centrally aligned SVG glyph sized proportionally to button size"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "minHeight": "32px",
+        "paddingX": "8px",
+        "paddingY": "8px",
+        "iconGap": "0px",
+        "fontSize": "14px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "minHeight": "36px",
+        "paddingX": "10px",
+        "paddingY": "10px",
+        "iconGap": "0px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "minHeight": "42px",
+        "paddingX": "12px",
+        "paddingY": "12px",
+        "iconGap": "0px",
+        "fontSize": "18px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "text": "color/text/primary",
+      "hoverBg": "color/surface/tertiary",
+      "border": "color/border/default",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "button",
+      "keyboardInteractions": [
+        "Space or Enter activates the button"
+      ],
+      "ariaAttributes": {
+        "aria-label": "Mandatory accessible label for screen readers"
+      },
+      "focusGuidance": "Visible 2px outline with high contrast focus ring."
+    },
+    "motion": {
+      "duration": "150ms",
+      "easing": "ease-out"
+    },
+    "id": "component.icon-button"
+  },
+  {
+    "name": "Link",
+    "category": "actions",
+    "description": "Hyperlink navigation element styled for consistent inline or standalone typography.",
+    "variants": [
+      "default",
+      "subtle",
+      "underline"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "visited"
+    ],
+    "anatomy": {
+      "container": "Inline text element with hover underline transition",
+      "icon": "Optional external link icon or trailing arrow"
+    },
+    "dimensions": {
+      "sm": {
+        "fontSize": "12px",
+        "iconGap": "4px"
+      },
+      "md": {
+        "fontSize": "14px",
+        "iconGap": "6px"
+      },
+      "lg": {
+        "fontSize": "16px",
+        "iconGap": "6px"
+      }
+    },
+    "tokens": {
+      "text": "color/action/primary",
+      "hoverBg": "transparent"
+    },
+    "accessibility": {
+      "role": "link",
+      "keyboardInteractions": [
+        "Enter activates the navigation"
+      ],
+      "ariaAttributes": {
+        "aria-current": "page when linking to current location"
+      }
+    },
+    "id": "component.link"
+  },
+  {
+    "name": "Input",
+    "category": "forms",
+    "description": "Single-line text input field supporting icons, prefixes, and validation states.",
+    "variants": [
+      "default",
+      "filled",
+      "flushed"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "error"
+    ],
+    "anatomy": {
+      "container": "Form control wrapper with border, background, and focus ring",
+      "leadingElement": "Leading icon, currency symbol, or prefix tag",
+      "content": "Native text input element with typography bindings",
+      "trailingElement": "Trailing action icon (clear, toggle password, error icon)"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "minHeight": "32px",
+        "paddingX": "10px",
+        "paddingY": "6px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "minHeight": "36px",
+        "paddingX": "12px",
+        "paddingY": "8px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "minHeight": "42px",
+        "paddingX": "14px",
+        "paddingY": "10px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusBorder": "color/action/primary",
+      "focusRing": "color/action/primary",
+      "placeholder": "color/text/tertiary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "textbox",
+      "keyboardInteractions": [
+        "Standard text editing and navigation shortcuts"
+      ],
+      "ariaAttributes": {
+        "aria-invalid": "true when validation fails",
+        "aria-required": "true when required field",
+        "aria-describedby": "Points to error or helper text element"
+      },
+      "focusGuidance": "2px focus ring with high-contrast active state."
+    },
+    "codeOutput": {
+      "react": "export function Input({ className, error, ...props }) {\n  return (\n    <input\n      className={cn(\n        'w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] px-3 py-2 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-tertiary)] focus:border-[var(--action-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--action-primary)] disabled:opacity-50',\n        error && 'border-red-500 focus:border-red-500 focus:ring-red-500',\n        className\n      )}\n      aria-invalid={Boolean(error)}\n      {...props}\n    />\n  );\n}",
+      "types": "export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  error?: string;\n  sizeVariant?: 'sm' | 'md' | 'lg';\n}",
+      "tailwind": "w-full rounded-md border bg-white px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-1"
+    },
+    "id": "component.input"
+  },
+  {
+    "name": "Textarea",
+    "category": "forms",
+    "description": "Multi-line text input field with configurable rows and resize behavior.",
+    "variants": [
+      "default",
+      "filled"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "error"
+    ],
+    "anatomy": {
+      "container": "Multi-line input frame with auto-height or manual resize handle",
+      "content": "Native textarea element with proportional line-height"
+    },
+    "dimensions": {
+      "sm": {
+        "minHeight": "64px",
+        "paddingX": "10px",
+        "paddingY": "8px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "minHeight": "80px",
+        "paddingX": "12px",
+        "paddingY": "10px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "minHeight": "110px",
+        "paddingX": "14px",
+        "paddingY": "12px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/action/primary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-multiline": "true",
+        "aria-invalid": "true when validation error present"
+      }
+    },
+    "id": "component.textarea"
+  },
+  {
+    "name": "Badge",
+    "category": "feedback",
+    "description": "Compact pill indicator displaying numerical count, tag, or status.",
+    "variants": [
+      "default",
+      "secondary",
+      "outline",
+      "success",
+      "warning",
+      "danger"
+    ],
+    "sizes": [
+      "sm",
+      "md"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Pill-shaped compact badge container with inline typography",
+      "icon": "Optional leading status dot or icon",
+      "label": " or capitalized status label"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "20px",
+        "paddingX": "6px",
+        "paddingY": "2px",
+        "iconGap": "4px",
+        "fontSize": "11px",
+        "borderRadius": "9999px"
+      },
+      "md": {
+        "height": "24px",
+        "paddingX": "8px",
+        "paddingY": "3px",
+        "iconGap": "4px",
+        "fontSize": "12px",
+        "borderRadius": "9999px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "radius": "radius/full"
+    },
+    "accessibility": {
+      "role": "status",
+      "focusGuidance": "Non-interactive informational component."
+    },
+    "id": "component.badge"
+  },
+  {
+    "name": "Alert",
+    "category": "feedback",
+    "description": "Prominent contextual callout banner notifying users of status, warnings, or errors.",
+    "variants": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ],
+    "sizes": [
+      "sm",
+      "md"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Bordered card container with tinted surface background",
+      "leadingElement": "Icon representing the status severity level",
+      "label": "Bold alert title summary",
+      "supportingText": "Descriptive narrative explaining next steps or causes",
+      "trailingElement": "Optional close dismissal button"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "12px",
+        "paddingY": "10px",
+        "iconGap": "8px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "paddingX": "16px",
+        "paddingY": "12px",
+        "iconGap": "10px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "border": "color/border/default",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "alert",
+      "ariaAttributes": {
+        "aria-live": "assertive for errors, polite for status updates"
+      }
+    },
+    "id": "component.alert"
+  },
+  {
+    "name": "Toast",
+    "category": "feedback",
+    "description": "Temporary floating notification message anchored to screen viewport edges.",
+    "variants": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Floating card overlay with elevation shadow and border",
+      "leadingElement": "Severity icon indicator",
+      "label": "Notification heading text",
+      "supportingText": "Brief notification message description",
+      "trailingElement": "Action link button or dismiss icon"
+    },
+    "dimensions": {
+      "md": {
+        "paddingX": "16px",
+        "paddingY": "12px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "radius": "radius/lg"
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-live": "polite"
+      }
+    },
+    "id": "component.toast"
+  },
+  {
+    "name": "Spinner",
+    "category": "feedback",
+    "description": "Animated circular glyph communicating indeterminate asynchronous loading.",
+    "variants": [
+      "default",
+      "primary"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Circular rotating SVG ring with transparent track and accent head"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "16px",
+        "minHeight": "16px",
+        "fontSize": "16px"
+      },
+      "md": {
+        "height": "24px",
+        "minHeight": "24px",
+        "fontSize": "24px"
+      },
+      "lg": {
+        "height": "32px",
+        "minHeight": "32px",
+        "fontSize": "32px"
+      }
+    },
+    "tokens": {
+      "text": "color/action/primary"
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-label": "Loading, please wait"
+      }
+    },
+    "id": "component.spinner"
+  },
+  {
+    "name": "Tooltip",
+    "category": "surfaces",
+    "description": "Brief informational popup providing hover and focus context for interactive controls.",
+    "variants": [
+      "default",
+      "invert"
+    ],
+    "sizes": [
+      "sm",
+      "md"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Compact floating pill with subtle directional arrow notch",
+      "label": "Single-line or brief helper text with high contrast"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "8px",
+        "paddingY": "4px",
+        "fontSize": "11px",
+        "borderRadius": "4px"
+      },
+      "md": {
+        "paddingX": "10px",
+        "paddingY": "6px",
+        "fontSize": "12px",
+        "borderRadius": "6px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "radius": "radius/sm"
+    },
+    "accessibility": {
+      "role": "tooltip",
+      "keyboardInteractions": [
+        "Appears on focus-visible; Escape dismisses"
+      ]
+    },
+    "id": "component.tooltip"
+  },
+  {
+    "name": "Card",
+    "category": "surfaces",
+    "description": "Container surface grouping related information, modules, and actions.",
+    "variants": [
+      "default",
+      "outlined",
+      "elevated",
+      "interactive"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ],
+    "anatomy": {
+      "container": "Rectangular surface with border, rounded radius, and optional shadow",
+      "content": "Header, body content area, and action footer slots"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "12px",
+        "paddingY": "12px",
+        "borderRadius": "8px"
+      },
+      "md": {
+        "paddingX": "16px",
+        "paddingY": "16px",
+        "borderRadius": "12px"
+      },
+      "lg": {
+        "paddingX": "24px",
+        "paddingY": "24px",
+        "borderRadius": "16px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "border": "color/border/default",
+      "radius": "radius/lg"
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-labelledby": "Points to card title if applicable"
+      }
+    },
+    "id": "component.card"
+  },
+  {
+    "name": "Avatar",
+    "category": "data",
+    "description": "Visual representation of an entity, user profile, or organization.",
+    "variants": [
+      "circle",
+      "rounded"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Square or circular image container with overflow clipping",
+      "content": "User photo, fallback initials text, or generic silhouette icon"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "24px",
+        "minHeight": "24px",
+        "fontSize": "11px",
+        "borderRadius": "9999px"
+      },
+      "md": {
+        "height": "36px",
+        "minHeight": "36px",
+        "fontSize": "14px",
+        "borderRadius": "9999px"
+      },
+      "lg": {
+        "height": "48px",
+        "minHeight": "48px",
+        "fontSize": "18px",
+        "borderRadius": "9999px"
+      },
+      "xl": {
+        "height": "64px",
+        "minHeight": "64px",
+        "fontSize": "22px",
+        "borderRadius": "9999px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "text": "color/text/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "img",
+      "ariaAttributes": {
+        "aria-label": "User name or profile photo description"
+      }
+    },
+    "id": "component.avatar"
+  },
+  {
+    "name": "Separator",
+    "category": "surfaces",
+    "description": "Visual divider separating distinct content sections horizontally or vertically.",
+    "variants": [
+      "horizontal",
+      "vertical"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Hairline line stroke with 1px thickness"
+    },
+    "dimensions": {
+      "sm": {
+        "minHeight": "1px",
+        "minWidth": "1px"
+      },
+      "md": {
+        "minHeight": "1px",
+        "minWidth": "1px"
+      },
+      "lg": {
+        "minHeight": "2px",
+        "minWidth": "2px"
+      }
+    },
+    "tokens": {
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "separator",
+      "ariaAttributes": {
+        "aria-orientation": "horizontal or vertical"
+      }
+    },
+    "id": "component.separator"
+  },
+  {
+    "name": "Sidebar",
+    "category": "navigation",
+    "description": "Collapsible vertical navigation container hosting application routes, workspace switcher, and user profile.",
+    "variants": [
+      "standard",
+      "collapsed",
+      "floating",
+      "docked"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "collapsed",
+      "expanded"
+    ],
+    "anatomy": {
+      "container": "Vertical full-height panel with border divider",
+      "leadingElement": "Logo, organization badge, and workspace picker",
+      "content": "Grouped navigation links with active indicators and counters",
+      "trailingElement": "Footer user profile and collapse trigger"
+    },
+    "dimensions": {
+      "sm": {
+        "width": "220px",
+        "minWidth": "220px",
+        "paddingX": "12px",
+        "paddingY": "16px"
+      },
+      "md": {
+        "width": "256px",
+        "minWidth": "256px",
+        "paddingX": "16px",
+        "paddingY": "20px"
+      },
+      "lg": {
+        "width": "280px",
+        "minWidth": "280px",
+        "paddingX": "20px",
+        "paddingY": "24px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/secondary",
+      "selectedBg": "color/surface/selected",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "Primary application sidebar navigation"
+      }
+    },
+    "id": "component.sidebar"
+  },
+  {
+    "name": "Navbar",
+    "category": "navigation",
+    "description": "Top-level horizontal header bar with branding, global search, navigation items, and utility actions.",
+    "variants": [
+      "standard",
+      "sticky",
+      "floating"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "scrolled",
+      "transparent"
+    ],
+    "anatomy": {
+      "container": "Horizontal header bar spanning application viewport",
+      "leadingElement": "Logo, project selector, and breadcrumbs",
+      "content": "Primary top navigation links",
+      "trailingElement": "Search trigger, notification bell, theme toggle, and avatar"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "52px",
+        "minHeight": "52px",
+        "paddingX": "16px"
+      },
+      "md": {
+        "height": "60px",
+        "minHeight": "60px",
+        "paddingX": "24px"
+      },
+      "lg": {
+        "height": "68px",
+        "minHeight": "68px",
+        "paddingX": "32px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "banner",
+      "ariaAttributes": {
+        "aria-label": "Top navigation banner"
+      }
+    },
+    "id": "component.navbar"
+  },
+  {
+    "name": "Table",
+    "category": "data",
+    "description": "Tabular data container formatting structured rows, columns, and numeric records.",
+    "variants": [
+      "default",
+      "striped",
+      "bordered"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ],
+    "anatomy": {
+      "container": "Table container with sticky header row and responsive horizontal overflow",
+      "leadingElement": "Header cell with optional sort arrow button",
+      "content": "Data cells formatted with font, alignment, and tabular numerals"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "10px",
+        "paddingY": "6px",
+        "fontSize": "12px"
+      },
+      "md": {
+        "paddingX": "14px",
+        "paddingY": "10px",
+        "fontSize": "14px"
+      },
+      "lg": {
+        "paddingX": "18px",
+        "paddingY": "14px",
+        "fontSize": "15px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "table",
+      "ariaAttributes": {
+        "aria-rowcount": "Total row count",
+        "aria-colcount": "Total column count"
+      }
+    },
+    "id": "component.table"
+  },
+  {
+    "name": "StatCard",
+    "category": "data",
+    "description": "Metric display card emphasizing a key performance indicator and percentage trend.",
+    "variants": [
+      "default",
+      "trend"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default"
+    ],
+    "anatomy": {
+      "container": "Card surface containing metric value, label, and trend indicator badge",
+      "label": "Metric title (e.g. Total Revenue, Daily Active Users)",
+      "content": "Large bold numeric display formatted with tabular figures",
+      "trailingElement": "Delta trend pill showing percentage change and arrow icon"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "14px",
+        "paddingY": "12px",
+        "fontSize": "18px",
+        "borderRadius": "8px"
+      },
+      "md": {
+        "paddingX": "18px",
+        "paddingY": "16px",
+        "fontSize": "24px",
+        "borderRadius": "10px"
+      },
+      "lg": {
+        "paddingX": "24px",
+        "paddingY": "20px",
+        "fontSize": "30px",
+        "borderRadius": "12px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "border": "color/border/default",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "Metric display card"
+      }
+    },
+    "id": "component.stat-card"
+  },
+  {
+    "name": "ChartContainer",
+    "category": "data",
+    "description": "Responsive visualization container wrapping bar, line, area, or pie charts with headers, legends, and tooltip portals.",
+    "variants": [
+      "bar",
+      "line",
+      "area",
+      "donut"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "empty",
+      "hover-tooltip"
+    ],
+    "anatomy": {
+      "container": "Card frame hosting chart viewport",
+      "leadingElement": "Metric title, trend badge, and description",
+      "content": "SVG / Canvas chart drawing surface with axis labels",
+      "trailingElement": "Time interval pill selector and export button"
+    },
+    "dimensions": {
+      "sm": {
+        "minHeight": "220px",
+        "paddingX": "16px",
+        "paddingY": "16px",
+        "borderRadius": "8px"
+      },
+      "md": {
+        "minHeight": "300px",
+        "paddingX": "20px",
+        "paddingY": "20px",
+        "borderRadius": "10px"
+      },
+      "lg": {
+        "minHeight": "400px",
+        "paddingX": "24px",
+        "paddingY": "24px",
+        "borderRadius": "12px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "Data visualization chart"
+      }
+    },
+    "id": "component.chart-container"
+  },
+  {
+    "name": "NumberInput",
+    "category": "forms",
+    "description": "Accept numerical values with stepper controls, currency formatting, or percentage units.",
+    "variants": [
+      "standard",
+      "stepper",
+      "currency",
+      "percentage"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "read-only",
+      "error"
+    ],
+    "anatomy": {
+      "container": "Numerical input wrapper frame",
+      "leadingElement": "Currency or unit symbol prefix",
+      "content": "Numeric text input formatted with tabular numerals",
+      "trailingElement": "Increment and decrement stepper buttons"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "minHeight": "32px",
+        "paddingX": "10px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "40px",
+        "minHeight": "40px",
+        "paddingX": "12px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "48px",
+        "minHeight": "48px",
+        "paddingX": "14px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/action/primary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "spinbutton",
+      "ariaAttributes": {
+        "aria-valuenow": "current numeric value",
+        "aria-valuemin": "minimum allowable value",
+        "aria-valuemax": "maximum allowable value"
+      },
+      "keyboardInteractions": [
+        "ArrowUp increments value",
+        "ArrowDown decrements value"
+      ]
+    },
+    "id": "component.number-input"
+  },
+  {
+    "name": "Calendar",
+    "category": "data",
+    "description": "Monthly calendar matrix and date picker for single date, multi-date, or range selections.",
+    "variants": [
+      "month",
+      "range",
+      "inline",
+      "compact"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "in-range",
+      "disabled",
+      "today"
+    ],
+    "anatomy": {
+      "container": "Month grid wrapper with header controls",
+      "leadingElement": "Previous month button, month/year selector, and Next month button",
+      "content": "7-column weekday headers and interactive date cell buttons",
+      "trailingElement": "Preset date shortcuts (Today, Last 7 Days, Month to Date)"
+    },
+    "dimensions": {
+      "sm": {
+        "width": "280px",
+        "paddingX": "12px",
+        "paddingY": "12px",
+        "borderRadius": "8px"
+      },
+      "md": {
+        "width": "320px",
+        "paddingX": "16px",
+        "paddingY": "16px",
+        "borderRadius": "10px"
+      },
+      "lg": {
+        "width": "360px",
+        "paddingX": "20px",
+        "paddingY": "20px",
+        "borderRadius": "12px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/raised",
+      "text": "color/text/primary",
+      "selectedBg": "color/action/primary",
+      "selectedText": "color/action/primaryForeground",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "grid",
+      "keyboardInteractions": [
+        "Arrow keys navigate days",
+        "PageUp/PageDown moves month",
+        "Enter selects date"
+      ]
+    },
+    "id": "component.calendar"
+  },
+  {
+    "name": "Timeline",
+    "category": "data",
+    "description": "Chronological progression of milestones and events connected by directional vertical or horizontal lines.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "alternating"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "completed",
+      "active",
+      "pending"
+    ],
+    "anatomy": {
+      "container": "Sequenced list connected by guide lines",
+      "leadingElement": "Status dot node, check icon, or timestamp",
+      "content": "Event title, author/actor, and detailed notes"
+    },
+    "dimensions": {
+      "sm": {
+        "paddingX": "12px",
+        "paddingY": "12px"
+      },
+      "md": {
+        "paddingX": "16px",
+        "paddingY": "16px"
+      },
+      "lg": {
+        "paddingX": "20px",
+        "paddingY": "20px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "feed",
+      "ariaAttributes": {
+        "aria-label": "Timeline activity feed"
+      }
+    },
+    "id": "component.timeline"
+  },
+  {
+    "name": "Select",
+    "category": "forms",
+    "description": "Form picker dropdown allowing users to select one or multiple options from a menu.",
+    "variants": [
+      "default",
+      "filled"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Trigger button showing selected option and chevron indicator",
+      "content": "Popout overlay card containing option list items",
+      "trailingElement": "Chevron down icon indicator"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "paddingX": "10px",
+        "paddingY": "6px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "paddingX": "12px",
+        "paddingY": "8px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "paddingX": "14px",
+        "paddingY": "10px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "combobox",
+      "keyboardInteractions": [
+        "Up/Down arrows cycle options",
+        "Enter selects active option",
+        "Escape closes dropdown"
+      ],
+      "ariaAttributes": {
+        "aria-expanded": "true when dropdown open",
+        "aria-haspopup": "listbox"
+      }
+    },
+    "id": "component.select"
+  },
+  {
+    "name": "Tabs",
+    "category": "navigation",
+    "description": "Segmented navigation switching between distinct panel views in place.",
+    "variants": [
+      "line",
+      "pill",
+      "enclosed"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "active",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Horizontal list row containing tab trigger buttons",
+      "leadingElement": "Optional icon before tab title",
+      "label": "Tab title text",
+      "trailingElement": "Optional badge or count pill"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "paddingX": "12px",
+        "paddingY": "6px",
+        "fontSize": "12px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "paddingX": "16px",
+        "paddingY": "8px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "paddingX": "20px",
+        "paddingY": "10px",
+        "fontSize": "15px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "border": "color/border/default",
+      "activeBg": "color/surface/secondary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "tablist",
+      "keyboardInteractions": [
+        "Left/Right arrows move focus between tabs",
+        "Space or Enter activates tab"
+      ],
+      "ariaAttributes": {
+        "aria-selected": "true on active tab"
+      }
+    },
+    "id": "component.tabs"
+  },
+  {
+    "name": "SegmentedControl",
+    "category": "selection",
+    "description": "Linear set of mutually exclusive segment options with animated active pill indicator.",
+    "variants": [
+      "default",
+      "pill"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Recessed background track containing segmented buttons",
+      "content": "Active sliding pill indicator and segment labels"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "paddingX": "4px",
+        "paddingY": "4px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "paddingX": "4px",
+        "paddingY": "4px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "42px",
+        "paddingX": "6px",
+        "paddingY": "6px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/tertiary",
+      "text": "color/text/secondary",
+      "selectedBg": "color/surface/primary",
+      "selectedText": "color/text/primary",
+      "border": "color/border/subtle",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "radiogroup",
+      "keyboardInteractions": [
+        "Left/Right arrow keys navigate segment options"
+      ]
+    },
+    "id": "component.segmented-control"
+  },
+  {
+    "name": "Slider",
+    "category": "selection",
+    "description": "Continuous or stepped value selector along a horizontal track.",
+    "variants": [
+      "default"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Horizontal baseline track with filled progress bar",
+      "leadingElement": "Interactive circular or rounded thumb handle"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "16px",
+        "borderRadius": "9999px"
+      },
+      "md": {
+        "height": "20px",
+        "borderRadius": "9999px"
+      },
+      "lg": {
+        "height": "24px",
+        "borderRadius": "9999px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/tertiary",
+      "activeBg": "color/action/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "slider",
+      "keyboardInteractions": [
+        "Left/Right arrow decreases/increases by step value",
+        "Home/End moves to min/max"
+      ],
+      "ariaAttributes": {
+        "aria-valuenow": "Current numerical value",
+        "aria-valuemin": "Minimum allowed value",
+        "aria-valuemax": "Maximum allowed value"
+      }
+    },
+    "id": "component.slider"
+  },
+  {
+    "name": "AlertDialog",
+    "category": "overlays",
+    "description": "Critical modal dialog requiring explicit acknowledgement before performing destructive or irreversible actions.",
+    "variants": [
+      "destructive",
+      "warning",
+      "info"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "loading"
+    ],
+    "anatomy": {
+      "container": "Focused modal window with prominent alert icon",
+      "leadingElement": "Destructive hazard or warning glyph",
+      "content": "Title and consequence explanation text",
+      "trailingElement": "Cancel button and Confirm Destructive button"
+    },
+    "dimensions": {
+      "sm": {
+        "width": "400px",
+        "paddingX": "20px",
+        "paddingY": "20px",
+        "borderRadius": "10px"
+      },
+      "md": {
+        "width": "480px",
+        "paddingX": "24px",
+        "paddingY": "24px",
+        "borderRadius": "12px"
+      },
+      "lg": {
+        "width": "560px",
+        "paddingX": "28px",
+        "paddingY": "28px",
+        "borderRadius": "14px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/raised",
+      "text": "color/text/primary",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "alertdialog",
+      "ariaAttributes": {
+        "aria-modal": "true",
+        "aria-labelledby": "dialog-title",
+        "aria-describedby": "dialog-description"
+      },
+      "keyboardInteractions": [
+        "Escape cancels dialog",
+        "Tab traps focus inside dialog buttons"
+      ]
+    },
+    "id": "component.alert-dialog"
+  },
+  {
+    "name": "DropdownMenu",
+    "category": "navigation",
+    "description": "Contextual floating action menu displayed upon clicking or triggering an anchor element.",
+    "variants": [
+      "standard",
+      "context",
+      "checkbox",
+      "radio"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "selected",
+      "disabled",
+      "open"
+    ],
+    "anatomy": {
+      "container": "Floating card overlay with shadow and border",
+      "content": "Grouped interactive menu items with dividers and labels"
+    },
+    "dimensions": {
+      "sm": {
+        "minWidth": "160px",
+        "paddingX": "4px",
+        "paddingY": "4px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "minWidth": "200px",
+        "paddingX": "6px",
+        "paddingY": "6px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "minWidth": "240px",
+        "paddingX": "8px",
+        "paddingY": "8px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/raised",
+      "text": "color/text/primary",
+      "hoverBg": "color/surface/hover",
+      "border": "color/border/default"
+    },
+    "accessibility": {
+      "role": "menu",
+      "ariaAttributes": {
+        "aria-expanded": "true when dropdown is open",
+        "aria-haspopup": "true"
+      },
+      "keyboardInteractions": [
+        "Escape closes menu",
+        "Arrow keys navigate items"
+      ]
+    },
+    "id": "component.dropdown-menu"
+  },
+  {
+    "name": "Pagination",
+    "category": "navigation",
+    "description": "Page selector allowing users to browse large multi-page data sets sequentially.",
+    "variants": [
+      "default",
+      "compact"
+    ],
+    "sizes": [
+      "sm",
+      "md"
+    ],
+    "states": [
+      "default",
+      "active",
+      "disabled"
+    ],
+    "anatomy": {
+      "container": "Row of previous, page number, and next navigation buttons",
+      "content": "Numbered page buttons and ellipsis skip markers"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "28px",
+        "paddingX": "8px",
+        "fontSize": "12px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "36px",
+        "paddingX": "12px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "border": "color/border/default",
+      "activeBg": "color/action/primary",
+      "radius": "radius/md"
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "Pagination Navigation",
+        "aria-current": "page on active number"
+      }
+    },
+    "id": "component.pagination"
+  },
+  {
+    "name": "SearchInput",
+    "category": "forms",
+    "description": "Search content, records or resources with icon, clear action, and keyboard shortcuts.",
+    "variants": [
+      "default",
+      "compact",
+      "expanded"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "typing",
+      "disabled",
+      "loading"
+    ],
+    "anatomy": {
+      "container": "Search control container with input and slot accessories",
+      "leadingElement": "Search magnifying glass icon",
+      "content": "Native text input with query text",
+      "trailingElement": "Clear button, spinner, and keyboard shortcut pill"
+    },
+    "dimensions": {
+      "sm": {
+        "height": "32px",
+        "minHeight": "32px",
+        "paddingX": "10px",
+        "fontSize": "13px",
+        "borderRadius": "6px"
+      },
+      "md": {
+        "height": "40px",
+        "minHeight": "40px",
+        "paddingX": "12px",
+        "fontSize": "14px",
+        "borderRadius": "8px"
+      },
+      "lg": {
+        "height": "48px",
+        "minHeight": "48px",
+        "paddingX": "14px",
+        "fontSize": "16px",
+        "borderRadius": "8px"
+      }
+    },
+    "tokens": {
+      "bg": "color/surface/secondary",
+      "text": "color/text/primary",
+      "placeholder": "color/text/tertiary",
+      "border": "color/border/default",
+      "focusRing": "color/action/primary",
+      "icon": "color/text/secondary"
+    },
+    "accessibility": {
+      "role": "searchbox",
+      "ariaAttributes": {
+        "aria-label": "Search records",
+        "aria-autocomplete": "list"
+      },
+      "keyboardInteractions": [
+        "Escape clears search text",
+        "Enter commits search query"
+      ]
+    },
+    "motion": {
+      "duration": "150ms",
+      "easing": "ease-out"
+    },
+    "codeOutput": {
+      "react": "export function SearchInput({ value, onClear, isLoading, className, ...props }: SearchInputProps) {\n  return (\n    <div className={cn('relative flex items-center w-full', className)}>\n      <Search className=\"absolute left-3 text-[var(--color-text-secondary)] pointer-events-none\" size={16} />\n      <input\n        type=\"search\"\n        role=\"searchbox\"\n        className=\"w-full pl-9 pr-9 py-2 text-sm rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-surface-secondary)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-action-primary)] transition-colors\"\n        value={value}\n        {...props}\n      />\n      {isLoading && <Loader2 className=\"absolute right-3 animate-spin text-[var(--color-text-secondary)]\" size={16} />}\n      {!isLoading && value && (\n        <button type=\"button\" onClick={onClear} className=\"absolute right-3 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]\">\n          <X size={14} />\n        </button>\n      )}\n    </div>\n  );\n}",
+      "types": "export interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  onClear?: () => void;\n  isLoading?: boolean;\n}",
+      "tailwind": "relative flex items-center w-full"
+    },
+    "id": "component.search-input"
+  }
+]

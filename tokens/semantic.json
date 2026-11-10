@@ -1,0 +1,81 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "action": {
+      "primary": { "$value": "{color.palette.primary.600}", "$type": "color" },
+      "primaryHover": { "$value": "{color.palette.primary.700}", "$type": "color" },
+      "primaryActive": { "$value": "{color.palette.primary.800}", "$type": "color" },
+      "secondary": { "$value": "{color.palette.neutral.100}", "$type": "color" },
+      "secondaryHover": { "$value": "{color.palette.neutral.200}", "$type": "color" },
+      "secondaryActive": { "$value": "{color.palette.neutral.300}", "$type": "color" },
+      "ghostHover": { "$value": "{color.palette.neutral.100}", "$type": "color" },
+      "ghostActive": { "$value": "{color.palette.neutral.200}", "$type": "color" }
+    },
+    "text": {
+      "primary": { "$value": "{color.palette.neutral.900}", "$type": "color" },
+      "secondary": { "$value": "{color.palette.neutral.600}", "$type": "color" },
+      "tertiary": { "$value": "{color.palette.neutral.500}", "$type": "color" },
+      "placeholder": { "$value": "{color.palette.neutral.400}", "$type": "color" },
+      "onPrimary": { "$value": "{color.palette.neutral.0}", "$type": "color" },
+      "inverse": { "$value": "{color.palette.neutral.0}", "$type": "color" },
+      "disabled": { "$value": "{color.palette.neutral.400}", "$type": "color" },
+      "error": { "$value": "{color.palette.error.700}", "$type": "color" }
+    },
+    "surface": {
+      "primary": { "$value": "{color.palette.neutral.0}", "$type": "color" },
+      "secondary": { "$value": "{color.palette.neutral.50}", "$type": "color" },
+      "tertiary": { "$value": "{color.palette.neutral.100}", "$type": "color" },
+      "inverse": { "$value": "{color.palette.neutral.900}", "$type": "color" },
+      "disabled": { "$value": "{color.palette.neutral.100}", "$type": "color" }
+    },
+    "border": {
+      "default": { "$value": "{color.palette.neutral.200}", "$type": "color" },
+      "strong": { "$value": "{color.palette.neutral.500}", "$type": "color" },
+      "focus": { "$value": "{color.palette.primary.600}", "$type": "color" },
+      "disabled": { "$value": "{color.palette.neutral.200}", "$type": "color" },
+      "error": { "$value": "{color.palette.error.600}", "$type": "color" }
+    },
+    "status": {
+      "success": { "$value": "{color.palette.success.700}", "$type": "color" },
+      "successBg": { "$value": "{color.palette.success.50}", "$type": "color" },
+      "warning": { "$value": "{color.palette.warning.700}", "$type": "color" },
+      "warningBg": { "$value": "{color.palette.warning.50}", "$type": "color" },
+      "error": { "$value": "{color.palette.error.700}", "$type": "color" },
+      "errorBg": { "$value": "{color.palette.error.50}", "$type": "color" },
+      "info": { "$value": "{color.palette.info.700}", "$type": "color" },
+      "infoBg": { "$value": "{color.palette.info.50}", "$type": "color" }
+    }
+  },
+  "focus": {
+    "ring": {
+      "color": { "$value": "{color.palette.primary.600}", "$type": "color" },
+      "width": { "$value": "2px", "$type": "dimension" },
+      "offset": { "$value": "2px", "$type": "dimension" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": { "$value": "100ms", "$type": "duration" },
+      "base": { "$value": "200ms", "$type": "duration" },
+      "slow": { "$value": "300ms", "$type": "duration" }
+    },
+    "easing": {
+      "standard": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)", "$type": "cubicBezier" }
+    }
+  },
+  "size": {
+    "control": {
+      "minHeight": {
+        "sm": { "$value": "32px", "$type": "dimension" },
+        "md": { "$value": "40px", "$type": "dimension" },
+        "lg": { "$value": "48px", "$type": "dimension" }
+      },
+      "minTouchTarget": { "$value": "44px", "$type": "dimension" }
+    },
+    "icon": {
+      "sm": { "$value": "16px", "$type": "dimension" },
+      "md": { "$value": "20px", "$type": "dimension" },
+      "lg": { "$value": "24px", "$type": "dimension" }
+    }
+  }
+}

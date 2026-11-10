@@ -1,0 +1,25 @@
+{
+  "name": "@dso/token-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dso/schemas": "workspace:*",
+    "@dso/types": "workspace:*",
+    "@dso/design-system-core": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "*",
+    "typescript": "^5.6.3"
+  }
+}
+

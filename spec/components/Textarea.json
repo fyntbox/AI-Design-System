@@ -1,0 +1,125 @@
+{
+  "component": "Textarea",
+  "version": "1.0.0",
+  "description": "Multiline text input container supporting 4 rows by default, minimum 350px width, validation error states, and accessible character count.",
+  "anatomy": [
+    "root",
+    "label",
+    "textarea",
+    "helperText"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["default", "filled", "focus", "error", "read-only"],
+      "default": "default",
+      "description": "Visual surface and validation status"
+    },
+    "label": {
+      "type": "string",
+      "optional": true,
+      "description": "Connected accessible form label"
+    },
+    "placeholder": {
+      "type": "string",
+      "optional": true,
+      "description": "Ghost placeholder text displayed when empty"
+    },
+    "rows": {
+      "type": "number",
+      "default": 4,
+      "optional": true,
+      "description": "Number of visible text lines (default: 4)"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction"
+    },
+    "error": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Applies destructive validation styling"
+    },
+    "helperText": {
+      "type": "string",
+      "optional": true,
+      "description": "Hint or validation error message"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&:not(:focus):not(:disabled)",
+      "description": "Rest state"
+    },
+    "focus": {
+      "css": "&:focus-within",
+      "description": "Active focus state"
+    },
+    "disabled": {
+      "css": "&:has(:disabled)",
+      "description": "Disabled state"
+    },
+    "error": {
+      "css": "&[data-variant='error']",
+      "description": "Error validation state"
+    }
+  },
+  "layout": {
+    "direction": "vertical",
+    "alignment": "start",
+    "gap": "6px",
+    "padding": {
+      "top": "10px",
+      "right": "12px",
+      "bottom": "10px",
+      "left": "12px"
+    },
+    "minHeight": "96px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "minWidth": "350px",
+    "borderRadius": "var(--radius-md, 6px)",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary, #ffffff)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-primary, #111827)"
+      },
+      "filled": {
+        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-primary, #111827)"
+      },
+      "error": {
+        "backgroundColor": "var(--surface-primary, #ffffff)",
+        "borderColor": "var(--status-danger, #ef4444)",
+        "color": "var(--text-primary, #111827)"
+      },
+      "disabled": {
+        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-muted, #9ca3af)"
+      }
+    }
+  },
+  "edgeCases": {
+    "minWidth": "Container enforces minimum 350px width.",
+    "longLabel": "Label wraps cleanly above textarea."
+  },
+  "a11y": {
+    "role": "textbox",
+    "keyboard": ["Tab moves into textarea", "Enter inserts newline"],
+    "aria": [
+      "aria-label or label association via htmlFor and id",
+      "aria-invalid='true' when error is true",
+      "aria-multiline='true'"
+    ]
+  }
+}
+

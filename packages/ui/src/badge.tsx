@@ -10,17 +10,17 @@ export const badgeVariants = cva(
         default:
           'bg-[var(--surface-tertiary)] text-[var(--text-primary)] border border-[var(--border-default)]',
         primary:
-          'bg-[#121212] text-white',
+          'bg-[var(--action-primary)] text-[var(--action-primary-foreground)] border border-[var(--action-primary)]',
         secondary:
           'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-default)]',
         outline:
           'bg-transparent text-[var(--text-secondary)] border border-[var(--border-default)]',
         success:
-          'bg-emerald-50 text-emerald-700 border border-emerald-200',
+          'bg-[var(--status-success-bg)] text-[var(--status-success-fg)] border border-[var(--status-success-border)]',
         warning:
-          'bg-amber-50 text-amber-700 border border-amber-200',
+          'bg-[var(--status-warning-bg)] text-[var(--status-warning-fg)] border border-[var(--status-warning-border)]',
         danger:
-          'bg-red-50 text-red-700 border border-red-200',
+          'bg-[var(--status-error-bg)] text-[var(--status-error-fg)] border border-[var(--status-error-border)]',
       },
     },
     defaultVariants: {

@@ -1,0 +1,52 @@
+[data-theme="light"],
+[data-preview-theme="light"] {
+  /* LIGHT THEME TOKENS */
+
+  --accent: #18181B;
+
+  /* Backgrounds */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-tertiary: #F4F4F5;
+  --bg-canvas: #F8F9FA;
+  --bg-hover: #F4F4F5;
+  --bg-sidebar: #FAFAFA;
+  --bg-editor: #FFFFFF;
+  --bg-modal: #FFFFFF;
+  --bg-topbar: #FFFFFF;
+  --bg-overlay: rgba(0, 0, 0, 0.40);
+
+  /* Text */
+  --text-primary: #09090B;
+  --text-secondary: #3F3F46;
+  --text-muted: #71717A;
+  --text-placeholder: #A1A1AA;
+  --text-disabled: #D4D4D8;
+  --text-inverse: #FAFAFA;
+  --text-link: #18181B;
+
+  /* Borders */
+  --border-default: rgba(24, 24, 27, 0.08);
+  --border-strong: rgba(24, 24, 27, 0.12);
+  --border-hover: rgba(24, 24, 27, 0.16);
+  --border-selected: #18181B;
+  --border-focus: #18181B;
+
+  /* Accent interactions */
+  --accent-hover: #27272A;
+  --accent-pressed: #09090B;
+
+  /* Utility */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.16);
+  --grid-dots-color: rgba(0, 0, 0, 0.06);
+
+  --skeleton-bg: linear-gradient(
+    90deg,
+    #F4F4F5 25%,
+    #E4E4E7 37%,
+    #F4F4F5 63%
+  );
+
+  color-scheme: light;
+}
+

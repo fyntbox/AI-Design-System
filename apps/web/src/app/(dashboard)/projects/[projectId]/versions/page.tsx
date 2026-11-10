@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Version History & Releases | Design System OS',
   description: 'Track semantic version releases, visual diffs, and synchronization audit logs.',
 }
+export const dynamic = 'force-dynamic'
 
 export default async function VersionsPage({
   params,

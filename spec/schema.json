@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design System Component Specification Schema",
+  "type": "object",
+  "required": [
+    "component",
+    "version",
+    "anatomy",
+    "props",
+    "states",
+    "layout",
+    "styles",
+    "edgeCases",
+    "a11y"
+  ],
+  "properties": {
+    "component": {
+      "type": "string",
+      "description": "PascalCase component name matching file and export"
+    },
+    "version": {
+      "type": "string",
+      "description": "SemVer version of component spec"
+    },
+    "description": {
+      "type": "string"
+    },
+    "anatomy": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Named parts of the component matching React data-part attributes"
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["enum", "boolean", "slot", "string", "number"] },
+          "values": { "type": "array", "items": { "type": "string" } },
+          "default": {},
+          "optional": { "type": "boolean" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["css"],
+        "properties": {
+          "css": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["direction", "alignment"],
+      "properties": {
+        "direction": { "type": "string", "enum": ["horizontal", "vertical", "row", "column"] },
+        "alignment": { "type": "string" },
+        "gap": { "type": ["string", "object"] },
+        "padding": { "type": "object" },
+        "sizing": { "type": "object" },
+        "minHeight": { "type": ["string", "object"] },
+        "touchTarget": { "type": "string" }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "description": "Mapping of variants and sizes to token values"
+    },
+    "edgeCases": {
+      "type": "object",
+      "properties": {
+        "longLabel": { "type": "string" },
+        "noLabel": { "type": "string" },
+        "minWidth": { "type": "string" },
+        "rtl": { "type": "string" },
+        "loading": { "type": "string" },
+        "emptyOrError": { "type": "string" }
+      }
+    },
+    "validCombinations": {
+      "type": ["string", "array", "object"]
+    },
+    "a11y": {
+      "type": "object",
+      "required": ["role", "keyboard", "aria"],
+      "properties": {
+        "role": { "type": "string" },
+        "keyboard": { "type": "array", "items": { "type": "string" } },
+        "aria": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "behavior": {
+      "type": "object"
+    }
+  }
+}
+

@@ -15,9 +15,20 @@ export const DesignSystemFoundationsSchema = z.object({
 })
 export type DesignSystemFoundations = z.infer<typeof DesignSystemFoundationsSchema>
 
+export const DesignSystemManifestSchema = z.object({
+  name: z.string(),
+  version: z.string().default('1.0.0'),
+  updatedAt: z.string(),
+  generator: z.string().default('Design System OS v1.0'),
+  hash: z.string().optional(),
+  description: z.string().optional(),
+})
+export type DesignSystemManifest = z.infer<typeof DesignSystemManifestSchema>
+
 export const DesignSystemSpecificationSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   version: z.string().default('1.0.0'),
+  manifest: DesignSystemManifestSchema.optional(),
   description: z.string().optional(),
   framework: z.string().default('react'),
   platform: z.string().default('web'),

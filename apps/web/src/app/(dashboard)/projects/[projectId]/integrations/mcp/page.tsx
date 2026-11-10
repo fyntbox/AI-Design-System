@@ -1,5 +1,8 @@
 import { MCP_TOOLS_CATALOG } from '@ds-os/mcp-contracts'
 import { McpServerStudio } from './mcp-server-studio'
+import { getMonorepoRoot } from '@/lib/storage-file'
+
+export const dynamic = 'force-dynamic'
 
 export default async function McpIntegrationPage({
   params,
@@ -7,8 +10,8 @@ export default async function McpIntegrationPage({
   params: Promise<{ projectId: string }>
 }) {
   const { projectId } = await params
-  const projectDir = process.cwd().replace(/\\/g, '/')
-  const mcpServerPath = `${projectDir}/apps/mcp-server/dist/server.js`
+  const projectDir = getMonorepoRoot()
+  const mcpBridgePath = `${projectDir}/scripts/mcp-stdio.js`
 
   const configs = {
     antigravity: {
@@ -18,10 +21,10 @@ export default async function McpIntegrationPage({
         mcpServers: {
           'design-system-os': {
             command: 'node',
-            args: [mcpServerPath],
+            args: [mcpBridgePath],
             env: {
               PROJECT_ID: projectId,
-              NODE_ENV: 'production',
+              NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
             },
           },
         },
@@ -34,9 +37,10 @@ export default async function McpIntegrationPage({
         mcpServers: {
           'design-system-os': {
             command: 'node',
-            args: [mcpServerPath],
+            args: [mcpBridgePath],
             env: {
               PROJECT_ID: projectId,
+              NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
             },
           },
         },
@@ -49,9 +53,10 @@ export default async function McpIntegrationPage({
         mcpServers: {
           'design-system-os': {
             command: 'node',
-            args: [mcpServerPath],
+            args: [mcpBridgePath],
             env: {
               PROJECT_ID: projectId,
+              NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
             },
           },
         },
@@ -64,9 +69,10 @@ export default async function McpIntegrationPage({
         mcpServers: {
           'design-system-os': {
             command: 'node',
-            args: [mcpServerPath],
+            args: [mcpBridgePath],
             env: {
               PROJECT_ID: projectId,
+              NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
             },
           },
         },
@@ -80,9 +86,10 @@ export default async function McpIntegrationPage({
           'design-system-os': {
             type: 'stdio',
             command: 'node',
-            args: [mcpServerPath],
+            args: [mcpBridgePath],
             env: {
               PROJECT_ID: projectId,
+              NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
             },
           },
         },
@@ -91,7 +98,7 @@ export default async function McpIntegrationPage({
   }
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="w-full pb-16 space-y-6">
       <McpServerStudio
         projectId={projectId}
         tools={MCP_TOOLS_CATALOG}

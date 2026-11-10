@@ -12,10 +12,11 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@dso/mcp-core": "workspace:*",
     "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "typescript": "^5.6.3"
   }
 }

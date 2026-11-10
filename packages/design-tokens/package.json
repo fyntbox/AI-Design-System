@@ -2,6 +2,7 @@
   "name": "@ds-os/design-tokens",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
@@ -11,11 +12,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@ds-os/design-core": "workspace:*",
+    "@ds-os/design-core": "*",
+    "@dso/token-engine": "workspace:*",
     "zod": "^3.23.0"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "typescript": "^5.6.3"
   }
 }

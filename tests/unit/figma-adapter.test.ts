@@ -235,3 +235,38 @@ test('figma-adapter: importFigmaVariables applies updates to canonical spec', ()
   assert.ok(changes.length >= 3)
 })
 
+test('figma-adapter: generates Auto Layout frames with native properties for expanded 50-component catalogue', () => {
+  const compSets = generateComponentFrames(mockSpec)
+  assert.ok(compSets.length >= 50, `Expected at least 50 component sets, got ${compSets.length}`)
+
+  // Verify SearchInput
+  const searchSet = compSets.find((s) => s.name === 'SearchInput')
+  assert.ok(searchSet, 'SearchInput component set must exist')
+  assert.ok(searchSet.variants.length > 0)
+  const searchVariant = searchSet.variants[0]
+  assert.strictEqual(searchVariant.layoutMode, 'HORIZONTAL')
+  assert.strictEqual(searchVariant.primaryAxisAlignItems, 'SPACE_BETWEEN')
+  assert.ok(searchVariant.children.some((c) => c.name === 'SearchIcon'))
+  assert.ok(searchVariant.children.some((c) => c.name === 'Shortcut'))
+
+  // Verify Sidebar
+  const sidebarSet = compSets.find((s) => s.name === 'Sidebar')
+  assert.ok(sidebarSet, 'Sidebar component set must exist')
+  const sidebarVariant = sidebarSet.variants[0]
+  assert.strictEqual(sidebarVariant.layoutMode, 'VERTICAL')
+  assert.ok(sidebarVariant.children.some((c) => c.name === 'Header'))
+
+  // Verify CommandPalette
+  const commandSet = compSets.find((s) => s.name === 'CommandPalette')
+  assert.ok(commandSet, 'CommandPalette component set must exist')
+  const commandVariant = commandSet.variants[0]
+  assert.strictEqual(commandVariant.layoutMode, 'VERTICAL')
+
+  // Verify ChartContainer
+  const chartSet = compSets.find((s) => s.name === 'ChartContainer')
+  assert.ok(chartSet, 'ChartContainer component set must exist')
+  const chartVariant = chartSet.variants[0]
+  assert.strictEqual(chartVariant.layoutMode, 'VERTICAL')
+  assert.ok(chartVariant.children.some((c) => c.name === 'Bars'))
+})
+

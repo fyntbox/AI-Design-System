@@ -10,7 +10,9 @@ import {
 import {
   generateComponentSpecification,
   regenerateComponentSpecification,
+  selectComponentsForIntent,
 } from '@ds-os/ai-engine'
+import { generateReactComponent } from '@ds-os/code-generator'
 import { buildComponentPrompt } from '@ds-os/ai-prompts'
 
 describe('component-studio (Phase 5)', () => {
@@ -97,6 +99,106 @@ describe('component-studio (Phase 5)', () => {
     assert.ok(prompt.user.includes('Dialog'))
     assert.ok(prompt.user.includes('surfaces'))
     assert.ok(prompt.user.includes('Ensure full keyboard focus trapping'))
+  })
+
+  it('covers all 10 canonical categories in Master Specification v1.0 with at least 50 components', () => {
+    assert.ok(
+      CANONICAL_COMPONENTS.length >= 50,
+      `Expected at least 50 components in master catalog, found ${CANONICAL_COMPONENTS.length}`
+    )
+
+    const all10Categories: ComponentCategory[] = [
+      'actions',
+      'forms',
+      'selection',
+      'navigation',
+      'feedback',
+      'surfaces',
+      'overlays',
+      'data',
+      'layout',
+      'advanced',
+    ]
+
+    const presentCategories = new Set(CANONICAL_COMPONENTS.map((c) => c.category))
+    for (const cat of all10Categories) {
+      assert.ok(presentCategories.has(cat), `Category "${cat}" must be populated in canonical catalog`)
+    }
+  })
+
+  it('enforces Rule 1: dynamically selects tailored component inventory based on product intent', () => {
+    // 1. General SaaS Dashboard
+    const saasComps = selectComponentsForIntent({
+      productType: 'SaaS Platform',
+      domain: 'Cloud Infrastructure',
+      rawPrompt: 'Build a modern B2B analytics dashboard',
+    })
+    const saasNames = saasComps.map((c) => c.name)
+    assert.ok(saasNames.includes('Table'), 'SaaS must include Table')
+    assert.ok(saasNames.includes('StatCard'), 'SaaS must include StatCard')
+    assert.ok(saasNames.includes('Sidebar'), 'SaaS must include Sidebar')
+    assert.ok(saasNames.includes('Tabs'), 'SaaS must include Tabs')
+    assert.ok(saasComps.length >= 18 && saasComps.length <= 40, `SaaS inventory should be focused, got ${saasComps.length}`)
+
+    // 2. AI-first platform
+    const aiComps = selectComponentsForIntent({
+      productType: 'AI SaaS',
+      rawPrompt: 'AI-first generative agent assistant workspace with streaming prompt chat',
+    })
+    const aiNames = aiComps.map((c) => c.name)
+    assert.ok(aiNames.includes('CodeBlock'), 'AI platform must include CodeBlock')
+    assert.ok(aiNames.includes('CopyButton'), 'AI platform must include CopyButton')
+    assert.ok(aiNames.includes('CommandShortcut'), 'AI platform must include CommandShortcut')
+    assert.ok(aiNames.includes('CommandPalette'), 'AI platform must include CommandPalette')
+
+    // 3. User keyword override
+    const customComps = selectComponentsForIntent({
+      rawPrompt: 'Simple app with a star rating, multi-step stepper, and file upload dropzone',
+    })
+    const customNames = customComps.map((c) => c.name)
+    assert.ok(customNames.includes('Rating'), 'Must include Rating when mentioned in prompt')
+    assert.ok(customNames.includes('Stepper'), 'Must include Stepper when mentioned in prompt')
+    assert.ok(customNames.includes('FileUpload'), 'Must include FileUpload when mentioned in prompt')
+  })
+
+  it('enforces Rule 2: strictly separates primitive colors from semantic colors (zero raw hex or primitive tokens)', () => {
+    for (const comp of CANONICAL_COMPONENTS) {
+      if (!comp.tokens) continue
+      for (const [key, tokenPath] of Object.entries(comp.tokens)) {
+        // Must never contain hardcoded hex colors
+        assert.ok(
+          !tokenPath.startsWith('#'),
+          `Component "${comp.name}" token "${key}" contains raw hex color "${tokenPath}". Must be semantic token path.`
+        )
+        // Must never directly reference raw primitive color scales
+        assert.ok(
+          !tokenPath.startsWith('primitive/color/'),
+          `Component "${comp.name}" token "${key}" directly references primitive scale "${tokenPath}". Must use semantic token role.`
+        )
+      }
+    }
+  })
+
+  it('enforces Rule 3: generates production React 19 + TypeScript code with Tailwind v4 classes', () => {
+    const dummySpec = {
+      name: 'Acme DS',
+      version: '1.0.0',
+      description: 'Test design system',
+      foundations: {} as any,
+      components: CANONICAL_COMPONENTS,
+      motion: {} as any,
+    }
+
+    const buttonComp = findCanonicalComponent('Button')!
+    const res = generateReactComponent(buttonComp, dummySpec)
+    assert.ok(res.code.includes('export function Button') || res.code.includes('export const Button'))
+    assert.ok(res.fileName === 'Button.tsx')
+    assert.ok(res.code.includes('interface ButtonProps'))
+
+    const searchInput = findCanonicalComponent('SearchInput')!
+    const searchRes = generateReactComponent(searchInput, dummySpec)
+    assert.ok(searchRes.code.includes('SearchInput'))
+    assert.ok(searchRes.fileName === 'SearchInput.tsx')
   })
 })
 

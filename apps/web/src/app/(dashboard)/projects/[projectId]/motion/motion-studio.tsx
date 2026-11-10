@@ -201,7 +201,7 @@ export function MotionStudio({ projectId, initialMotion }: MotionStudioProps) {
         if (data.spec) {
           handleSelectSpec(data.spec)
         }
-        setRegenMessage(`Regenerated via ${data.model || 'DeepSeek V4.1 Flash'} (${data.latencyMs}ms)`)
+        setRegenMessage(`Regenerated in ${data.latencyMs}ms`)
         setTimeout(() => setRegenMessage(''), 4000)
       }
     } catch (err: any) {
@@ -283,7 +283,7 @@ export function Animated${comp}() {
   }, [activeSpec, tuningDuration, tuningStiffness, tuningDamping, tuningMass, codeTab])
 
   const handleCopyCode = () => {
-    navigator.clipboard.writeText(generatedCode)
+    navigator.clipboard?.writeText(generatedCode).catch(() => {})
     setCopiedCode(true)
     setTimeout(() => setCopiedCode(false), 2000)
   }
@@ -322,14 +322,10 @@ export function Animated${comp}() {
   }, [simulateReducedMotion, isTriggered, activeSpec, tuningDuration])
 
   return (
-    <div className="mx-auto max-w-7xl pb-16 space-y-6">
+    <div className="w-full pb-16 space-y-6">
       {/* Studio Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
-            <MousePointerClick size={14} />
-            <span>Phase 6 — Motion Studio</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Micro-Interactions & Spring Physics
           </h1>
@@ -473,9 +469,9 @@ export function Animated${comp}() {
                   key={spec.name}
                   type="button"
                   onClick={() => handleSelectSpec(spec)}
-                  className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all cursor-pointer ${isSelected
-                      ? 'border border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
-                      : 'border border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
+                  className={`w-full text-left rounded-[var(--radius-sm)] p-2.5 transition-all cursor-pointer border ${isSelected
+                      ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
+                      : 'border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                     }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -546,7 +542,8 @@ export function Animated${comp}() {
             <CardContent className="p-4 space-y-4">
               {/* INTERACTIVE STAGE CANVAS */}
               <div
-                className={`relative flex min-h-[300px] flex-col items-center justify-center rounded-[var(--radius-lg)] border p-8 transition-colors ${
+                data-preview-theme={previewTheme}
+                className={`preview-viewport-isolated relative flex min-h-[300px] flex-col items-center justify-center rounded-[var(--radius-lg)] border p-8 transition-colors ${
                   previewTheme === 'dark'
                     ? 'border-neutral-800 bg-neutral-950 text-neutral-100 shadow-inner'
                     : 'border-[var(--border-default)] bg-gradient-to-b from-[var(--surface-primary)] to-[var(--surface-secondary)] text-[var(--text-primary)]'
@@ -678,7 +675,7 @@ export function Animated${comp}() {
                   {isSaving ? (
                     <>
                       <Loader2 size={13} className="animate-spin" />
-                      <span>Saving to Canonical Spec...</span>
+                      <span>Saving Physics...</span>
                     </>
                   ) : saveSuccess ? (
                     <>
@@ -688,7 +685,7 @@ export function Animated${comp}() {
                   ) : (
                     <>
                       <Save size={13} />
-                      <span>Save Physics to Canonical Model</span>
+                      <span>Save Physics Settings</span>
                     </>
                   )}
                 </Button>
@@ -791,9 +788,6 @@ export function Animated${comp}() {
                   <div>
                     <span className="text-xs font-semibold  tracking-wider text-[var(--text-tertiary)] block">
                       AI Micro-Interaction Generator
-                    </span>
-                    <span className="text-[10px] text-[var(--text-secondary)]">
-                      DeepSeek V4.1 Flash Physics Engine
                     </span>
                   </div>
                   <Sparkles size={14} className="text-amber-500" />

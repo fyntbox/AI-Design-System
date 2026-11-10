@@ -10,17 +10,24 @@ export function generateDtcgTokens(spec: DesignSystemSpecification): Record<stri
   // 1. Spacing tokens
   if (spec.foundations?.spacing) {
     const spacingObj: Record<string, unknown> = {}
-    for (const [step, val] of Object.entries(spec.foundations.spacing.scale)) {
-      spacingObj[step] = {
-        $type: 'dimension',
-        $value: val,
-        $description: `Spacing scale ${step}`,
+    const spacingScale =
+      (spec.foundations.spacing as any).scale ||
+      (typeof spec.foundations.spacing === 'object' && !('base' in spec.foundations.spacing) ? spec.foundations.spacing : {})
+    for (const [step, val] of Object.entries(spacingScale)) {
+      if (typeof val === 'string' || typeof val === 'number') {
+        spacingObj[step] = {
+          $type: 'dimension',
+          $value: val,
+          $description: `Spacing scale ${step}`,
+        }
       }
     }
     root['spacing'] = spacingObj
 
     const radiusObj: Record<string, unknown> = {}
-    for (const [key, val] of Object.entries(spec.foundations.spacing.radius)) {
+    const radiusScale =
+      (spec.foundations.spacing as any).radius || (spec.foundations as any).radius || {}
+    for (const [key, val] of Object.entries(radiusScale)) {
       if (val) {
         radiusObj[key] = {
           $type: 'dimension',
@@ -35,10 +42,14 @@ export function generateDtcgTokens(spec: DesignSystemSpecification): Record<stri
   // 2. Typography tokens
   if (spec.foundations?.typography) {
     const typeObj: Record<string, unknown> = {}
+    const primaryFont =
+      spec.foundations.typography.fontFamilies?.primary ||
+      (spec.foundations.typography as any).primaryFont ||
+      'Inter'
     typeObj['fontFamily'] = {
       primary: {
         $type: 'fontFamily',
-        $value: spec.foundations.typography.fontFamilies.primary,
+        $value: primaryFont,
       },
     }
     root['typography'] = typeObj
@@ -69,12 +80,18 @@ export function generateDtcgTokens(spec: DesignSystemSpecification): Record<stri
       surface: {
         primary: {
           $type: 'color',
-          $value: spec.themes.light.surface.primary,
+          $value:
+            typeof spec.themes.light.surface === 'string'
+              ? spec.themes.light.surface
+              : spec.themes.light.surface?.primary || '#F8FAFC',
           $description: 'Primary container surface',
         },
         secondary: {
           $type: 'color',
-          $value: spec.themes.light.surface.secondary,
+          $value:
+            typeof spec.themes.light.surface === 'string'
+              ? spec.themes.light.surface
+              : spec.themes.light.surface?.secondary || '#F1F5F9',
           $description: 'Secondary container surface',
         },
       },

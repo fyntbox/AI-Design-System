@@ -9,6 +9,8 @@ import {
   type ComponentCategory,
   CANONICAL_COMPONENTS,
   findCanonicalComponent,
+  extractPromptColorIntent,
+  generateHarmonious11StepScale,
 } from '@ds-os/design-core'
 import {
   generateSpacingScale,
@@ -17,6 +19,7 @@ import {
   generateMotionFoundations,
   CANONICAL_MOTION_SPECS,
 } from '@ds-os/design-tokens'
+import { selectComponentsForIntent } from './component-selector'
 import {
   buildIntentPrompt,
   IntentSchema,
@@ -61,6 +64,15 @@ export async function generateFoundationSystem(
     input.onProgress?.(stage, progress, msg)
   }
 
+  // Pre-extract deterministic user color & typography directives from prompt
+  const userDirectives = extractPromptColorIntent(input.description)
+  if (userDirectives.primaryColor) {
+    console.log(`[Orchestrator] Detected explicit user primary color: ${userDirectives.primaryColor} (${userDirectives.primaryColorName || 'custom'})`)
+  }
+  if (userDirectives.secondaryColor) {
+    console.log(`[Orchestrator] Detected explicit user secondary color: ${userDirectives.secondaryColor} (${userDirectives.secondaryColorName || 'custom'})`)
+  }
+
   // Check if OpenRouter API is configured
   const hasKey = openRouterClient.isConfigured()
 
@@ -72,6 +84,7 @@ export async function generateFoundationSystem(
   try {
     // STAGE 1: INTENT ANALYSIS (Fast Model: GLM-5.3-flash)
     notify('intent_analysis', 15, 'Analyzing product requirements and domain...')
+    console.log('[Orchestrator] Stage 1: Intent Analysis...')
     const intentPrompt = buildIntentPrompt(input)
     const intentRes = await openRouterClient.generate<Intent>({
       role: 'fast',
@@ -83,9 +96,23 @@ export async function generateFoundationSystem(
     })
     const intent = intentRes.data
 
+    // Enforce explicit prompt colors in case LLM missed them
+    if (userDirectives.primaryColor) {
+      intent.primaryColorHint = userDirectives.primaryColor
+    }
+    if (userDirectives.secondaryColor) {
+      intent.secondaryColorHint = userDirectives.secondaryColor
+    }
+    if (userDirectives.fontMood && !intent.fontMood) {
+      intent.fontMood = userDirectives.fontMood
+    }
+
+    console.log('[Orchestrator] Intent:', intent.domain, intent.dataDensity, intent.fontMood, 'Primary:', intent.primaryColorHint, 'Secondary:', intent.secondaryColorHint)
+
     // STAGE 2: BRAND & VISUAL STRATEGY (Design Model: Kimi k2.6)
     notify('brand_strategy', 30, 'Synthesizing brand architecture and color harmony...')
-    const brandPrompt = buildBrandPrompt(intent, input.projectName)
+    console.log('[Orchestrator] Stage 2: Brand Strategy...')
+    const brandPrompt = buildBrandPrompt(intent, input.projectName, input.description)
     const brandRes = await openRouterClient.generate<BrandDirection>({
       role: 'design',
       messages: [
@@ -96,47 +123,84 @@ export async function generateFoundationSystem(
     })
     const brand = brandRes.data
 
-    // STAGE 3: COLOR FOUNDATIONS (Design Model: Kimi k2.6)
-    notify('color_generation', 50, 'Generating 11-step primitive color scales...')
-    const colorPrompt = buildColorPrompt(intent, brand)
-    const colorRes = await openRouterClient.generate<ColorFoundations>({
-      role: 'design',
-      messages: [
-        { role: 'system', content: colorPrompt.system },
-        { role: 'user', content: colorPrompt.user },
-      ],
-      schema: ColorFoundationsSchema as any,
-    })
-    const colors = colorRes.data
+    // Enforce brand colors from explicit user prompt directives
+    if (userDirectives.primaryColor) {
+      brand.accentHarmonies.primary = userDirectives.primaryColor
+      brand.colorStrategy.primary = userDirectives.primaryColor
+    }
+    if (userDirectives.secondaryColor) {
+      brand.accentHarmonies.secondary = userDirectives.secondaryColor
+      brand.colorStrategy.secondary = userDirectives.secondaryColor
+    }
+    if (userDirectives.neutralTemperature) {
+      brand.neutralTemperature = userDirectives.neutralTemperature
+    }
 
-    // STAGE 4: TYPOGRAPHY HIERARCHY (Design Model: Kimi k2.6)
-    notify('typography_generation', 65, 'Constructing proportional typography scale...')
-    const typePrompt = buildTypographyPrompt(intent)
-    const typeRes = await openRouterClient.generate<TypographyFoundations>({
-      role: 'design',
-      messages: [
-        { role: 'system', content: typePrompt.system },
-        { role: 'user', content: typePrompt.user },
-      ],
-      schema: TypographyFoundationsSchema as any,
-    })
+    console.log('[Orchestrator] Brand primary:', brand.accentHarmonies.primary, 'secondary:', brand.accentHarmonies.secondary, 'neutral:', brand.neutralTemperature)
+
+    // STAGE 3 & 4: CONCURRENT COLOR & TYPOGRAPHY SYNTHESIS (Parallel AI calls)
+    notify('color_generation', 50, 'Generating 11-step primitive color scales & typography hierarchy in parallel...')
+    console.log('[Orchestrator] Stage 3 & 4: Concurrently generating Colors and Typography...')
+
+    const colorPrompt = buildColorPrompt(intent, brand)
+    const typePrompt = buildTypographyPrompt(intent, input.description)
+
+    const [colorRes, typeRes] = await Promise.all([
+      openRouterClient.generate<ColorFoundations>({
+        role: 'design',
+        messages: [
+          { role: 'system', content: colorPrompt.system },
+          { role: 'user', content: colorPrompt.user },
+        ],
+        schema: ColorFoundationsSchema as any,
+      }),
+      openRouterClient.generate<TypographyFoundations>({
+        role: 'design',
+        messages: [
+          { role: 'system', content: typePrompt.system },
+          { role: 'user', content: typePrompt.user },
+        ],
+        schema: TypographyFoundationsSchema as any,
+      }),
+    ])
+
+    const colors = colorRes.data
     const typography = typeRes.data
+
+    // Anchor Primary scale to exact user-requested primary hex
+    const targetPrimary = userDirectives.primaryColor || brand.accentHarmonies.primary
+    if (targetPrimary) {
+      if (colors.primary['600']?.toLowerCase() !== targetPrimary.toLowerCase()) {
+        console.log(`[Orchestrator] Re-anchoring primary scale 600 step to user directive: ${targetPrimary}`)
+        colors.primary = generateHarmonious11StepScale(targetPrimary, '600') as any
+      }
+    }
+
+    // Anchor Secondary scale to exact user-requested secondary hex
+    const targetSecondary = userDirectives.secondaryColor || brand.accentHarmonies.secondary
+    if (targetSecondary) {
+      if (!colors.secondary || colors.secondary['600']?.toLowerCase() !== targetSecondary.toLowerCase()) {
+        console.log(`[Orchestrator] Generating secondary scale 600 step from user directive: ${targetSecondary}`)
+        colors.secondary = generateHarmonious11StepScale(targetSecondary, '600') as any
+      }
+    }
+
+    console.log('[Orchestrator] Colors primary[600]:', colors.primary['600'], 'secondary[600]:', colors.secondary?.['600'])
+
+    if (userDirectives.fontPreference) {
+      const fontName = userDirectives.fontPreference.split(',')[0]?.trim() || 'Inter'
+      typography.fontFamily.sans = userDirectives.fontPreference
+      typography.fontFamilies.sans = { name: fontName, stack: userDirectives.fontPreference }
+      typography.fontFamily.heading = userDirectives.fontPreference
+      typography.fontFamilies.heading = { name: fontName, stack: userDirectives.fontPreference }
+    }
+    console.log('[Orchestrator] Typography sans:', typography.fontFamily.sans?.slice(0, 40))
 
     // STAGE 5: DETERMINISTIC SCALES (TypeScript - Spacing, Radius, Grid)
     notify('deterministic_scales', 75, 'Computing 4px baseline spacing and responsive grid...')
 
-    // STAGE 6: DUAL THEME MAPPING (Light & Dark Modes)
-    notify('theme_mapping', 85, 'Mapping semantic tokens for dual light/dark themes...')
-    const themePrompt = buildThemePrompt(colors)
-    const themeRes = await openRouterClient.generate<DualTheme>({
-      role: 'design',
-      messages: [
-        { role: 'system', content: themePrompt.system },
-        { role: 'user', content: themePrompt.user },
-      ],
-      schema: DualThemeSchema as any,
-    })
-    const themes = themeRes.data
+    // STAGE 6: SEMANTIC THEME INVERSION (Instant Deterministic WCAG 2.2 AA/AAA)
+    notify('theme_mapping', 85, 'Inverting semantic tokens for dual light/dark themes with WCAG AA enforcement...')
 
     // STAGE 7: WCAG CONTRAST VERIFICATION
     notify('contrast_verification', 92, 'Auditing WCAG 2.1 AA/AAA contrast ratios...')
@@ -159,6 +223,7 @@ export async function generateFoundationSystem(
         colors: {
           brand: {
             primary: colors.primary,
+            secondary: colors.secondary || generateHarmonious11StepScale(targetSecondary || '#06b6d4', '600'),
           },
           neutral: colors.neutral,
           status: {
@@ -190,6 +255,12 @@ export async function generateFoundationSystem(
               '700': '#1d4ed8',
               '900': '#1e3a8a',
             },
+          },
+          border: {
+            subtle: colors.neutral['100'] || '#f1f5f9',
+            default: colors.neutral['200'] || '#e2e8f0',
+            strong: colors.neutral['400'] || '#94a3b8',
+            focus: colors.primary['600'] || '#635bff',
           },
         },
         typography: {
@@ -248,58 +319,64 @@ export async function generateFoundationSystem(
       },
       themes: {
         light: {
-          background: { default: colors.neutral['50'], canvas: '#ffffff' },
+          background: { default: colors.neutral['50'] || '#ffffff', canvas: '#ffffff' },
           surface: {
             primary: '#ffffff',
-            secondary: colors.neutral['100'],
-            tertiary: colors.neutral['200'],
+            secondary: colors.neutral['50'] || '#f8fafc',
+            tertiary: colors.neutral['100'] || '#f1f5f9',
           },
           text: {
-            primary: colors.neutral['900'],
-            secondary: colors.neutral['600'],
-            tertiary: colors.neutral['400'],
-            inverse: colors.neutral['50'],
+            primary: colors.neutral['900'] || '#0f172a',
+            secondary: colors.neutral['600'] || '#475569',
+            tertiary: colors.neutral['400'] || '#94a3b8',
+            inverse: '#ffffff',
           },
           border: {
-            default: colors.neutral['200'],
-            strong: colors.neutral['400'],
+            subtle: colors.neutral['100'] || '#f1f5f9',
+            default: colors.neutral['200'] || '#e2e8f0',
+            strong: colors.neutral['400'] || '#94a3b8',
           },
           action: {
             primary: colors.primary['600'],
             primaryHover: colors.primary['700'],
             primaryForeground: '#ffffff',
+            secondary: colors.secondary?.['600'] || colors.secondary?.['500'] || '#06b6d4',
+            secondaryHover: colors.secondary?.['700'] || colors.secondary?.['600'] || '#0891b2',
           },
           status: {
-            success: '#10b981',
-            warning: '#f59e0b',
-            danger: '#ef4444',
-            info: '#3b82f6',
+            success: colors.functional?.success || '#10b981',
+            warning: colors.functional?.warning || '#f59e0b',
+            danger: colors.functional?.error || '#ef4444',
+            info: colors.functional?.info || '#3b82f6',
           },
           focus: {
             ring: colors.primary['600'],
           },
         },
         dark: {
-          background: { default: colors.neutral['950'], canvas: colors.neutral['900'] },
+          background: { default: colors.neutral['950'] || '#020617', canvas: colors.neutral['900'] || '#0f172a' },
           surface: {
-            primary: colors.neutral['900'],
-            secondary: colors.neutral['800'],
-            tertiary: colors.neutral['700'],
+            primary: colors.neutral['900'] || '#0f172a',
+            secondary: colors.neutral['800'] || '#1e293b',
+            tertiary: colors.neutral['700'] || '#334155',
           },
           text: {
-            primary: colors.neutral['50'],
-            secondary: colors.neutral['400'],
-            tertiary: colors.neutral['500'],
-            inverse: colors.neutral['900'],
+            primary: colors.neutral['50'] || '#f8fafc',
+            secondary: colors.neutral['400'] || '#94a3b8',
+            tertiary: colors.neutral['500'] || '#64748b',
+            inverse: colors.neutral['950'] || '#020617',
           },
           border: {
-            default: colors.neutral['800'],
-            strong: colors.neutral['600'],
+            subtle: colors.neutral['900'] || '#0f172a',
+            default: colors.neutral['800'] || '#1e293b',
+            strong: colors.neutral['700'] || '#334155',
           },
           action: {
-            primary: colors.primary['500'],
-            primaryHover: colors.primary['400'],
+            primary: colors.primary['500'] || colors.primary['600'],
+            primaryHover: colors.primary['400'] || colors.primary['500'],
             primaryForeground: '#ffffff',
+            secondary: colors.secondary?.['500'] || colors.secondary?.['400'] || '#06b6d4',
+            secondaryHover: colors.secondary?.['400'] || colors.secondary?.['300'] || '#22d3ee',
           },
           status: {
             success: '#34d399',
@@ -308,11 +385,18 @@ export async function generateFoundationSystem(
             info: '#60a5fa',
           },
           focus: {
-            ring: colors.primary['500'],
+            ring: colors.primary['500'] || colors.primary['600'],
           },
         },
       },
-      components: CANONICAL_COMPONENTS,
+      components: selectComponentsForIntent({
+        rawPrompt: input.description,
+        productType: (intentRes.data as any)?.project?.productType,
+        domain: (intentRes.data as any)?.project?.domain,
+        targetAudience: Array.isArray((intentRes.data as any)?.project?.targetAudience)
+          ? (intentRes.data as any)?.project?.targetAudience.join(', ')
+          : input.targetAudience,
+      }),
       motion: {
         durations: {
           instant: '50ms',
@@ -334,21 +418,23 @@ export async function generateFoundationSystem(
       },
     }
 
-    notify('completed', 100, 'Design system generated and validated successfully.')
+    notify('completed', 100, 'Design system generated and persisted! Redirecting...')
+    console.log('[Orchestrator] ✓ Complete:', input.projectName, '- primary:', colors.primary['600'])
 
     return {
       data: canonicalSpec,
       rawText: JSON.stringify(canonicalSpec),
       model: brandRes.model,
       usage: {
-        promptTokens: intentRes.usage.promptTokens + brandRes.usage.promptTokens + colorRes.usage.promptTokens,
-        completionTokens: intentRes.usage.completionTokens + brandRes.usage.completionTokens + colorRes.usage.completionTokens,
-        totalTokens: intentRes.usage.totalTokens + brandRes.usage.totalTokens + colorRes.usage.totalTokens,
+        promptTokens: intentRes.usage.promptTokens + brandRes.usage.promptTokens + colorRes.usage.promptTokens + typeRes.usage.promptTokens,
+        completionTokens: intentRes.usage.completionTokens + brandRes.usage.completionTokens + colorRes.usage.completionTokens + typeRes.usage.completionTokens,
+        totalTokens: intentRes.usage.totalTokens + brandRes.usage.totalTokens + colorRes.usage.totalTokens + typeRes.usage.totalTokens,
       },
       latencyMs: Date.now() - startTime,
     }
   } catch (err) {
-    console.error('[Orchestrator] AI generation encountered error, falling back to deterministic synthesis:', err)
+    console.error('[Orchestrator] AI generation error:', err instanceof Error ? err.message : String(err))
+    console.log('[Orchestrator] Falling back to deterministic synthesis...')
     return synthesizeDeterministicSystem(input)
   }
 }
@@ -360,8 +446,9 @@ export async function generateFoundationSystem(
 export function synthesizeDeterministicSystem(
   input: GenerateDesignSystemPromptInput
 ): OpenRouterResponse<DesignSystemSpecification> {
-  const isDarkVibe = /dark|dev|console|cyber/i.test(input.description)
-  const isWarmVibe = /warm|creative|studio|editorial|organic/i.test(input.description)
+  const directives = extractPromptColorIntent(input.description)
+  const isDarkVibe = directives.neutralTemperature === 'slate' || /dark|dev|console|cyber/i.test(input.description)
+  const isWarmVibe = directives.neutralTemperature === 'stone' || /warm|creative|studio|editorial|organic/i.test(input.description)
 
   const neutralBase = isDarkVibe
     ? {
@@ -405,19 +492,13 @@ export function synthesizeDeterministicSystem(
         '950': '#09090b',
       }
 
-  const primaryScale = {
-    '50': '#eef2ff',
-    '100': '#e0e7ff',
-    '200': '#c7d2fe',
-    '300': '#a5b4fc',
-    '400': '#818cf8',
-    '500': '#6366f1',
-    '600': '#4f46e5',
-    '700': '#4338ca',
-    '800': '#3730a3',
-    '900': '#312e81',
-    '950': '#1e1b4b',
-  }
+  const primaryHex = directives.primaryColor || '#635bff'
+  const secondaryHex = directives.secondaryColor || '#06b6d4'
+
+  const primaryScale = generateHarmonious11StepScale(primaryHex, '600')
+  const secondaryScale = generateHarmonious11StepScale(secondaryHex, '600')
+
+  const fontSans = directives.fontPreference || 'Inter, Geist, ui-sans-serif, system-ui, -apple-system, sans-serif'
 
   const spec: DesignSystemSpecification = {
     version: '1.0.0',
@@ -430,6 +511,7 @@ export function synthesizeDeterministicSystem(
       colors: {
         brand: {
           primary: primaryScale,
+          secondary: secondaryScale,
         },
         neutral: neutralBase,
         status: {
@@ -438,10 +520,16 @@ export function synthesizeDeterministicSystem(
           danger: { '50': '#fef2f2', '500': '#ef4444', '600': '#dc2626', '700': '#b91c1c', '900': '#7f1d1d' },
           info: { '50': '#eff6ff', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '900': '#1e3a8a' },
         },
+        border: {
+          subtle: neutralBase['100'],
+          default: neutralBase['200'],
+          strong: neutralBase['400'],
+          focus: primaryScale['600'] || primaryHex,
+        },
       },
       typography: {
         fontFamilies: {
-          primary: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          primary: fontSans,
           mono: 'ui-monospace, Menlo, Monaco, Consolas, monospace',
         },
         scale: {
@@ -507,13 +595,16 @@ export function synthesizeDeterministicSystem(
           inverse: neutralBase['50'],
         },
         border: {
+          subtle: neutralBase['100'],
           default: neutralBase['200'],
           strong: neutralBase['400'],
         },
         action: {
-          primary: neutralBase['900'],
-          primaryHover: neutralBase['700'],
+          primary: primaryScale['600'] || primaryHex,
+          primaryHover: primaryScale['700'] || primaryHex,
           primaryForeground: '#ffffff',
+          secondary: secondaryScale['600'] || secondaryHex,
+          secondaryHover: secondaryScale['700'] || secondaryHex,
         },
         status: {
           success: '#10b981',
@@ -522,7 +613,7 @@ export function synthesizeDeterministicSystem(
           info: '#3b82f6',
         },
         focus: {
-          ring: neutralBase['900'],
+          ring: primaryScale['600'] || primaryHex,
         },
       },
       dark: {
@@ -539,13 +630,16 @@ export function synthesizeDeterministicSystem(
           inverse: neutralBase['900'],
         },
         border: {
+          subtle: neutralBase['900'],
           default: neutralBase['800'],
           strong: neutralBase['600'],
         },
         action: {
-          primary: '#ffffff',
-          primaryHover: neutralBase['200'],
-          primaryForeground: neutralBase['950'],
+          primary: primaryScale['500'] || primaryHex,
+          primaryHover: primaryScale['400'] || primaryHex,
+          primaryForeground: '#ffffff',
+          secondary: secondaryScale['500'] || secondaryHex,
+          secondaryHover: secondaryScale['400'] || secondaryHex,
         },
         status: {
           success: '#34d399',
@@ -554,11 +648,16 @@ export function synthesizeDeterministicSystem(
           info: '#60a5fa',
         },
         focus: {
-          ring: '#ffffff',
+          ring: primaryScale['500'] || primaryHex,
         },
       },
     },
-    components: CANONICAL_COMPONENTS,
+    components: selectComponentsForIntent({
+      rawPrompt: input.description,
+      productType: 'SaaS Platform',
+      domain: 'Cloud Software',
+      targetAudience: input.targetAudience || 'Product teams and developers',
+    }),
     motion: generateMotionFoundations(),
   }
 

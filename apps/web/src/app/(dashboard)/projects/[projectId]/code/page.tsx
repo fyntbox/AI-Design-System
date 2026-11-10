@@ -14,6 +14,7 @@ import {
 export const metadata: Metadata = {
   title: 'Code Studio & Export',
 }
+export const dynamic = 'force-dynamic'
 
 export default async function CodePage({
   params,

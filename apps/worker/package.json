@@ -10,17 +10,25 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@ds-os/ai-engine": "workspace:*",
-    "@ds-os/ai-model-router": "workspace:*",
-    "@ds-os/ai-prompts": "workspace:*",
-    "@ds-os/database": "workspace:*",
-    "@ds-os/design-core": "workspace:*",
-    "@ds-os/design-validators": "workspace:*",
-    "@ds-os/shared": "workspace:*",
+    "@dso/generation-engine": "workspace:*",
+    "@dso/ai-orchestrator": "workspace:*",
+    "@dso/ai-guardrails": "workspace:*",
+    "@dso/figma-integration": "workspace:*",
+    "@dso/documentation-engine": "workspace:*",
+    "@dso/design-system-core": "workspace:*",
+    "@dso/schemas": "workspace:*",
+    "@dso/types": "workspace:*",
+    "@ds-os/ai-engine": "*",
+    "@ds-os/ai-model-router": "*",
+    "@ds-os/ai-prompts": "*",
+    "@ds-os/database": "*",
+    "@ds-os/design-core": "*",
+    "@ds-os/design-validators": "*",
+    "@ds-os/shared": "*",
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.3"

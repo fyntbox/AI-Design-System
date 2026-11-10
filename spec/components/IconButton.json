@@ -1,0 +1,111 @@
+{
+  "component": "IconButton",
+  "version": "1.0.0",
+  "description": "Interactive action button featuring a leading icon glyph paired with a text label.",
+  "anatomy": [
+    "root",
+    "icon",
+    "label"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["primary", "secondary", "outline", "ghost", "danger", "focus"],
+      "default": "primary",
+      "description": "Visual weight and surface treatment"
+    },
+    "icon": {
+      "type": "slot",
+      "optional": false,
+      "description": "Leading icon element (e.g. glyph or SVG)"
+    },
+    "label": {
+      "type": "string",
+      "optional": false,
+      "description": "Descriptive text label accompanying the icon"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction and applies muted styling"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&:not(:hover):not(:active):not(:disabled)",
+      "description": "Rest state"
+    },
+    "hover": {
+      "css": "&:hover:not(:disabled)",
+      "description": "Hover state"
+    },
+    "active": {
+      "css": "&:active:not(:disabled)",
+      "description": "Pressed state"
+    },
+    "focusVisible": {
+      "css": "&:focus-visible",
+      "description": "Focus ring"
+    },
+    "disabled": {
+      "css": "&:disabled, &[aria-disabled='true']",
+      "description": "Disabled state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "16px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "minHeight": "36px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 6px)",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "variants": {
+      "primary": {
+        "backgroundColor": "var(--action-primary, #635bff)",
+        "color": "var(--action-primary-foreground, #ffffff)",
+        "borderColor": "transparent"
+      },
+      "secondary": {
+        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
+        "color": "var(--text-primary, #111827)",
+        "borderColor": "var(--border-default, #e5e7eb)"
+      },
+      "outline": {
+        "backgroundColor": "transparent",
+        "color": "var(--text-primary, #111827)",
+        "borderColor": "var(--border-default, #e5e7eb)"
+      },
+      "ghost": {
+        "backgroundColor": "transparent",
+        "color": "var(--text-secondary, #4b5563)",
+        "borderColor": "transparent"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Label text wraps or truncates depending on container.",
+    "noLabel": "Icon button must include descriptive label or aria-label.",
+    "minWidth": "Maintains minimum 44px touch target."
+  },
+  "a11y": {
+    "role": "button",
+    "keyboard": ["Enter activates button", "Space activates button"],
+    "aria": [
+      "aria-label reflects the combined icon action and text label",
+      "aria-disabled='true' when disabled"
+    ]
+  }
+}
+

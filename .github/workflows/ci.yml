@@ -1,109 +1,56 @@
-name: CI
+name: Monorepo CI
 
 on:
   push:
     branches: [main, develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
-  # Use a dummy DATABASE_URL for typecheck/lint steps (no real DB needed)
-  DATABASE_URL: "postgresql://user:password@localhost:5432/design_os?pgbouncer=true"
+  NODE_ENV: test
+  DATABASE_URL: "postgresql://user:password@localhost:5432/design_os?schema=public"
   DIRECT_URL: "postgresql://user:password@localhost:5432/design_os"
-  REDIS_URL: "redis://localhost:6379"
   OPENROUTER_API_KEY: "dummy"
-  AI_MODEL_DESIGN: "moonshotai/kimi-k2.6"
-  AI_MODEL_COMPONENTS: "deepseek/deepseek-v4.1-flash"
-  AI_MODEL_FAST: "z-ai/glm-5.3-flash"
-  AI_MODEL_FALLBACK: "deepseek/deepseek-v4.1-flash"
+  APP_ENCRYPTION_SECRET: "0123456789abcdef0123456789abcdef"
+  FIGMA_ENCRYPTION_KEY: "0123456789abcdef0123456789abcdef"
+  # Zero-Redis architecture: No Redis or BullMQ required
 
 jobs:
-  lint-and-typecheck:
-    name: Lint & Typecheck
+  validate:
+    name: Validate Monorepo (Typecheck, Lint, Test, Build)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v3
         with:
-          version: 11
+          version: 9.15.0
 
-      - name: Setup Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: pnpm
+          cache: 'pnpm'
 
-      - name: Install dependencies
+      - name: Install Monorepo Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Prisma client
-        run: pnpm db:generate
-        working-directory: packages/database
+      - name: Generate Prisma Client
+        run: pnpm --filter @ds-os/database exec prisma generate
 
-      - name: Lint
-        run: pnpm lint
+      - name: Monorepo Typecheck
+        run: pnpm turbo typecheck
 
-      - name: Typecheck
-        run: pnpm typecheck
-
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    needs: lint-and-typecheck
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Generate Prisma client
-        run: pnpm db:generate
-        working-directory: packages/database
-
-      - name: Build
-        run: pnpm build
-
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    needs: lint-and-typecheck
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Generate Prisma client
-        run: pnpm db:generate
-        working-directory: packages/database
-
-      - name: Run tests
+      - name: Unit & Integration Tests (Zero Redis)
         run: pnpm test
 
+      - name: Monorepo Production Build
+        run: pnpm turbo build

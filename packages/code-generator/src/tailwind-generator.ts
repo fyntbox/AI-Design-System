@@ -19,9 +19,10 @@ export function generateTailwindV4Theme(spec: DesignSystemSpecification): string
   lines.push('')
   lines.push('  --font-sans: var(--font-family-primary);')
 
-  if (spec.foundations.spacing?.radius) {
+  const radiusMap = (spec.foundations.spacing as any)?.radius || (spec.foundations as any)?.radius
+  if (radiusMap) {
     lines.push('')
-    for (const key of Object.keys(spec.foundations.spacing.radius)) {
+    for (const key of Object.keys(radiusMap)) {
       lines.push(`  --radius-${key}: var(--radius-${key});`)
     }
   }

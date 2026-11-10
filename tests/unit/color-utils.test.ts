@@ -5,6 +5,8 @@ import {
   rgbToHsl,
   getContrastRatio,
   checkWcagCompliance,
+  generateHarmonious11StepScale,
+  extractPromptColorIntent,
 } from '../../packages/design-core/src/utilities/color-utils'
 
 describe('color-utils', () => {
@@ -40,5 +42,30 @@ describe('color-utils', () => {
     const result = checkWcagCompliance('#cccccc', '#ffffff')
     assert.equal(result.isAccessible, false)
     assert.equal(result.level, 'FAIL')
+  })
+
+  it('accurately extracts primary (#635BFF) and secondary (#06B6D4) from user prompt', () => {
+    const userPrompt = `Create a premium, modern, AI-first SaaS design system with a clean, sophisticated, and futuristic product vibe. Use **Electric Indigo (#635BFF) as the primary brand color** and **Vibrant Cyan (#06B6D4) as the secondary brand color**, supported by subtle violet gradients, balanced neutral surfaces, and semantic colors. Use a typography mood that feels contemporary, professional, and highly readable, preferably Inter or Geist.`
+
+    const intent = extractPromptColorIntent(userPrompt)
+    assert.equal(intent.primaryColor, '#635bff')
+    assert.equal(intent.primaryColorName, 'Electric Indigo')
+    assert.equal(intent.secondaryColor, '#06b6d4')
+    assert.equal(intent.secondaryColorName, 'Vibrant Cyan')
+    assert.ok(intent.fontPreference?.includes('Inter'))
+    assert.ok(intent.fontPreference?.includes('Geist'))
+    assert.equal(intent.hasAiComponents, true)
+  })
+
+  it('generates monotonic 11-step harmonious scale preserving exact anchor hex', () => {
+    const indigoScale = generateHarmonious11StepScale('#635BFF', '600')
+    assert.equal(indigoScale['600'], '#635bff')
+    assert.ok(indigoScale['50'].startsWith('#'))
+    assert.ok(indigoScale['950'].startsWith('#'))
+
+    const cyanScale = generateHarmonious11StepScale('#06B6D4', '600')
+    assert.equal(cyanScale['600'], '#06b6d4')
+    assert.ok(cyanScale['50'].startsWith('#'))
+    assert.ok(cyanScale['950'].startsWith('#'))
   })
 })

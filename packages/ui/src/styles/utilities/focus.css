@@ -1,0 +1,12 @@
+/* Accessible Focus Ring Indicators */
+
+:focus-visible {
+  outline: 1px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Remove default outline when mouse clicking unless keyboard navigating */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+

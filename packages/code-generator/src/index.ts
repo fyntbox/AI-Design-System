@@ -5,3 +5,6 @@ export * from './docs-generator'
 export * from './react-generator'
 export * from './motion-code-generator'
 export * from './bundle-generator'
+export * from './code-connect-generator'
+export * from './test-generator'
+

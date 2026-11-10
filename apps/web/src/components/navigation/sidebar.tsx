@@ -4,19 +4,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard,
-  FolderKanban,
+  Folders,
   PlusCircle,
   Palette,
   SunMoon,
   Component,
-  MousePointerClick,
   Code2,
   BookOpenText,
   Figma,
   Cpu,
-  History,
-  Sliders,
-  ChevronRight,
   Layers,
 } from 'lucide-react'
 
@@ -37,7 +33,7 @@ const STATIC_NAV: NavSection[] = [
     title: 'Workspace',
     items: [
       { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-      { label: 'All Projects', href: '/projects', icon: FolderKanban },
+      { label: 'All Projects', href: '/projects', icon: Folders },
     ],
   },
 ]
@@ -47,11 +43,9 @@ function ProjectNav({ projectId }: { projectId: string }) {
   const items: NavItem[] = [
     { label: 'Overview', href: base, icon: LayoutDashboard },
     { label: 'Foundations', href: `${base}/foundations`, icon: Palette },
-    { label: 'Themes', href: `${base}/themes`, icon: SunMoon },
     { label: 'Components', href: `${base}/components`, icon: Component },
-    { label: 'Motion Studio', href: `${base}/motion`, icon: MousePointerClick },
     { label: 'Code Studio', href: `${base}/code`, icon: Code2 },
-    { label: 'Style Guide', href: `${base}/guide`, icon: BookOpenText },
+    { label: 'Documentation', href: `${base}/documentation`, icon: BookOpenText },
   ]
 
   const integrations: NavItem[] = [
@@ -59,16 +53,10 @@ function ProjectNav({ projectId }: { projectId: string }) {
     { label: 'MCP Server', href: `${base}/integrations/mcp`, icon: Cpu },
   ]
 
-  const manage: NavItem[] = [
-    { label: 'Version History', href: `${base}/versions`, icon: History },
-    { label: 'Project Settings', href: `${base}/settings`, icon: Sliders },
-  ]
-
   return (
     <>
       <NavSection title="Design System" items={items} />
       <NavSection title="Integrations" items={integrations} />
-      <NavSection title="Manage" items={manage} />
     </>
   )
 }
@@ -88,7 +76,7 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
               <Link
                 href={href as any}
                 className={`group flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-xs font-medium transition-all ${active
-                    ? 'bg-[#121212] text-white shadow-xs [&_*]:text-white'
+                    ? 'bg-[var(--action-primary)] text-[var(--text-inverse)] shadow-xs [&_*]:text-[var(--text-inverse)]'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]'
                   }`}
               >
@@ -97,7 +85,7 @@ function NavSection({ title, items }: { title: string; items: NavItem[] }) {
                     size={16}
                     className={
                       active
-                        ? 'text-white'
+                        ? 'text-[var(--text-inverse)]'
                         : 'text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] transition-colors'
                     }
                   />
@@ -133,7 +121,7 @@ export function Sidebar() {
       {/* Brand Header */}
       <div className="flex h-16 items-center justify-between px-4">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[#121212] text-white shadow-xs">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] bg-[var(--action-primary)] text-[var(--text-inverse)] shadow-xs">
             <Layers size={16} />
           </div>
           <div className="flex flex-col">
@@ -152,7 +140,7 @@ export function Sidebar() {
         <Link
           href="/projects/new"
           className={`flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-semibold transition-all ${pathname === '/projects/new'
-              ? 'bg-[#121212] text-white [&_*]:text-white'
+              ? 'bg-[var(--action-primary)] text-[var(--text-inverse)] [&_*]:text-[var(--text-inverse)]'
               : 'border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-tertiary)]'
             }`}
         >
@@ -168,24 +156,6 @@ export function Sidebar() {
         ))}
         {projectId && !isNewProject && <ProjectNav projectId={projectId} />}
       </nav>
-
-      {/* User Footer with ample bottom padding to clear dev badges */}
-      <div className="p-3 pb-16 mb-2">
-        <div className="flex items-center gap-3 rounded-[var(--radius-md)] p-2 hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#121212] text-xs font-bold text-white shadow-xs shrink-0">
-            D
-          </div>
-          <div className="flex flex-1 flex-col min-w-0">
-            <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
-              Dev Workspace
-            </span>
-            <span className="flex items-center gap-1.5 text-[10px] text-[var(--text-tertiary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              Admin • OpenRouter Ready
-            </span>
-          </div>
-        </div>
-      </div>
     </aside>
   )
 }

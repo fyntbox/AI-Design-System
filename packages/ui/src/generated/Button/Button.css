@@ -1,0 +1,92 @@
+/* Scoped CSS for Button — strictly design tokens, zero raw hex */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body-sm, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-body-sm, 20px);
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast, 150ms) var(--easing-standard, ease),
+              border-color var(--duration-fast, 150ms) var(--easing-standard, ease),
+              color var(--duration-fast, 150ms) var(--easing-standard, ease),
+              box-shadow var(--duration-fast, 150ms) var(--easing-standard, ease);
+}
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #121212);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Variants */
+.ds-button--primary {
+  background-color: var(--color-action-primary, #121212);
+  color: var(--color-action-primary-foreground, #ffffff);
+}
+.ds-button--primary:hover:not(:disabled) {
+  background-color: var(--color-action-primary-hover, #262626);
+}
+
+.ds-button--secondary {
+  background-color: var(--color-surface-secondary, #f3f4f6);
+  color: var(--color-text-primary, #121212);
+  border-color: var(--color-border-default, #e5e7eb);
+}
+.ds-button--secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-tertiary, #e5e7eb);
+}
+
+.ds-button--outline {
+  background-color: transparent;
+  color: var(--color-action-primary, #121212);
+  border-color: var(--color-action-primary, #121212);
+}
+.ds-button--outline:hover:not(:disabled) {
+  background-color: var(--color-surface-secondary, #f3f4f6);
+}
+
+.ds-button--ghost {
+  background-color: transparent;
+  color: var(--color-text-primary, #121212);
+  border-color: transparent;
+}
+.ds-button--ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-secondary, #f3f4f6);
+}
+
+.ds-button--danger {
+  background-color: var(--color-status-danger, #ef4444);
+  color: #ffffff;
+}
+.ds-button--danger:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.ds-button__spinner {
+  display: inline-flex;
+  margin-right: 8px;
+}
+.ds-button__spin-icon {
+  width: 14px;
+  height: 14px;
+  animation: ds-spin 1s linear infinite;
+}
+@keyframes ds-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

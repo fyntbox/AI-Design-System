@@ -1,0 +1,27 @@
+{
+  "name": "@dso/types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./design-system": "./src/design-system/index.ts",
+    "./generation": "./src/generation/index.ts",
+    "./agents": "./src/agents/index.ts",
+    "./api": "./src/api/index.ts"
+  },
+  "dependencies": {
+    "@dso/schemas": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "*",
+    "typescript": "^5.6.3"
+  }
+}
+

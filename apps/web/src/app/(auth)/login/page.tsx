@@ -34,7 +34,7 @@ export default function LoginPage() {
             Design System OS
           </h1>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            AI-Native Platform for Canonical Design Systems
+            AI-Native Platform for Modern Design Systems
           </p>
         </div>
 
@@ -53,6 +53,7 @@ export default function LoginPage() {
                 id="email"
                 type="email"
                 value="dev@designsystem.internal"
+                readOnly
                 disabled
                 className="bg-[var(--surface-secondary)] text-[var(--text-secondary)] cursor-not-allowed"
               />

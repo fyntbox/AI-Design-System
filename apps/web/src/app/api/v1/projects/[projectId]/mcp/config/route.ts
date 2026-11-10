@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { getMonorepoRoot } from '@/lib/storage-file'
 
 export async function GET(
   _request: Request,
@@ -6,8 +7,8 @@ export async function GET(
 ) {
   try {
     const { projectId } = await params
-    const projectDir = process.cwd().replace(/\\/g, '/')
-    const mcpServerPath = `${projectDir}/apps/mcp-server/dist/server.js`
+    const projectDir = getMonorepoRoot()
+    const mcpBridgePath = `${projectDir}/scripts/mcp-stdio.js`
 
     const configs = {
       antigravity: {
@@ -17,10 +18,10 @@ export async function GET(
           mcpServers: {
             'design-system-os': {
               command: 'node',
-              args: [mcpServerPath],
+              args: [mcpBridgePath],
               env: {
                 PROJECT_ID: projectId,
-                NODE_ENV: 'production',
+                NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
               },
             },
           },
@@ -32,11 +33,7 @@ export async function GET(
         config: {
           mcpServers: {
             'design-system-os': {
-              command: 'node',
-              args: [mcpServerPath],
-              env: {
-                PROJECT_ID: projectId,
-              },
+              url: 'http://localhost:3000/api/mcp/sse',
             },
           },
         },
@@ -48,9 +45,10 @@ export async function GET(
           mcpServers: {
             'design-system-os': {
               command: 'node',
-              args: [mcpServerPath],
+              args: [mcpBridgePath],
               env: {
                 PROJECT_ID: projectId,
+                NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
               },
             },
           },
@@ -63,9 +61,10 @@ export async function GET(
           mcpServers: {
             'design-system-os': {
               command: 'node',
-              args: [mcpServerPath],
+              args: [mcpBridgePath],
               env: {
                 PROJECT_ID: projectId,
+                NEXT_MCP_URL: 'http://localhost:3000/api/mcp',
               },
             },
           },
@@ -77,12 +76,8 @@ export async function GET(
         config: {
           servers: {
             'design-system-os': {
-              type: 'stdio',
-              command: 'node',
-              args: [mcpServerPath],
-              env: {
-                PROJECT_ID: projectId,
-              },
+              type: 'sse',
+              url: 'http://localhost:3000/api/mcp/sse',
             },
           },
         },
@@ -91,8 +86,9 @@ export async function GET(
 
     return NextResponse.json({
       projectId,
-      serverPath: mcpServerPath,
-      sseEndpoint: `/api/v1/mcp?projectId=${projectId}`,
+      serverPath: mcpBridgePath,
+      sseEndpoint: 'http://localhost:3000/api/mcp/sse',
+      jsonrpcEndpoint: 'http://localhost:3000/api/mcp',
       configs,
     })
   } catch (error: any) {

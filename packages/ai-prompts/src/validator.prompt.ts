@@ -1,4 +1,19 @@
 import { z } from 'zod'
+import {
+  AuditIssueSchema,
+  AuditCategoryScoreSchema,
+  DesignSystemAuditReportSchema,
+  type DesignSystemAuditReport,
+  buildDesignAuditorPrompt,
+} from './design-auditor.prompt'
+
+export {
+  AuditIssueSchema,
+  AuditCategoryScoreSchema,
+  DesignSystemAuditReportSchema,
+  type DesignSystemAuditReport,
+  buildDesignAuditorPrompt,
+}
 
 export const FastValidationResultSchema = z.object({
   isValid: z.boolean(),
@@ -17,4 +32,3 @@ Return pure valid JSON matching FastValidationResultSchema.`,
 Payload: ${JSON.stringify(generatedPayload).substring(0, 4000)}`,
   }
 }
-

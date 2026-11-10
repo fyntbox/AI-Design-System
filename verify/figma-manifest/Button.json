@@ -1,0 +1,33 @@
+{
+  "component": "Button",
+  "generatedAt": "2026-11-09T00:00:00.000Z",
+  "componentSetNodeId": "101:200",
+  "variants": [
+    {
+      "nodeId": "101:201",
+      "properties": { "variant": "primary", "size": "sm", "state": "default" },
+      "layout": { "height": 32, "paddingTop": 4, "paddingRight": 12, "paddingBottom": 4, "paddingLeft": 12, "gap": 4, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "101:202",
+      "properties": { "variant": "primary", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 16, "paddingBottom": 8, "paddingLeft": 16, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "101:203",
+      "properties": { "variant": "primary", "size": "lg", "state": "default" },
+      "layout": { "height": 48, "paddingTop": 12, "paddingRight": 24, "paddingBottom": 12, "paddingLeft": 24, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "101:204",
+      "properties": { "variant": "secondary", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 16, "paddingBottom": 8, "paddingLeft": 16, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "101:205",
+      "properties": { "variant": "ghost", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 16, "paddingBottom": 8, "paddingLeft": 16, "gap": 8, "borderRadius": 6 }
+    }
+  ]
+}
+

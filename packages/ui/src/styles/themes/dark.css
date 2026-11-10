@@ -1,0 +1,52 @@
+[data-theme="dark"],
+[data-preview-theme="dark"] {
+  /* DARK THEME TOKENS (Source of Truth) */
+
+  --accent: #F9F9F9;
+
+  /* Backgrounds */
+  --bg-primary: #09090B;
+  --bg-secondary: #111113;
+  --bg-tertiary: #18181B;
+  --bg-canvas: #101113;
+  --bg-hover: #1C1D21;
+  --bg-sidebar: #111113;
+  --bg-editor: #09090B;
+  --bg-modal: #18181B;
+  --bg-topbar: #030303;
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+
+  /* Text */
+  --text-primary: #FAFAFA;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --text-placeholder: #71717A;
+  --text-disabled: #52525B;
+  --text-inverse: #121212;
+  --text-link: #F9F9F9;
+
+  /* Borders */
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-selected: #F9F9F9;
+  --border-focus: #F9F9F9;
+
+  /* Accent interactions */
+  --accent-hover: #E5E5E5;
+  --accent-pressed: #FFFFFF;
+
+  /* Utility */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --grid-dots-color: rgba(255, 255, 255, 0.06);
+
+  --skeleton-bg: linear-gradient(
+    90deg,
+    #18181B 25%,
+    #27272A 37%,
+    #18181B 63%
+  );
+
+  color-scheme: dark;
+}
+

@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createWholeDesignSystem } from '@/lib/design-system-generator'
-import { getAllProjects } from '@/lib/project-store'
+import { getAllProjectsFromDb } from '@/lib/project-store'
 import { activeJobs } from '@/lib/job-store'
 
 const GenerateRequestSchema = z.object({
+  jobId: z.string().optional(),
   projectName: z.string().min(1, 'Project name is required'),
   description: z.string().min(1, 'Description is required'),
   framework: z.string().default('react'),
@@ -23,11 +24,11 @@ export async function POST(req: Request) {
       )
     }
 
-    const { projectName, description, framework, platform } = parsed.data
-    const tempJobId = `job_${Date.now()}`
+    const { jobId: requestedJobId, projectName, description, framework, platform } = parsed.data
+    const jobId = requestedJobId || `job_${Date.now()}`
 
-    activeJobs.set(tempJobId, {
-      id: tempJobId,
+    activeJobs.set(jobId, {
+      id: jobId,
       projectId: '',
       status: 'RUNNING',
       progress: 10,
@@ -38,12 +39,13 @@ export async function POST(req: Request) {
 
     // Execute full end-to-end design system creation
     const result = await createWholeDesignSystem({
+      jobId,
       name: projectName,
       description,
       framework,
       platform,
       onProgress: (stage, progress, message) => {
-        const job = activeJobs.get(tempJobId)
+        const job = activeJobs.get(jobId)
         if (job) {
           job.stage = stage
           job.progress = progress
@@ -52,8 +54,8 @@ export async function POST(req: Request) {
       },
     })
 
-    // Update temp job with final project id
-    const job = activeJobs.get(tempJobId)
+    // Update job with final project id and completion status
+    const job = activeJobs.get(jobId)
     if (job) {
       job.projectId = result.project.id
       job.status = 'COMPLETED'
@@ -64,7 +66,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      jobId: result.jobId,
+      jobId,
       projectId: result.project.id,
       designSystem: result.designSystem,
       project: result.project,
@@ -80,6 +82,6 @@ export async function POST(req: Request) {
 
 export async function GET() {
   const jobs = Array.from(activeJobs.values()).reverse()
-  const projects = getAllProjects()
+  const projects = await getAllProjectsFromDb()
   return NextResponse.json({ jobs, projects })
 }

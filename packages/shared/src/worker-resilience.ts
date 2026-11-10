@@ -51,6 +51,15 @@ export function isTransientError(error: unknown): boolean {
     'fetch failed',
     'socket hang up',
     'database currently unreachable',
+    "can't reach database server",
+    'cant reach database server',
+    'reach database server',
+    'connection refused',
+    'econnrefused',
+    'ehostunreach',
+    'connection closed',
+    'connection terminated',
+    'closed the connection unexpectedly',
     'p1001', // Prisma connection error
     'too many requests',
   ]

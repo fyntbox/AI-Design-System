@@ -75,7 +75,7 @@ export function NumberInput({
     <div
       className={cn(
         'relative flex w-full items-center rounded-[2px] border border-[var(--border-default)] bg-[var(--surface-primary)] transition-all',
-        'focus-within:border-[var(--action-primary)] focus-within:ring-1 focus-within:ring-[var(--action-primary)]',
+        'focus-within:border-[var(--action-primary)]',
         'hover:border-[var(--border-strong)]',
         disabled && 'opacity-50 cursor-not-allowed',
         heightClass,

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "button": {
+    "primary": {
+      "bg": { "$value": "{color.action.primary}", "$type": "color" },
+      "bgHover": { "$value": "{color.action.primaryHover}", "$type": "color" },
+      "bgActive": { "$value": "{color.action.primaryActive}", "$type": "color" },
+      "text": { "$value": "{color.text.onPrimary}", "$type": "color" },
+      "bgDisabled": { "$value": "{color.surface.disabled}", "$type": "color" },
+      "textDisabled": { "$value": "{color.text.disabled}", "$type": "color" }
+    },
+    "secondary": {
+      "bg": { "$value": "{color.action.secondary}", "$type": "color" },
+      "bgHover": { "$value": "{color.action.secondaryHover}", "$type": "color" },
+      "bgActive": { "$value": "{color.action.secondaryActive}", "$type": "color" },
+      "text": { "$value": "{color.text.primary}", "$type": "color" },
+      "border": { "$value": "{color.border.default}", "$type": "color" }
+    },
+    "ghost": {
+      "bg": { "$value": "transparent", "$type": "color" },
+      "bgHover": { "$value": "{color.action.ghostHover}", "$type": "color" },
+      "bgActive": { "$value": "{color.action.ghostActive}", "$type": "color" },
+      "text": { "$value": "{color.text.primary}", "$type": "color" }
+    }
+  },
+  "input": {
+    "bg": { "$value": "{color.surface.primary}", "$type": "color" },
+    "text": { "$value": "{color.text.primary}", "$type": "color" },
+    "placeholder": { "$value": "{color.text.placeholder}", "$type": "color" },
+    "border": { "$value": "{color.border.strong}", "$type": "color" },
+    "borderFocus": { "$value": "{color.border.focus}", "$type": "color" },
+    "borderError": { "$value": "{color.border.error}", "$type": "color" },
+    "bgDisabled": { "$value": "{color.surface.disabled}", "$type": "color" },
+    "textDisabled": { "$value": "{color.text.disabled}", "$type": "color" }
+  },
+  "badge": {
+    "neutral": {
+      "bg": { "$value": "{color.surface.secondary}", "$type": "color" },
+      "text": { "$value": "{color.text.secondary}", "$type": "color" },
+      "border": { "$value": "{color.border.default}", "$type": "color" }
+    },
+    "success": {
+      "bg": { "$value": "{color.status.successBg}", "$type": "color" },
+      "text": { "$value": "{color.status.success}", "$type": "color" },
+      "border": { "$value": "transparent", "$type": "color" }
+    },
+    "warning": {
+      "bg": { "$value": "{color.status.warningBg}", "$type": "color" },
+      "text": { "$value": "{color.status.warning}", "$type": "color" },
+      "border": { "$value": "transparent", "$type": "color" }
+    },
+    "error": {
+      "bg": { "$value": "{color.status.errorBg}", "$type": "color" },
+      "text": { "$value": "{color.status.error}", "$type": "color" },
+      "border": { "$value": "transparent", "$type": "color" }
+    },
+    "info": {
+      "bg": { "$value": "{color.status.infoBg}", "$type": "color" },
+      "text": { "$value": "{color.status.info}", "$type": "color" },
+      "border": { "$value": "transparent", "$type": "color" }
+    }
+  }
+}
+

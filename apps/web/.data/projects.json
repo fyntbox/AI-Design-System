@@ -1,0 +1,93 @@
+[
+  {
+    "id": "hightech-design-system",
+    "name": "Hightech Design system",
+    "description": "Create a comprehensive, enterprise-grade Banking Design System for a modern digital banking platform, designed for retail banking customers, business banking users, and financial institutions. The visual identity should communicate trust, security, stability, transparency, and innovation through a clean, premium, professional interface. Use a sophisticated financial color palette with deep navy or dark blue as the primary color, complemented by teal or emerald green as the secondary color, neutral backgrounds, and carefully selected semantic colors for success, warning, error, and informational states. Establish a consistent design foundation covering color tokens, typography, spacing, grid, elevation, borders, radii, iconography, and responsive breakpoints. Include reusable components for account balances, transaction history, payment forms, money transfers, beneficiary management, cards, spending analytics, financial charts, loan summaries, savings goals, account statements, authentication, OTP verification, alerts, notifications, navigation, tables, filters, and data visualizations. Define component-specific variants, interaction states, accessibility requirements, validation patterns, and responsive behaviors. Prioritize data readability, clear financial information hierarchy, secure interactions, accessible color contrast, and frictionless transaction workflows. Support both light and dark themes, maintain WCAG 2.2 AA accessibility standards, and ensure consistent experiences across desktop, tablet, and mobile banking applications. The final design system should feel trustworthy, intuitive, scalable, and production-ready, suitable for a premium next-generation banking product.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-08T19:51:02.595Z",
+    "updatedAt": "2026-11-08T19:51:02.595Z",
+    "tokensCount": 97,
+    "componentsCount": 26,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "nexora-design-system",
+    "name": "Nexora Design system",
+    "description": "Create a premium design system for Nexora, a modern fintech analytics platform designed for young investors, financial analysts and startup founders. The product should feel trustworthy, intelligent, sophisticated and data-driven, combining a clean minimalist aesthetic with a modern technology-focused visual identity. Use deep navy (#101828) as the primary brand color, vibrant emerald green (#12B981) as the secondary accent, and neutral slate shades for supporting surfaces, borders and typography. Use Inter as the primary typeface with a clear typographic hierarchy, strong readability and medium-weight headings. Establish a comprehensive color system with primitive and semantic tokens, accessible light and dark themes, consistent spacing scales, an 8px-based layout system, standardized border radii and subtle interaction feedback. Generate a complete component library including buttons, icon buttons, links, inputs, textareas, search inputs, dropdowns, checkboxes, switches, badges, alerts, toasts, tooltips, cards, tables, avatars, dialogs, tabs, navigation elements, progress indicators and chart containers. Each component must include appropriate variants, small/medium/large sizes, interaction states, exact dimensions, four-way padding, icon spacing, anatomy and accessibility specifications. Define responsive behavior for desktop, tablet and mobile layouts. The overall experience should feel premium, precise, consistent and production-ready, similar to a high-quality enterprise fintech SaaS product. Ensure every component uses semantic design tokens and that all specifications remain consistent across light mode, dark mode, interactive previews, documentation and generated React components.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-07T05:46:44.578Z",
+    "updatedAt": "2026-11-07T05:46:44.578Z",
+    "tokensCount": 99,
+    "componentsCount": 38,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "healthcare-design-system",
+    "name": "Healthcare Design System",
+    "description": "A healthcare clinician portal with calm medical teal accents, high readability typography, soft borders, and strict WCAG AAA contrast compliance.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-06T20:00:04.190Z",
+    "updatedAt": "2026-11-06T20:00:04.190Z",
+    "tokensCount": 97,
+    "componentsCount": 26,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "modern-design-system",
+    "name": "Modern Design System",
+    "description": "A premium consumer marketplace with elegant typography, rich product card states, warm amber accents, and polished interactive micro-interactions.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-06T19:07:06.514Z",
+    "updatedAt": "2026-11-06T19:07:06.514Z",
+    "tokensCount": 97,
+    "componentsCount": 28,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "fintech-design-system",
+    "name": "Fintech Design System",
+    "description": "A modern wealth management & financial analytics platform. Crisp emerald green primary, neutral dark borders, clean tabular data display, and WCAG AAA compliance.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-06T08:11:42.674Z",
+    "updatedAt": "2026-11-06T08:11:42.674Z",
+    "tokensCount": 97,
+    "componentsCount": 29,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "banking-sector",
+    "name": "Banking Sector",
+    "description": "Create a comprehensive, enterprise-grade **Banking Design System** for a modern digital banking platform, designed for retail banking customers, business banking users, and financial institutions. The visual identity should communicate trust, security, stability, transparency, and innovation through a clean, premium, professional interface. Use a sophisticated financial color palette with deep navy or dark blue as the primary color, complemented by teal or emerald green as the secondary color, neutral backgrounds, and carefully selected semantic colors for success, warning, error, and informational states. Establish a consistent design foundation covering color tokens, typography, spacing, grid, elevation, borders, radii, iconography, and responsive breakpoints. Include reusable components for account balances, transaction history, payment forms, money transfers, beneficiary management, cards, spending analytics, financial charts, loan summaries, savings goals, account statements, authentication, OTP verification, alerts, notifications, navigation, tables, filters, and data visualizations. Define component-specific variants, interaction states, accessibility requirements, validation patterns, and responsive behaviors. Prioritize data readability, clear financial information hierarchy, secure interactions, accessible color contrast, and frictionless transaction workflows. Support both light and dark themes, maintain WCAG 2.2 AA accessibility standards, and ensure consistent experiences across desktop, tablet, and mobile banking applications. The final design system should feel trustworthy, intuitive, scalable, and production-ready, suitable for a premium next-generation banking product.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-08T09:25:21.941Z",
+    "updatedAt": "2026-11-08T09:25:21.941Z",
+    "tokensCount": 97,
+    "componentsCount": 26,
+    "models": "z-ai/glm-5.3"
+  },
+  {
+    "id": "banking-design-system",
+    "name": "Banking Design System",
+    "description": "Create a comprehensive, enterprise-grade Banking Design System for a modern digital banking platform, designed for retail banking customers, business banking users, and financial institutions. The visual identity should communicate trust, security, stability, transparency, and innovation through a clean, premium, professional interface. Use a sophisticated financial color palette with deep navy or dark blue as the primary color, complemented by teal or emerald green as the secondary color, neutral backgrounds, and carefully selected semantic colors for success, warning, error, and informational states. Establish a consistent design foundation covering color tokens, typography, spacing, grid, elevation, borders, radii, iconography, and responsive breakpoints. Include reusable components for account balances, transaction history, payment forms, money transfers, beneficiary management, cards, spending analytics, financial charts, loan summaries, savings goals, account statements, authentication, OTP verification, alerts, notifications, navigation, tables, filters, and data visualizations. Define component-specific variants, interaction states, accessibility requirements, validation patterns, and responsive behaviors. Prioritize data readability, clear financial information hierarchy, secure interactions, accessible color contrast, and frictionless transaction workflows. Support both light and dark themes, maintain WCAG 2.2 AA accessibility standards, and ensure consistent experiences across desktop, tablet, and mobile banking applications. The final design system should feel trustworthy, intuitive, scalable, and production-ready, suitable for a premium next-generation banking product.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-08T13:24:20.050Z",
+    "updatedAt": "2026-11-08T13:24:20.050Z",
+    "tokensCount": 97,
+    "componentsCount": 26,
+    "models": "z-ai/glm-5.3"
+  }
+]

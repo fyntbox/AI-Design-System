@@ -1,0 +1,100 @@
+{
+  "component": "SearchInput",
+  "version": "1.0.0",
+  "description": "Specialized search field featuring a leading search glyph paired with placeholder label, width of at least 350px, and keyboard shortcut support.",
+  "anatomy": [
+    "root",
+    "searchIcon",
+    "input",
+    "shortcutBadge"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["default", "filled", "with-shortcut", "focus", "error", "read-only"],
+      "default": "default",
+      "description": "Surface background and visual styling"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Search documentation, components...",
+      "optional": true,
+      "description": "Search placeholder label"
+    },
+    "shortcut": {
+      "type": "string",
+      "default": "⌘K",
+      "optional": true,
+      "description": "Trailing keyboard shortcut indicator"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&:not(:focus-within):not(:disabled)",
+      "description": "Rest state"
+    },
+    "focus": {
+      "css": "&:focus-within",
+      "description": "Active focus state"
+    },
+    "disabled": {
+      "css": "&:has(:disabled)",
+      "description": "Disabled state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "minHeight": "38px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "minWidth": "350px",
+    "borderRadius": "var(--radius-md, 6px)",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary, #ffffff)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-primary, #111827)"
+      },
+      "filled": {
+        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-primary, #111827)"
+      },
+      "with-shortcut": {
+        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
+        "borderColor": "var(--border-default, #e5e7eb)",
+        "color": "var(--text-primary, #111827)"
+      }
+    }
+  },
+  "edgeCases": {
+    "minWidth": "Container maintains minimum width of 350px.",
+    "noLabel": "Accessible name provided via aria-label='Search'."
+  },
+  "a11y": {
+    "role": "searchbox",
+    "keyboard": ["Tab focuses search input", "Escape clears query"],
+    "aria": [
+      "aria-label='Search'",
+      "role='searchbox'"
+    ]
+  }
+}
+

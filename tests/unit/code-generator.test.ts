@@ -211,4 +211,51 @@ describe('code-generator (Phase 7)', () => {
     assert.strictEqual(bundle.zipBuffer[2], 0x03)
     assert.strictEqual(bundle.zipBuffer[3], 0x04)
   })
+
+  it('strictly isolates specification-only components as contracts marked Pending Implementation', () => {
+    const mixedSpec: DesignSystemSpecification = {
+      ...mockSpec,
+      components: [
+        {
+          name: 'Button',
+          category: 'actions',
+          variants: ['primary'],
+          sizes: ['md'],
+          states: ['default'],
+          lifecycle: {
+            specificationStatus: 'approved',
+            reactStatus: 'production-ready',
+            figmaStatus: 'published',
+            documentationStatus: 'validated',
+          },
+        },
+        {
+          name: 'PromptInput',
+          category: 'advanced',
+          variants: ['default', 'compact'],
+          sizes: ['md', 'lg'],
+          states: ['default', 'focus'],
+          lifecycle: {
+            specificationStatus: 'approved',
+            reactStatus: 'not-implemented',
+            figmaStatus: 'ready',
+            documentationStatus: 'generated',
+          },
+        },
+      ],
+    }
+
+    const suite = generateReactComponentSuite(mixedSpec)
+    assert.ok(suite['Button.tsx'], 'Production component must be generated')
+    assert.strictEqual(suite['PromptInput.tsx'], undefined, 'Spec-only component must not generate dummy React component')
+    assert.ok(suite['contracts/PromptInput.types.ts'], 'Spec-only component must generate contract types')
+
+    const contractCode = suite['contracts/PromptInput.types.ts']!
+    assert.ok(contractCode.includes('@status Pending Implementation'))
+    assert.ok(contractCode.includes('export interface PromptInputProps'))
+
+    const indexCode = suite['index.ts']!
+    assert.ok(indexCode.includes("export * from './Button';"))
+    assert.ok(indexCode.includes("export type * from './contracts/PromptInput.types';"))
+  })
 })

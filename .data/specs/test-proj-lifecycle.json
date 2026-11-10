@@ -1,0 +1,88 @@
+{
+  "name": "Test Design System",
+  "version": "1.0.0",
+  "description": "Design system for testing diff and version engine",
+  "framework": "react",
+  "platform": "web",
+  "mode": [
+    "light",
+    "dark"
+  ],
+  "foundations": {
+    "colors": {
+      "brand": {
+        "primary": {
+          "500": "#0055ff"
+        }
+      }
+    },
+    "typography": {},
+    "spacing": {
+      "scale": {
+        "4": "16px"
+      },
+      "radius": {
+        "md": "8px"
+      }
+    },
+    "grid": {}
+  },
+  "themes": {
+    "light": {
+      "background": {
+        "primary": "#ffffff"
+      }
+    },
+    "dark": {
+      "background": {
+        "primary": "#121212"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "category": "actions",
+      "variants": [
+        "primary",
+        "secondary"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "default",
+        "hover"
+      ],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      ],
+      "accessibility": {
+        "ariaRole": "button",
+        "keyboardNav": [
+          "Space",
+          "Enter"
+        ],
+        "focusIndicator": "2px solid brand-500"
+      }
+    }
+  ],
+  "tokens": {
+    "color": {
+      "brand": {
+        "500": {
+          "id": "col-brand-500",
+          "name": "brand-500",
+          "value": "#0055ff",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

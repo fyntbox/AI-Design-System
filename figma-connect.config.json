@@ -1,0 +1,6 @@
+{
+  "codeConnect": {
+    "include": ["figma-connect/**/*.figma.tsx"]
+  }
+}
+

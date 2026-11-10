@@ -1,0 +1,20 @@
+{
+  "name": "Design System OS",
+  "id": "1394132939463",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/index.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:3000",
+      "http://localhost:3001"
+    ],
+    "reasoning": "Synchronize design tokens and components with local Design System OS Next.js server"
+  }
+}
+

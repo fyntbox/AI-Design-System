@@ -22,6 +22,7 @@ import {
 } from '@ds-os/design-tokens'
 import {
   MCP_TOOL_NAMES,
+  MCP_TOOLS_CATALOG,
   MCP_RESOURCE_TEMPLATES,
   GetDesignSystemInputSchema,
   GetDesignSystemSummaryInputSchema,
@@ -50,7 +51,37 @@ import {
   ProposeTokenUpdateInputSchema,
   ProposeComponentUpdateInputSchema,
   CreateDesignSystemChangeInputSchema,
+  GetDesignSystemOverviewInputSchema,
+  GetBrandAndAccessibilityGuidelinesInputSchema,
+  GetAllDesignTokensInputSchema,
+  GetColorPaletteInputSchema,
+  GetThemeColorsInputSchema,
+  GetSpacingAndLayoutInputSchema,
+  GetComponentDetailsInputSchema,
+  GetComponentReactCodeInputSchema,
+  AuditCodeComplianceInputSchema,
+  GetDocumentationInputSchema,
+  GetComponentDimensionsInputSchema,
+  GetComponentSpacingInputSchema,
+  GetComponentUsageInputSchema,
 } from '@ds-os/mcp-contracts'
+import {
+  generateMasterDocs,
+  generateDeveloperDocs,
+  generateAgentDocs,
+  generateOverviewSection,
+  generateFoundationsSection,
+  generateThemesSection,
+  generateLayoutSection,
+  generateComponentSpecificationsSection,
+  generateInteractionGuidelinesSection,
+  generateMotionGuidelinesSection,
+  generateUsageGuidelinesSection,
+  generateFigmaIntegrationSection,
+  validateDocumentation,
+  checkDocumentationFreshness,
+  regenerateOutdatedDocumentation,
+} from '@dso/documentation-engine'
 
 // In-memory proposal store for write tools
 export const proposedChangesStore: Array<{
@@ -238,21 +269,39 @@ export function createMcpServer() {
   )
 
   // -------------------------------------------------------------
-  // List Tools Request Handler (25 Read Tools + 3 Write Tools)
+  // List Tools Request Handler (14 Consolidated Tools)
   // -------------------------------------------------------------
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     return {
-      tools: [
-        // 1. System retrieval (4)
-        {
-          name: 'get_design_system',
-          description: 'Retrieves the complete canonical design system specification for a project',
-          inputSchema: {
-            type: 'object',
-            properties: { projectId: { type: 'string', description: 'The project ID' } },
-            required: ['projectId'],
-          },
+      tools: MCP_TOOLS_CATALOG.map((t) => ({
+        name: t.name,
+        description: t.description,
+        inputSchema: {
+          type: 'object',
+          properties: t.params.reduce((acc, p) => {
+            acc[p.name] = {
+              type: p.type === 'object' ? 'object' : p.type === 'number' ? 'number' : 'string',
+              description: p.description,
+            }
+            return acc
+          }, {} as Record<string, any>),
+          required: t.params.filter((p) => p.required).map((p) => p.name),
         },
+      })),
+    }
+  })
+
+  // Legacy tool definitions preserved for reference
+  const _legacyTools = [
+    {
+      name: 'get_design_system',
+      description: 'Retrieves the complete canonical design system specification for a project',
+      inputSchema: {
+        type: 'object',
+        properties: { projectId: { type: 'string', description: 'The project ID' } },
+        required: ['projectId'],
+      },
+    },
         {
           name: 'get_design_system_summary',
           description: 'Retrieves an executive summary of the design system (foundations, token count, component count)',
@@ -562,9 +611,8 @@ export function createMcpServer() {
             required: ['projectId', 'changeType', 'payload', 'description'],
           },
         },
-      ],
-    }
-  })
+      ]
+      void _legacyTools
 
   // -------------------------------------------------------------
   // Tool Execution Handler
@@ -575,7 +623,7 @@ export function createMcpServer() {
     try {
       const toolName = name as (typeof MCP_TOOL_NAMES)[number]
 
-      switch (toolName) {
+      switch (toolName as string) {
         // --- System Retrieval ---
         case 'get_design_system': {
           const { projectId } = GetDesignSystemInputSchema.parse(args)
@@ -583,6 +631,7 @@ export function createMcpServer() {
           return { content: [{ type: 'text', text: JSON.stringify(spec, null, 2) }] }
         }
 
+        case 'get_design_system_overview':
         case 'get_design_system_summary': {
           const { projectId } = GetDesignSystemSummaryInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -599,6 +648,7 @@ export function createMcpServer() {
           return { content: [{ type: 'text', text: JSON.stringify(summary, null, 2) }] }
         }
 
+        case 'get_brand_and_accessibility_guidelines':
         case 'get_design_guidelines': {
           const { projectId } = GetDesignGuidelinesInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -653,6 +703,7 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
         }
 
         // --- Token Retrieval ---
+        case 'get_all_design_tokens':
         case 'get_design_tokens': {
           const { projectId, category } = GetDesignTokensInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -665,6 +716,7 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
           return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] }
         }
 
+        case 'get_color_palette':
         case 'get_color_tokens': {
           const { projectId, mode = 'both' } = GetColorTokensInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -689,6 +741,18 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
           }
         }
 
+        case 'get_spacing_and_layout': {
+          const { projectId } = GetSpacingAndLayoutInputSchema.parse(args)
+          const spec = await resolveProjectDesignSystem(projectId)
+          const spacingAndLayout = {
+            baseGrid: spec.foundations.spacing.base,
+            spacingScale: spec.foundations.spacing.scale,
+            radiusScale: spec.foundations.spacing.radius,
+            gridBreakpoints: spec.foundations.grid,
+          }
+          return { content: [{ type: 'text', text: JSON.stringify(spacingAndLayout, null, 2) }] }
+        }
+
         case 'get_spacing_tokens': {
           const { projectId } = GetSpacingTokensInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -705,9 +769,13 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
           }
         }
 
+        case 'get_theme_colors':
         case 'get_theme_tokens': {
-          const { projectId, mode } = GetThemeTokensInputSchema.parse(args)
+          const { projectId, mode = 'light' } = (args as any)
           const spec = await resolveProjectDesignSystem(projectId)
+          if (mode === 'both') {
+            return { content: [{ type: 'text', text: JSON.stringify(spec.themes, null, 2) }] }
+          }
           const theme = mode === 'dark' ? spec.themes.dark : spec.themes.light
           return { content: [{ type: 'text', text: JSON.stringify(theme, null, 2) }] }
         }
@@ -728,6 +796,7 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
           return { content: [{ type: 'text', text: JSON.stringify(matched, null, 2) }] }
         }
 
+        case 'get_component_details':
         case 'get_component':
         case 'get_component_specification': {
           const { projectId, componentName } = GetComponentInputSchema.parse(args)
@@ -796,6 +865,7 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
           }
         }
 
+        case 'get_component_react_code':
         case 'get_component_code': {
           const { projectId, componentName, target = 'react' } = GetComponentCodeInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -806,39 +876,9 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
             throw new Error(`Component "${componentName}" not found`)
           }
 
-          let code = comp.codeOutput?.react || ''
-          if (!code) {
-            // Generate standard component code template
-            code = `import React from 'react'
-
-export interface ${comp.name}Props extends React.HTMLAttributes<HTMLElement> {
-  variant?: ${comp.variants.map((v) => `'${v}'`).join(' | ')}
-  size?: ${comp.sizes.map((s) => `'${s}'`).join(' | ')}
-  disabled?: boolean
-  children?: React.ReactNode
-}
-
-export function ${comp.name}({
-  variant = '${comp.variants[0] || 'primary'}',
-  size = '${comp.sizes[1] || 'md'}',
-  disabled = false,
-  children,
-  className = '',
-  ...props
-}: ${comp.name}Props) {
-  return (
-    <div
-      role="${comp.accessibility?.role || 'region'}"
-      aria-disabled={disabled}
-      className={\`ds-${comp.name.toLowerCase()} ds-variant-\${variant} ds-size-\${size} \${className}\`}
-      {...props}
-    >
-      {children}
-    </div>
-  )
-}
-`
-          }
+          const code =
+            comp.codeOutput?.react ||
+            `export function ${comp.name}() {\n  return (\n    <div className="rounded-md border p-4 font-medium">\n      ${comp.name}\n    </div>\n  )\n}`
           return { content: [{ type: 'text', text: code }] }
         }
 
@@ -935,6 +975,7 @@ export function ${comp.name}({
           return { content: [{ type: 'text', text: JSON.stringify(rules, null, 2) }] }
         }
 
+        case 'audit_code_compliance':
         case 'validate_design_usage': {
           const { projectId, codeSnippet } = ValidateDesignUsageInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
@@ -1072,6 +1113,165 @@ export function ${comp.name}({
           }
         }
 
+        // --- Live Documentation & Component Anatomy (Phase 7) ---
+        case 'get_documentation': {
+          const { projectId, section, format } = GetDocumentationInputSchema.parse(args)
+          const spec = await resolveProjectDesignSystem(projectId)
+          const targetSection = (section || 'all').toLowerCase()
+
+          if (targetSection === 'all') {
+            const masterDocs = generateMasterDocs(spec as any)
+            return { content: [{ type: 'text', text: masterDocs }] }
+          }
+          if (targetSection === 'developer' || targetSection === 'developer-guide') {
+            const devDocs = generateDeveloperDocs(spec as any)
+            return { content: [{ type: 'text', text: devDocs }] }
+          }
+          if (targetSection === 'agent' || targetSection === 'ai-agent-guide' || targetSection === 'agents') {
+            const agentDocs = generateAgentDocs(spec as any)
+            return { content: [{ type: 'text', text: agentDocs }] }
+          }
+
+          let sectionDoc: any = null
+          switch (targetSection) {
+            case 'overview':
+              sectionDoc = generateOverviewSection(spec as any)
+              break
+            case 'color':
+            case 'colors':
+            case 'foundations':
+            case 'typography':
+              sectionDoc = generateFoundationsSection(spec as any)
+              break
+            case 'theme':
+            case 'themes':
+              sectionDoc = generateThemesSection(spec as any)
+              break
+            case 'spacing':
+            case 'layout':
+              sectionDoc = generateLayoutSection(spec as any)
+              break
+            case 'components':
+            case 'anatomy':
+              sectionDoc = generateComponentSpecificationsSection(spec as any)
+              break
+            case 'interactions':
+            case 'interaction':
+              sectionDoc = generateInteractionGuidelinesSection(spec as any)
+              break
+            case 'motion':
+              sectionDoc = generateMotionGuidelinesSection(spec as any)
+              break
+            case 'usage':
+              sectionDoc = generateUsageGuidelinesSection(spec as any)
+              break
+            case 'figma':
+              sectionDoc = generateFigmaIntegrationSection(spec as any)
+              break
+            default:
+              sectionDoc = generateOverviewSection(spec as any)
+          }
+
+          if (format === 'json') {
+            return { content: [{ type: 'text', text: JSON.stringify(sectionDoc, null, 2) }] }
+          }
+          return { content: [{ type: 'text', text: sectionDoc.markdownContent || sectionDoc.title }] }
+        }
+
+        case 'get_component_dimensions': {
+          const { projectId, componentName, size } = GetComponentDimensionsInputSchema.parse(args)
+          const spec = await resolveProjectDesignSystem(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system. Available components: ${spec.components?.map(c => c.name).join(', ')}`)
+          }
+
+          const targetSize = (size || 'md') as 'sm' | 'md' | 'lg'
+          const dim = comp.dimensions?.[targetSize] || comp.dimensions?.md || {
+            height: 40,
+            padding: { top: 8, right: 16, bottom: 8, left: 16 },
+            minWidth: 80,
+            borderRadius: 6,
+          }
+
+          const dimensionsPayload = {
+            componentName: comp.name,
+            size: targetSize,
+            height: dim.height,
+            minWidth: dim.minWidth,
+            padding: dim.padding,
+            minimumTargetSize: (comp as any).minimumTargetSize || 44,
+            borderRadius: dim.borderRadius || 6,
+            borderWidth: 1,
+            unit: 'px',
+            touchTargetCompliant: ((comp as any).minimumTargetSize || 44) >= 44,
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(dimensionsPayload, null, 2) }] }
+        }
+
+        case 'get_component_spacing': {
+          const { projectId, componentName } = GetComponentSpacingInputSchema.parse(args)
+          const spec = await resolveProjectDesignSystem(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system.`)
+          }
+
+          const mdDim = comp.dimensions?.md || { padding: { top: 8, right: 16, bottom: 8, left: 16 } }
+          const spacingPayload = {
+            componentName: comp.name,
+            iconGap: (comp as any).iconGap || 8,
+            iconSize: (comp as any).iconSize || 16,
+            horizontalPadding: mdDim.padding?.left || 16,
+            verticalPadding: mdDim.padding?.top || 8,
+            containerMargin: 0,
+            baseScaleMultiple: '4px',
+            spatialRules: [
+              `Icon-to-text spacing is strictly bound to ${(comp as any).iconGap || 8}px.`,
+              `Horizontal padding is ${mdDim.padding?.left || 16}px; vertical padding is ${mdDim.padding?.top || 8}px.`,
+              `All bounding box dimensions conform to the 4px baseline grid.`,
+            ],
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(spacingPayload, null, 2) }] }
+        }
+
+        case 'get_component_usage': {
+          const { projectId, componentName } = GetComponentUsageInputSchema.parse(args)
+          const spec = await resolveProjectDesignSystem(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system.`)
+          }
+
+          const usagePayload = {
+            componentName: comp.name,
+            category: comp.category,
+            description: comp.description || `${comp.name} UI component.`,
+            do: [
+              `Use ${comp.name} with semantic variant tokens only.`,
+              `Ensure interactive hit target satisfies minimum 44px boundary.`,
+              `Preserve 4-directional padding geometry without overriding inline styles.`,
+            ],
+            dont: [
+              `Do not introduce arbitrary non-scale padding or custom pixel heights.`,
+              `Do not use raw hex colors or break semantic theme bindings.`,
+              `Do not shrink touch target below 44px on mobile viewports.`,
+            ],
+            accessibility: {
+              wcagLevel: 'WCAG 2.1 AA',
+              minimumContrast: '4.5:1 for label text',
+              keyboardSupport: ['Enter / Space to activate', 'Tab to focus', 'Escape to dismiss/cancel'],
+              ariaAttributes: (comp as any).ariaAttributes || ['aria-label', 'aria-disabled'],
+            },
+            variants: comp.variants || ['primary', 'secondary', 'outline', 'ghost'],
+            sizes: ['sm', 'md', 'lg'],
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(usagePayload, null, 2) }] }
+        }
+
         default:
           throw new Error(`Unknown MCP tool: ${name}`)
       }
@@ -1137,6 +1337,30 @@ export function ${comp.name}({
           description: 'Current semver, release metadata, and timestamp',
           mimeType: 'application/json',
         },
+        {
+          uri: 'designsystem://project/{id}/documentation',
+          name: 'Full Master Documentation',
+          description: 'Comprehensive living documentation conforming to 11 canonical sections in markdown format',
+          mimeType: 'text/markdown',
+        },
+        {
+          uri: 'designsystem://project/{id}/documentation/developer-guide',
+          name: 'Developer Implementation Guide',
+          description: 'Targeted developer instructions for consuming tokens, Tailwind classes, and React components',
+          mimeType: 'text/markdown',
+        },
+        {
+          uri: 'designsystem://project/{id}/documentation/ai-agent-guide',
+          name: 'AI Agent Guardrails & Guidelines',
+          description: 'Zero-tolerance constraints, component selection rules, and anti-hallucination policies for AI coding agents',
+          mimeType: 'text/markdown',
+        },
+        {
+          uri: 'designsystem://project/{id}/components/{name}/documentation',
+          name: 'Component Deep Documentation',
+          description: 'Authoritative component specification including 4-way padding, dimensions, hit area, and React TSX',
+          mimeType: 'text/markdown',
+        },
       ],
     }
   })
@@ -1146,14 +1370,26 @@ export function ${comp.name}({
   // -------------------------------------------------------------
   server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
     const uri = request.params.uri
-    const match = uri.match(/^designsystem:\/\/project\/([^/]+)\/(.+)$/)
 
-    if (!match || !match[1] || !match[2]) {
+    let projectId = 'default'
+    let resourceType = ''
+
+    const projectMatch = uri.match(/^designsystem:\/\/project\/([^/]+)\/(.+)$/)
+    const altProjectMatch = uri.match(/^design-system:\/\/project\/([^/]+)\/(.+)$/)
+    const altDirectMatch = uri.match(/^design-system:\/\/(.+)$/)
+
+    if (projectMatch && projectMatch[1] && projectMatch[2]) {
+      projectId = projectMatch[1]
+      resourceType = projectMatch[2]
+    } else if (altProjectMatch && altProjectMatch[1] && altProjectMatch[2]) {
+      projectId = altProjectMatch[1]
+      resourceType = altProjectMatch[2]
+    } else if (altDirectMatch && altDirectMatch[1]) {
+      resourceType = altDirectMatch[1]
+    } else {
       throw new Error(`Invalid resource URI format: ${uri}`)
     }
 
-    const projectId = match[1]
-    const resourceType = match[2]
     const spec = await resolveProjectDesignSystem(projectId)
 
     switch (resourceType) {
@@ -1255,8 +1491,86 @@ export function ${comp.name}({
           ],
         }
 
-      default:
+      case 'documentation':
+        return {
+          contents: [
+            {
+              uri,
+              mimeType: 'text/markdown',
+              text: generateMasterDocs(spec as any),
+            },
+          ],
+        }
+
+      case 'documentation/developer-guide':
+      case 'developer-guide':
+        return {
+          contents: [
+            {
+              uri,
+              mimeType: 'text/markdown',
+              text: generateDeveloperDocs(spec as any),
+            },
+          ],
+        }
+
+      case 'documentation/ai-agent-guide':
+      case 'ai-agent-guide':
+        return {
+          contents: [
+            {
+              uri,
+              mimeType: 'text/markdown',
+              text: generateAgentDocs(spec as any),
+            },
+          ],
+        }
+
+      default: {
+        const compDocMatch = resourceType.match(/^components\/([^/]+)\/documentation$/)
+        if (compDocMatch && compDocMatch[1]) {
+          const compName = compDocMatch[1]
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === compName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${compName}" not found in design system.`)
+          }
+          const mdDim = comp.dimensions?.md || { padding: { top: 8, right: 16, bottom: 8, left: 16 }, height: 40, minWidth: 80 }
+          const docText = `# ${comp.name} Component Specification
+
+## Overview
+${comp.description || `The ${comp.name} component provides interactive controls adhering to canonical tokens.`}
+
+## Anatomy & Dimensions (Size: Medium)
+- **Height**: \`${mdDim.height || 40}px\`
+- **Minimum Width**: \`${mdDim.minWidth || 80}px\`
+- **Padding**: Top: \`${mdDim.padding?.top || 8}px\`, Right: \`${mdDim.padding?.right || 16}px\`, Bottom: \`${mdDim.padding?.bottom || 8}px\`, Left: \`${mdDim.padding?.left || 16}px\`
+- **Interactive Hit Area**: \`${(comp as any).minimumTargetSize || 44}px\` minimum (WCAG 2.5.5 touch target size decoupled from visual boundary)
+- **Auto Layout Gap**: \`${(comp as any).iconGap || 8}px\`
+- **Border Radius**: \`${(mdDim as any).borderRadius || 6}px\`
+
+## Accessibility & Guardrails
+- Conformance: **WCAG 2.1 AA**
+- Minimum Text Contrast: **4.5:1**
+- Keyboard Activation: \`Enter\` or \`Space\`
+- Focus Indicator: 2px visible outline with 2px offset
+
+## Code Connect Reference
+- Component: \`${comp.name}\`
+- Code Connect Path: \`src/components/ui/${comp.name.toLowerCase()}.figma.tsx\`
+`
+          return {
+            contents: [
+              {
+                uri,
+                mimeType: 'text/markdown',
+                text: docText,
+              },
+            ],
+          }
+        }
+
         throw new Error(`Unknown resource type: ${resourceType}`)
+      }
     }
   })
 

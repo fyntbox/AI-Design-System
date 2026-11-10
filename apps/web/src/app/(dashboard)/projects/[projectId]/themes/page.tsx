@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from
 import { getProjectDesignSystemSpec } from '@/lib/job-store'
 
 export const metadata: Metadata = { title: 'Theme Studio' }
+export const dynamic = 'force-dynamic'
 
 export default async function ThemesPage({
   params,
@@ -55,14 +56,10 @@ export default async function ThemesPage({
   ]
 
   return (
-    <div className="mx-auto max-w-6xl pb-16 space-y-8">
+    <div className="w-full pb-16 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold tracking-wider text-[var(--text-tertiary)]">
-            <SunMoon size={14} />
-            <span>Theme Architecture</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Dual Theme Editor
           </h1>
@@ -80,7 +77,7 @@ export default async function ThemesPage({
       {/* Side-by-side theme preview */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Light Theme Card Preview */}
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-6 text-slate-900 shadow-xs">
+        <div data-preview-theme="light" className="preview-viewport-isolated rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-white p-6 text-slate-900 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-semibold tracking-wider text-slate-500">
               ☀️ Light Theme Preview
@@ -110,7 +107,7 @@ export default async function ThemesPage({
         </div>
 
         {/* Dark Theme Card Preview */}
-        <div className="rounded-[var(--radius-lg)] border border-slate-800 bg-slate-950 p-6 text-slate-50 shadow-xs">
+        <div data-preview-theme="dark" className="preview-viewport-isolated rounded-[var(--radius-lg)] border border-slate-800 bg-slate-950 p-6 text-slate-50 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-semibold tracking-wider text-slate-400">
               🌙 Dark Theme Preview
@@ -145,7 +142,7 @@ export default async function ThemesPage({
         <CardHeader>
           <CardTitle className="text-sm">Semantic Token Cross-Theme Mappings</CardTitle>
           <CardDescription className="text-xs">
-            How canonical tokens resolve dynamically depending on user or OS mode.
+            How tokens resolve dynamically depending on user or OS mode.
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">

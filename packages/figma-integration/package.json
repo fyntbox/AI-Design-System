@@ -1,0 +1,27 @@
+{
+  "name": "@dso/figma-integration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dso/schemas": "workspace:*",
+    "@dso/types": "workspace:*",
+    "@dso/design-system-core": "workspace:*",
+    "@dso/token-engine": "workspace:*",
+    "@ds-os/design-core": "*",
+    "@ds-os/design-tokens": "*"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "*",
+    "typescript": "^5.6.3"
+  }
+}
+

@@ -2,22 +2,51 @@ import * as React from 'react'
 import { cn } from './utils'
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: 'elevated' | 'filled' | 'outlined'
   children?: React.ReactNode
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        'rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--foreground)]',
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </div>
-  )
+  ({ className, variant, children, ...props }, ref) => {
+    const isInteractive = Boolean(props.onClick)
+    const variantStyles = variant
+      ? {
+          elevated:
+            'shadow-md bg-[var(--surface-primary,#ffffff)] border border-[var(--border-subtle,#e6e0e9)] text-[var(--text-primary)]',
+          filled: 'border-0 bg-[var(--surface-secondary,#ece6f0)] text-[var(--text-primary)]',
+          outlined:
+            'shadow-none bg-transparent border border-[var(--border-default,#cac4d0)] text-[var(--text-primary)]',
+        }[variant]
+      : 'border border-[var(--border-default)] bg-[var(--card-bg,var(--surface-secondary))] text-[var(--foreground)]'
+
+    return (
+      <div
+        ref={ref}
+        role={isInteractive ? (props.role || 'button') : props.role}
+        tabIndex={isInteractive ? (props.tabIndex ?? 0) : props.tabIndex}
+        onKeyDown={
+          isInteractive
+            ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  ;(props.onClick as any)?.(e)
+                }
+                props.onKeyDown?.(e)
+              }
+            : props.onKeyDown
+        }
+        className={cn(
+          'rounded-[var(--radius-lg)]',
+          variantStyles,
+          isInteractive && 'cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-strong)]',
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    )
+  }
 )
 Card.displayName = 'Card'
 
@@ -54,7 +83,7 @@ export const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTML
   ({ className, children, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn('text-xs text-[var(--text-secondary)]', className)}
+      className={cn('text-xs text-[var(--text-muted)] leading-relaxed', className)}
       {...props}
     >
       {children}

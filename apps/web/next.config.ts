@@ -1,8 +1,12 @@
 import type { NextConfig } from 'next'
+import path from 'node:path'
 
 const nextConfig: NextConfig = {
   // Use React strict mode for catching issues early
   reactStrictMode: true,
+
+  // Ensure monorepo root is used for dependency tracing
+  outputFileTracingRoot: path.resolve(__dirname, '../../'),
 
   // Transpile workspace packages so Next.js can handle their TypeScript source
   transpilePackages: [
@@ -18,6 +22,19 @@ const nextConfig: NextConfig = {
     '@ds-os/figma-adapter',
     '@ds-os/mcp-contracts',
     '@ds-os/database',
+    '@dso/schemas',
+    '@dso/types',
+    '@dso/design-system-core',
+    '@dso/token-engine',
+    '@dso/component-engine',
+    '@dso/documentation-engine',
+    '@dso/generation-engine',
+    '@dso/figma-integration',
+    '@dso/mcp-core',
+    '@dso/security',
+    '@dso/ai-guardrails',
+    '@dso/ai-agents',
+    '@dso/ai-orchestrator',
   ],
 
   // Enable typed routes for type-safe navigation
@@ -34,7 +51,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        source: '/api/:path*',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET, POST, PUT, DELETE, OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Authorization, X-Requested-With' },
+        ],
+      },
+      {
+        source: '/((?!_next/static|_next/image|favicon.ico).*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
@@ -47,10 +72,16 @@ const nextConfig: NextConfig = {
     ]
   },
 
-  // Fix for Node 24 WasmHash on Windows
-  webpack: (config) => {
+  // Fix for Node 24 WasmHash on Windows and prevention of vendor-chunks resolution errors in dev workers
+  webpack: (config, { isServer, dev }) => {
     config.output = config.output || {}
     config.output.hashFunction = 'sha256'
+
+    if (isServer && dev) {
+      config.optimization = config.optimization || {}
+      config.optimization.splitChunks = false
+    }
+
     return config
   },
 }

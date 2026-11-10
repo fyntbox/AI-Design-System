@@ -70,6 +70,21 @@ export function mapTokensToFigmaCollections(
       }
     }
 
+    // Brand Secondary scale
+    if (colors.brand?.secondary && typeof colors.brand.secondary === 'object') {
+      for (const [step, hex] of Object.entries(colors.brand.secondary)) {
+        if (typeof hex === 'string' && hex.startsWith('#')) {
+          primitiveVars.push({
+            name: `secondary/${step}`,
+            collectionName: 'Primitives',
+            resolvedType: 'COLOR',
+            value: hexToFigmaColor(hex),
+            description: `Secondary brand scale step ${step}`,
+          })
+        }
+      }
+    }
+
     // Neutral scale
     if (colors.neutral && typeof colors.neutral === 'object') {
       for (const [step, hex] of Object.entries(colors.neutral)) {
@@ -122,6 +137,21 @@ export function mapTokensToFigmaCollections(
       }
     }
 
+    // Border colors
+    if ((colors as any).border && typeof (colors as any).border === 'object') {
+      for (const [key, hex] of Object.entries((colors as any).border)) {
+        if (typeof hex === 'string' && (hex as string).startsWith('#')) {
+          primitiveVars.push({
+            name: `border/${key}`,
+            collectionName: 'Primitives',
+            resolvedType: 'COLOR',
+            value: hexToFigmaColor(hex as string),
+            description: `Border ${key} color`,
+          })
+        }
+      }
+    }
+
     if (primitiveVars.length > 0) {
       collections.push({
         name: 'Primitives',
@@ -166,10 +196,12 @@ export function mapTokensToFigmaCollections(
     addSemanticVar('background/canvas', light.background.canvas, dark.background.canvas, 'Canvas background')
 
     // Surfaces
-    addSemanticVar('surface/primary', light.surface.primary, dark.surface.primary, 'Primary container surface')
-    addSemanticVar('surface/secondary', light.surface.secondary, dark.surface.secondary, 'Secondary surface card')
-    addSemanticVar('surface/tertiary', light.surface.tertiary, dark.surface.tertiary, 'Tertiary muted surface')
-    addSemanticVar('surface/raised', light.surface.raised, dark.surface.raised, 'Raised elevated surface')
+    const lSurf = typeof light.surface === 'string' ? { primary: light.surface, secondary: light.surface } : light.surface || { primary: '#FFFFFF', secondary: '#F8FAFC' }
+    const dSurf = typeof dark.surface === 'string' ? { primary: dark.surface, secondary: dark.surface } : dark.surface || { primary: '#0F172A', secondary: '#1E293B' }
+    addSemanticVar('surface/primary', lSurf.primary, dSurf.primary, 'Primary container surface')
+    addSemanticVar('surface/secondary', lSurf.secondary, dSurf.secondary, 'Secondary surface card')
+    addSemanticVar('surface/tertiary', (lSurf as any).tertiary || lSurf.secondary, (dSurf as any).tertiary || dSurf.secondary, 'Tertiary muted surface')
+    addSemanticVar('surface/raised', (lSurf as any).raised || lSurf.primary, (dSurf as any).raised || dSurf.primary, 'Raised elevated surface')
 
     // Text
     addSemanticVar('text/primary', light.text.primary, dark.text.primary, 'Primary body text')
@@ -187,16 +219,16 @@ export function mapTokensToFigmaCollections(
     addSemanticVar('action/primaryHover', light.action.primaryHover, dark.action.primaryHover, 'Primary button hover state')
     addSemanticVar('action/primaryForeground', light.action.primaryForeground, dark.action.primaryForeground, 'Primary button text')
     addSemanticVar('action/secondary', light.action.secondary, dark.action.secondary, 'Secondary button background')
-    addSemanticVar('action/secondaryHover', light.action.secondaryHover, dark.action.secondaryHover, 'Secondary button hover state')
+    addSemanticVar('action/secondaryHover', light.action?.secondaryHover || light.action?.secondary, dark.action?.secondaryHover || dark.action?.secondary, 'Secondary button hover state')
 
     // Status
-    addSemanticVar('status/success', light.status.success, dark.status.success, 'Success semantic indicator')
-    addSemanticVar('status/warning', light.status.warning, dark.status.warning, 'Warning semantic indicator')
-    addSemanticVar('status/danger', light.status.danger, dark.status.danger, 'Danger semantic indicator')
-    addSemanticVar('status/info', light.status.info, dark.status.info, 'Information indicator')
+    addSemanticVar('status/success', light.status?.success, dark.status?.success, 'Success semantic indicator')
+    addSemanticVar('status/warning', light.status?.warning, dark.status?.warning, 'Warning semantic indicator')
+    addSemanticVar('status/danger', light.status?.danger, dark.status?.danger, 'Danger semantic indicator')
+    addSemanticVar('status/info', light.status?.info, dark.status?.info, 'Information indicator')
 
     // Focus
-    addSemanticVar('focus/ring', light.focus.ring, dark.focus.ring, 'Accessible focus ring outline')
+    addSemanticVar('focus/ring', light.focus?.ring || light.action?.primary, dark.focus?.ring || dark.action?.primary, 'Accessible focus ring outline')
 
     collections.push({
       name: 'Semantic Colors',

@@ -20,7 +20,7 @@ AI-Native Design System platform — generate, manage, edit, synchronize and dis
 ```bash
 git clone <repo>
 cd design-system-os
-pnpm install
+npm install
 ```
 
 ### 2. Environment
@@ -34,16 +34,16 @@ cp .env.example .env.local
 
 ```bash
 # Push schema to Supabase (development)
-pnpm db:push
+npm run db:push
 
 # Or run migrations
-pnpm db:migrate
+npm run db:migrate
 ```
 
 ### 4. Dev server
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) — you'll be redirected to the dashboard.

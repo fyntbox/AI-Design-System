@@ -11,11 +11,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@ds-os/design-core": "workspace:*",
-    "@ds-os/design-tokens": "workspace:*"
+    "@dso/figma-integration": "workspace:*",
+    "@ds-os/design-core": "*",
+    "@ds-os/design-tokens": "*"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "typescript": "^5.6.3"
   }
 }

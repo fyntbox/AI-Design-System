@@ -72,19 +72,24 @@
       .status-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 3px 8px;
+        gap: 6px;
+        padding: 3px 10px;
         border-radius: 9999px;
         background: #ecfdf5;
         color: #065f46;
         font-size: 11px;
         font-weight: 500;
+        max-width: 260px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .status-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
         background: var(--color-success);
+        flex-shrink: 0;
       }
 
       /* Navigation Tabs */
@@ -148,7 +153,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 6px 0;
+        padding: 7px 0;
         border-bottom: 1px solid #f3f4f6;
       }
       .item-row:last-child {
@@ -164,16 +169,17 @@
       .badge {
         font-size: 10px;
         font-weight: 600;
-        padding: 2px 6px;
+        padding: 2px 7px;
         border-radius: var(--radius-sm);
         background: var(--bg-secondary);
         color: var(--text-secondary);
+        border: 1px solid var(--border-default);
       }
 
       /* Buttons */
       .btn {
         width: 100%;
-        padding: 8px 14px;
+        padding: 9px 14px;
         border-radius: var(--radius-md);
         font-size: 12px;
         font-weight: 600;
@@ -248,11 +254,11 @@
       .log-box {
         background: #18181b;
         color: #e4e4e7;
-        font-family: monospace;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 10.5px;
         padding: 8px 10px;
         border-radius: var(--radius-md);
-        max-height: 100px;
+        max-height: 110px;
         overflow-y: auto;
         margin-top: 10px;
       }
@@ -263,12 +269,14 @@
       /* Form Input */
       .input-text {
         width: 100%;
-        padding: 6px 10px;
+        padding: 7px 10px;
         border: 1px solid var(--border-default);
         border-radius: var(--radius-md);
         font-size: 11.5px;
         margin-bottom: 8px;
         outline: none;
+        background: #fff;
+        font-family: inherit;
       }
       .input-text:focus {
         border-color: var(--accent-primary);
@@ -296,9 +304,9 @@
           <div class="brand-title">Design System OS</div>
         </div>
       </div>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="connStatus">Connected</span>
+      <div class="status-pill" id="statusContainer">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="connStatus">Syncing...</span>
       </div>
     </div>
 
@@ -316,39 +324,18 @@
         <div class="card-title">Variable Collections</div>
         <div class="card-subtitle">Select design token collections to publish into this Figma file</div>
 
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="chkSemantic" checked />
-            <span>Semantic Colors (Light & Dark modes)</span>
-          </label>
-          <span class="badge">22 vars</span>
+        <div id="collectionsContainer">
+          <!-- Dynamically populated or default fallback -->
         </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="chkPrimitives" checked />
-            <span>Primitives (Palette scales)</span>
-          </label>
-          <span class="badge">33 vars</span>
-        </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="chkSpacing" checked />
-            <span>Spacing & Radius</span>
-          </label>
-          <span class="badge">14 vars</span>
-        </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="chkTypo" checked />
-            <span>Typography</span>
-          </label>
-          <span class="badge">12 vars</span>
-        </div>
+      </div>
+
+      <div id="varsSummaryText" style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; text-align: right;">
+        4 collections selected (99 variables total)
       </div>
 
       <button id="btnSyncVariables" class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
-        Push Variables to Figma
+        <span id="btnSyncVariablesLabel">Push Variables to Figma (99 vars)</span>
       </button>
 
       <div class="log-box" id="syncLog">
@@ -359,42 +346,23 @@
     <!-- Tab 2: Components -->
     <div id="tab-components" class="tab-content">
       <div class="section-card">
-        <div class="card-title">Auto Layout Component Generator</div>
-        <div class="card-subtitle">Generate native component frames with variant sets on canvas</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+          <div class="card-title">Auto Layout Component Generator</div>
+          <label class="checkbox-label" style="font-weight: 600; font-size: 11px;">
+            <input type="checkbox" id="chkSelectAllComponents" checked />
+            <span>Select All (6)</span>
+          </label>
+        </div>
+        <div class="card-subtitle" id="compSubtitle">Generate native component frames with variant sets on canvas (6 component sets • 26 variants)</div>
 
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="compBtn" checked />
-            <span>Button (Primary, Secondary, Outline × 3 sizes)</span>
-          </label>
-          <span class="badge">Actions</span>
-        </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="compBadge" checked />
-            <span>Badge (Default, Success, Danger × 3 sizes)</span>
-          </label>
-          <span class="badge">Feedback</span>
-        </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="compInput" checked />
-            <span>Input (Default, Focused × 3 sizes)</span>
-          </label>
-          <span class="badge">Forms</span>
-        </div>
-        <div class="item-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="compCard" checked />
-            <span>Card (Surface secondary with border)</span>
-          </label>
-          <span class="badge">Surfaces</span>
+        <div id="componentsList" style="max-height: 230px; overflow-y: auto; padding-right: 4px; border: 1px solid #f3f4f6; border-radius: 4px; padding: 4px 8px;">
+          <!-- Dynamically populated -->
         </div>
       </div>
 
       <button id="btnGenerateComponents" class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
-        Generate Components in Canvas
+        <span id="btnGenerateComponentsLabel">Generate Components in Canvas (6 sets • 26 variants)</span>
       </button>
 
       <div class="log-box" id="componentLog">
@@ -407,9 +375,9 @@
       <div class="gauge-container">
         <div class="gauge-circle" id="driftScoreBadge">100%</div>
         <div class="gauge-info">
-          <div style="font-weight: 600; font-size: 13px;" id="driftTitle">Fully Synchronized</div>
+          <div style="font-weight: 600; font-size: 13px;" id="driftTitle">Ready for Drift Analysis</div>
           <div style="color: var(--text-secondary); font-size: 11px;" id="driftSummary">
-            Figma variables perfectly match platform tokens.
+            Scan this Figma document to detect token discrepancies.
           </div>
         </div>
       </div>
@@ -419,30 +387,35 @@
         <button id="btnReconcile" class="btn btn-primary" style="flex: 1;">Reconcile to Figma</button>
       </div>
 
-      <div class="section-card" style="padding: 0; overflow: hidden;">
+      <div class="section-card" style="padding: 0; overflow: hidden; max-height: 240px; overflow-y: auto;">
         <table class="diff-table">
           <thead>
             <tr>
-              <th>Variable</th>
+              <th>Collection</th>
               <th>Status</th>
-              <th>Difference</th>
+              <th>Variables</th>
             </tr>
           </thead>
           <tbody id="driftTableBody">
             <tr>
-              <td>background/default</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">SYNC</span></td>
-              <td style="color: #6b7280;">#ffffff (Light)</td>
+              <td>Primitives</td>
+              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
+              <td style="color: #6b7280;">38 tokens</td>
             </tr>
             <tr>
-              <td>action/primary</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">SYNC</span></td>
-              <td style="color: #6b7280;">#121212 (Light)</td>
+              <td>Semantic Colors</td>
+              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
+              <td style="color: #6b7280;">19 tokens (Light/Dark)</td>
             </tr>
             <tr>
-              <td>spacing/md</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">SYNC</span></td>
-              <td style="color: #6b7280;">16px</td>
+              <td>Spacing & Radius</td>
+              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
+              <td style="color: #6b7280;">16 tokens</td>
+            </tr>
+            <tr>
+              <td>Typography</td>
+              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
+              <td style="color: #6b7280;">26 tokens</td>
             </tr>
           </tbody>
         </table>
@@ -455,14 +428,30 @@
         <div class="card-title">DS-OS Server Connection</div>
         <div class="card-subtitle">Connect to local development or production workspace</div>
 
-        <label style="font-size: 11px; font-weight: 500; display: block; margin-bottom: 4px;">Project ID</label>
-        <input type="text" id="inputProjectId" class="input-text" value="project-current" />
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <label style="font-size: 11px; font-weight: 500;">Design System Project</label>
+          <button id="btnRefreshProjects" style="background: none; border: none; color: var(--accent-primary); cursor: pointer; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+            <span>Refresh Projects</span>
+          </button>
+        </div>
+        <select id="selectProjectId" class="input-text">
+          <option value="proj-1793869597224">Testing Design system (proj-1793869597224 • 90 tokens • 37 components)</option>
+          <option value="proj-1793868639284">Testing Design system (proj-1793868639284 • 90 tokens • 37 components)</option>
+          <option value="proj-1793820366148">AI first Design system (proj-1793820366148 • 76 tokens • 29 components)</option>
+          <option value="proj-1793781087694">Production Design System (proj-1793781087694 • 99 tokens • 29 components)</option>
+          <option value="project-current">Default Design System (project-current • 99 tokens • 29 components)</option>
+        </select>
 
         <label style="font-size: 11px; font-weight: 500; display: block; margin-bottom: 4px;">Host Endpoint</label>
         <input type="text" id="inputEndpoint" class="input-text" value="http://localhost:3000" />
 
         <button id="btnPullLatest" class="btn btn-secondary" style="margin-top: 4px;">
           Fetch Canonical Spec from Server
+        </button>
+
+        <button id="btnPublishFullSystem" class="btn btn-primary" style="margin-top: 6px;">
+          🚀 Publish Complete Design System (11 Pages)
         </button>
       </div>
 
@@ -482,11 +471,20 @@
 
     <!-- Footer -->
     <div class="footer">
-      <span>Figma Plugin v1.0.0</span>
-      <span style="cursor: pointer;" id="btnClosePlugin">Close</span>
+      <span id="footerInfo">Design System OS • 99 vars • 6 components</span>
+      <span style="cursor: pointer; font-weight: 500;" id="btnClosePlugin">Close</span>
     </div>
 
     <script>
+      // Embedded Spec (Complete 99 variables across 4 collections, 29 Auto Layout component sets)
+      const EMBEDDED_COLLECTIONS = [{"name":"Primitives","modes":["Value"],"variables":[{"name":"primary/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.961,"g":0.953,"b":1},"description":"Primary brand scale step 50"},{"name":"primary/100","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.929,"g":0.914,"b":0.996},"description":"Primary brand scale step 100"},{"name":"primary/200","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.867,"g":0.839,"b":0.996},"description":"Primary brand scale step 200"},{"name":"primary/300","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.769,"g":0.71,"b":0.992},"description":"Primary brand scale step 300"},{"name":"primary/400","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.655,"g":0.545,"b":0.98},"description":"Primary brand scale step 400"},{"name":"primary/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.545,"g":0.361,"b":0.965},"description":"Primary brand scale step 500"},{"name":"primary/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.31,"g":0.275,"b":0.898},"description":"Primary brand scale step 600"},{"name":"primary/700","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.263,"g":0.22,"b":0.792},"description":"Primary brand scale step 700"},{"name":"primary/800","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.216,"g":0.188,"b":0.639},"description":"Primary brand scale step 800"},{"name":"primary/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.192,"g":0.18,"b":0.506},"description":"Primary brand scale step 900"},{"name":"primary/950","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.118,"g":0.106,"b":0.294},"description":"Primary brand scale step 950"},{"name":"neutral/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.973,"g":0.98,"b":0.988},"description":"Neutral scale step 50"},{"name":"neutral/100","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.945,"g":0.961,"b":0.976},"description":"Neutral scale step 100"},{"name":"neutral/200","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.886,"g":0.91,"b":0.941},"description":"Neutral scale step 200"},{"name":"neutral/300","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.796,"g":0.835,"b":0.882},"description":"Neutral scale step 300"},{"name":"neutral/400","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.58,"g":0.639,"b":0.722},"description":"Neutral scale step 400"},{"name":"neutral/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.392,"g":0.455,"b":0.545},"description":"Neutral scale step 500"},{"name":"neutral/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.278,"g":0.333,"b":0.412},"description":"Neutral scale step 600"},{"name":"neutral/700","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.2,"g":0.255,"b":0.333},"description":"Neutral scale step 700"},{"name":"neutral/800","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.118,"g":0.161,"b":0.231},"description":"Neutral scale step 800"},{"name":"neutral/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.059,"g":0.09,"b":0.165},"description":"Neutral scale step 900"},{"name":"neutral/950","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.008,"g":0.024,"b":0.09},"description":"Neutral scale step 950"},{"name":"status/success/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.925,"g":0.992,"b":0.961},"description":"Status success step 50"},{"name":"status/success/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.063,"g":0.725,"b":0.506},"description":"Status success step 500"},{"name":"status/success/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.02,"g":0.588,"b":0.412},"description":"Status success step 600"},{"name":"status/success/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.024,"g":0.306,"b":0.231},"description":"Status success step 900"},{"name":"status/warning/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":1,"g":0.984,"b":0.922},"description":"Status warning step 50"},{"name":"status/warning/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.961,"g":0.62,"b":0.043},"description":"Status warning step 500"},{"name":"status/warning/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.851,"g":0.467,"b":0.024},"description":"Status warning step 600"},{"name":"status/warning/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.471,"g":0.208,"b":0.059},"description":"Status warning step 900"},{"name":"status/danger/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.996,"g":0.949,"b":0.949},"description":"Status danger step 50"},{"name":"status/danger/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.937,"g":0.267,"b":0.267},"description":"Status danger step 500"},{"name":"status/danger/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.863,"g":0.149,"b":0.149},"description":"Status danger step 600"},{"name":"status/danger/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.498,"g":0.114,"b":0.114},"description":"Status danger step 900"},{"name":"status/info/50","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.937,"g":0.965,"b":1},"description":"Status info step 50"},{"name":"status/info/500","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.231,"g":0.51,"b":0.965},"description":"Status info step 500"},{"name":"status/info/600","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.145,"g":0.388,"b":0.922},"description":"Status info step 600"},{"name":"status/info/900","collectionName":"Primitives","resolvedType":"COLOR","value":{"r":0.118,"g":0.227,"b":0.541},"description":"Status info step 900"}]},{"name":"Semantic Colors","modes":["Light","Dark"],"variables":[{"name":"background/default","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":1,"g":1,"b":1},"valuesByMode":{"Light":{"r":1,"g":1,"b":1},"Dark":{"r":0.008,"g":0.024,"b":0.09}},"description":"Default page background"},{"name":"background/canvas","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":1,"g":1,"b":1},"valuesByMode":{"Light":{"r":1,"g":1,"b":1},"Dark":{"r":0.059,"g":0.09,"b":0.165}},"description":"Canvas background"},{"name":"surface/primary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":1,"g":1,"b":1},"valuesByMode":{"Light":{"r":1,"g":1,"b":1},"Dark":{"r":0.059,"g":0.09,"b":0.165}},"description":"Primary container surface"},{"name":"surface/secondary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.973,"g":0.98,"b":0.988},"valuesByMode":{"Light":{"r":0.973,"g":0.98,"b":0.988},"Dark":{"r":0.118,"g":0.161,"b":0.231}},"description":"Secondary surface card"},{"name":"surface/tertiary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.945,"g":0.961,"b":0.976},"valuesByMode":{"Light":{"r":0.945,"g":0.961,"b":0.976},"Dark":{"r":0.2,"g":0.255,"b":0.333}},"description":"Tertiary muted surface"},{"name":"text/primary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.059,"g":0.09,"b":0.165},"valuesByMode":{"Light":{"r":0.059,"g":0.09,"b":0.165},"Dark":{"r":0.973,"g":0.98,"b":0.988}},"description":"Primary body text"},{"name":"text/secondary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.278,"g":0.333,"b":0.412},"valuesByMode":{"Light":{"r":0.278,"g":0.333,"b":0.412},"Dark":{"r":0.58,"g":0.639,"b":0.722}},"description":"Secondary muted text"},{"name":"text/tertiary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.58,"g":0.639,"b":0.722},"valuesByMode":{"Light":{"r":0.58,"g":0.639,"b":0.722},"Dark":{"r":0.392,"g":0.455,"b":0.545}},"description":"Tertiary placeholder text"},{"name":"text/inverse","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":1,"g":1,"b":1},"valuesByMode":{"Light":{"r":1,"g":1,"b":1},"Dark":{"r":0.059,"g":0.09,"b":0.165}},"description":"Inverse contrasting text"},{"name":"border/default","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.886,"g":0.91,"b":0.941},"valuesByMode":{"Light":{"r":0.886,"g":0.91,"b":0.941},"Dark":{"r":0.118,"g":0.161,"b":0.231}},"description":"Default structural border"},{"name":"border/strong","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.796,"g":0.835,"b":0.882},"valuesByMode":{"Light":{"r":0.796,"g":0.835,"b":0.882},"Dark":{"r":0.2,"g":0.255,"b":0.333}},"description":"High-emphasis border"},{"name":"action/primary","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.071,"g":0.071,"b":0.071},"valuesByMode":{"Light":{"r":0.071,"g":0.071,"b":0.071},"Dark":{"r":1,"g":1,"b":1}},"description":"Primary interactive action"},{"name":"action/primaryHover","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.2,"g":0.2,"b":0.2},"valuesByMode":{"Light":{"r":0.2,"g":0.2,"b":0.2},"Dark":{"r":0.886,"g":0.91,"b":0.941}},"description":"Primary button hover state"},{"name":"action/primaryForeground","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":1,"g":1,"b":1},"valuesByMode":{"Light":{"r":1,"g":1,"b":1},"Dark":{"r":0.008,"g":0.024,"b":0.09}},"description":"Primary button text"},{"name":"status/success","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.063,"g":0.725,"b":0.506},"valuesByMode":{"Light":{"r":0.063,"g":0.725,"b":0.506},"Dark":{"r":0.204,"g":0.827,"b":0.6}},"description":"Success semantic indicator"},{"name":"status/warning","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.961,"g":0.62,"b":0.043},"valuesByMode":{"Light":{"r":0.961,"g":0.62,"b":0.043},"Dark":{"r":0.984,"g":0.749,"b":0.141}},"description":"Warning semantic indicator"},{"name":"status/danger","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.937,"g":0.267,"b":0.267},"valuesByMode":{"Light":{"r":0.937,"g":0.267,"b":0.267},"Dark":{"r":0.973,"g":0.443,"b":0.443}},"description":"Danger semantic indicator"},{"name":"status/info","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.231,"g":0.51,"b":0.965},"valuesByMode":{"Light":{"r":0.231,"g":0.51,"b":0.965},"Dark":{"r":0.376,"g":0.647,"b":0.98}},"description":"Information indicator"},{"name":"focus/ring","collectionName":"Semantic Colors","resolvedType":"COLOR","value":{"r":0.071,"g":0.071,"b":0.071},"valuesByMode":{"Light":{"r":0.071,"g":0.071,"b":0.071},"Dark":{"r":1,"g":1,"b":1}},"description":"Accessible focus ring outline"}]},{"name":"Spacing & Radius","modes":["Value"],"variables":[{"name":"spacing/0","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":0,"description":"Spacing step 0 (0px)"},{"name":"spacing/1","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":4,"description":"Spacing step 1 (4px)"},{"name":"spacing/2","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":8,"description":"Spacing step 2 (8px)"},{"name":"spacing/3","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":12,"description":"Spacing step 3 (12px)"},{"name":"spacing/4","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":16,"description":"Spacing step 4 (16px)"},{"name":"spacing/5","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":20,"description":"Spacing step 5 (20px)"},{"name":"spacing/6","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":24,"description":"Spacing step 6 (24px)"},{"name":"spacing/8","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":32,"description":"Spacing step 8 (32px)"},{"name":"spacing/10","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":40,"description":"Spacing step 10 (40px)"},{"name":"spacing/12","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":48,"description":"Spacing step 12 (48px)"},{"name":"spacing/16","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":64,"description":"Spacing step 16 (64px)"},{"name":"radius/none","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":0,"description":"Border radius none (0px)"},{"name":"radius/sm","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":4,"description":"Border radius sm (4px)"},{"name":"radius/md","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":8,"description":"Border radius md (8px)"},{"name":"radius/lg","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":12,"description":"Border radius lg (12px)"},{"name":"radius/full","collectionName":"Spacing & Radius","resolvedType":"FLOAT","value":9999,"description":"Border radius full (9999px)"}]},{"name":"Typography","modes":["Value"],"variables":[{"name":"fontFamily/primary","collectionName":"Typography","resolvedType":"STRING","value":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif","description":"Primary body font family"},{"name":"fontFamily/mono","collectionName":"Typography","resolvedType":"STRING","value":"ui-monospace, SFMono-Regular, Menlo, monospace","description":"Monospace code font family"},{"name":"fontSize/headingXl","collectionName":"Typography","resolvedType":"FLOAT","value":36,"description":"Font size for headingXl (36px)"},{"name":"lineHeight/headingXl","collectionName":"Typography","resolvedType":"FLOAT","value":44,"description":"Line height for headingXl"},{"name":"fontWeight/headingXl","collectionName":"Typography","resolvedType":"FLOAT","value":700,"description":"Font weight for headingXl"},{"name":"fontSize/headingLg","collectionName":"Typography","resolvedType":"FLOAT","value":30,"description":"Font size for headingLg (30px)"},{"name":"lineHeight/headingLg","collectionName":"Typography","resolvedType":"FLOAT","value":38,"description":"Line height for headingLg"},{"name":"fontWeight/headingLg","collectionName":"Typography","resolvedType":"FLOAT","value":700,"description":"Font weight for headingLg"},{"name":"fontSize/headingMd","collectionName":"Typography","resolvedType":"FLOAT","value":24,"description":"Font size for headingMd (24px)"},{"name":"lineHeight/headingMd","collectionName":"Typography","resolvedType":"FLOAT","value":32,"description":"Line height for headingMd"},{"name":"fontWeight/headingMd","collectionName":"Typography","resolvedType":"FLOAT","value":600,"description":"Font weight for headingMd"},{"name":"fontSize/headingSm","collectionName":"Typography","resolvedType":"FLOAT","value":20,"description":"Font size for headingSm (20px)"},{"name":"lineHeight/headingSm","collectionName":"Typography","resolvedType":"FLOAT","value":28,"description":"Line height for headingSm"},{"name":"fontWeight/headingSm","collectionName":"Typography","resolvedType":"FLOAT","value":600,"description":"Font weight for headingSm"},{"name":"fontSize/bodyLg","collectionName":"Typography","resolvedType":"FLOAT","value":18,"description":"Font size for bodyLg (18px)"},{"name":"lineHeight/bodyLg","collectionName":"Typography","resolvedType":"FLOAT","value":28,"description":"Line height for bodyLg"},{"name":"fontWeight/bodyLg","collectionName":"Typography","resolvedType":"FLOAT","value":400,"description":"Font weight for bodyLg"},{"name":"fontSize/bodyMd","collectionName":"Typography","resolvedType":"FLOAT","value":16,"description":"Font size for bodyMd (16px)"},{"name":"lineHeight/bodyMd","collectionName":"Typography","resolvedType":"FLOAT","value":24,"description":"Line height for bodyMd"},{"name":"fontWeight/bodyMd","collectionName":"Typography","resolvedType":"FLOAT","value":400,"description":"Font weight for bodyMd"},{"name":"fontSize/bodySm","collectionName":"Typography","resolvedType":"FLOAT","value":14,"description":"Font size for bodySm (14px)"},{"name":"lineHeight/bodySm","collectionName":"Typography","resolvedType":"FLOAT","value":20,"description":"Line height for bodySm"},{"name":"fontWeight/bodySm","collectionName":"Typography","resolvedType":"FLOAT","value":400,"description":"Font weight for bodySm"},{"name":"fontSize/caption","collectionName":"Typography","resolvedType":"FLOAT","value":12,"description":"Font size for caption (12px)"},{"name":"lineHeight/caption","collectionName":"Typography","resolvedType":"FLOAT","value":16,"description":"Line height for caption"},{"name":"fontWeight/caption","collectionName":"Typography","resolvedType":"FLOAT","value":400,"description":"Font weight for caption"}]}];
+      const EMBEDDED_COMPONENTS = [{"name":"Button","category":"actions","description":"Pure text action button triggering immediate workflows without icon adornments.","variants":[{"name":"Variant=primary, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"primary","State":"Default"}},{"name":"Variant=secondary, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.957,"g":0.957,"b":0.961},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]}],"variantProperties":{"Variant":"secondary","State":"Default"}},{"name":"Variant=outline, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[],"strokes":[{"color":{"r":0.388,"g":0.357,"b":1},"weight":1.5}],"strokeWeight":1.5,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"outline","State":"Default"}},{"name":"Variant=ghost, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"ghost","State":"Default"}},{"name":"Variant=danger, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.937,"g":0.267,"b":0.267},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"danger","State":"Default"}},{"name":"Variant=focus, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":16,"paddingRight":16,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Label","characters":"Button","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"focus","State":"Default"}}],"canvasPosition":{"x":100,"y":100}},{"name":"IconButton","category":"actions","description":"Interactive action button featuring an icon glyph paired with a text label.","variants":[{"name":"Variant=primary, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Generate","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"primary","State":"Default"}},{"name":"Variant=secondary, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.957,"g":0.957,"b":0.961},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Generate","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]}],"variantProperties":{"Variant":"secondary","State":"Default"}},{"name":"Variant=outline, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[],"strokes":[{"color":{"r":0.388,"g":0.357,"b":1},"weight":1.5}],"strokeWeight":1.5,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Generate","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"outline","State":"Default"}},{"name":"Variant=ghost, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Generate","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"ghost","State":"Default"}},{"name":"Variant=danger, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.937,"g":0.267,"b":0.267},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Delete","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"danger","State":"Default"}},{"name":"Variant=focus, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"CENTER","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":9,"paddingBottom":9,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.388,"g":0.357,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.388,"g":0.357,"b":1},"weight":2}],"strokeWeight":2,"children":[{"type":"TEXT","name":"Icon","characters":"✦","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]},{"type":"TEXT","name":"Label","characters":"Generate","fontSize":14,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}]}],"variantProperties":{"Variant":"focus","State":"Default"}}],"canvasPosition":{"x":600,"y":100}},{"name":"Input","category":"forms","description":"Pure text input field without icon adornments, supporting connected labels, validation error states, and minimum 350px width.","variants":[{"name":"Variant=default, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Placeholder","characters":"Enter value...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"default","State":"Default"},"width":360},{"name":"Variant=filled, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.957,"g":0.957,"b":0.961},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Placeholder","characters":"Enter value...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"filled","State":"Default"},"width":360},{"name":"Variant=underline, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":0,"fills":[],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":2}],"strokeWeight":2,"children":[{"type":"TEXT","name":"Placeholder","characters":"Input value","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"underline","State":"Default"},"width":360},{"name":"Variant=focus, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Placeholder","characters":"Enter value...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"focus","State":"Default"},"width":360},{"name":"Variant=error, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.996,"g":0.949,"b":0.949},"opacity":1}],"strokes":[{"color":{"r":0.937,"g":0.267,"b":0.267},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Placeholder","characters":"Invalid input value","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.937,"g":0.267,"b":0.267},"opacity":1}]}],"variantProperties":{"Variant":"error","State":"Default"},"width":360},{"name":"Variant=read-only, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":8,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Placeholder","characters":"Enter value...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"read-only","State":"Default"},"width":360}],"canvasPosition":{"x":1100,"y":100}},{"name":"SearchInput","category":"forms","description":"Specialized search field featuring a leading search glyph paired with placeholder label, width of at least 350px, and keyboard shortcut support.","variants":[{"name":"Variant=default, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Icon","characters":"🔍","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Placeholder","characters":"Search components, tokens...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"default","State":"Default"},"width":360},{"name":"Variant=filled, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.957,"g":0.957,"b":0.961},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Icon","characters":"🔍","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Placeholder","characters":"Search components, tokens...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"filled","State":"Default"},"width":360},{"name":"Variant=with-shortcut, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"SPACE_BETWEEN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"IconWithLabel","characters":"🔍  Search components...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Shortcut","characters":"⌘K","fontSize":11,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":500,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"with-shortcut","State":"Default"},"width":360},{"name":"Variant=focus, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Icon","characters":"🔍","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Placeholder","characters":"Search components, tokens...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"focus","State":"Default"},"width":360},{"name":"Variant=error, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Icon","characters":"🔍","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Placeholder","characters":"Search components, tokens...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"error","State":"Default"},"width":360},{"name":"Variant=read-only, State=Default","type":"COMPONENT","layoutMode":"HORIZONTAL","primaryAxisSizingMode":"FIXED","counterAxisSizingMode":"AUTO","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"CENTER","paddingLeft":14,"paddingRight":14,"paddingTop":10,"paddingBottom":10,"itemSpacing":10,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Icon","characters":"🔍","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Placeholder","characters":"Search components, tokens...","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"read-only","State":"Default"},"width":360}],"canvasPosition":{"x":1600,"y":100}},{"name":"Textarea","category":"forms","description":"Multiline text input container supporting 4 rows by default, minimum 350px width, validation error states, and accessible character count.","variants":[{"name":"Variant=default, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":14,"paddingRight":14,"paddingTop":12,"paddingBottom":12,"itemSpacing":6,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Row1","characters":"Multi-line textarea container","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Row2","characters":"Row 2: Supports rich text input and documentation.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row3","characters":"Row 3: Accessible 4-row layout geometry.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row4","characters":"Row 4: Character count and resize handle.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"default","State":"Default"},"width":360},{"name":"Variant=filled, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":14,"paddingRight":14,"paddingTop":12,"paddingBottom":12,"itemSpacing":6,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.957,"g":0.957,"b":0.961},"opacity":1}],"strokes":[],"strokeWeight":0,"children":[{"type":"TEXT","name":"Row1","characters":"Multi-line textarea container","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Row2","characters":"Row 2: Supports rich text input and documentation.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row3","characters":"Row 3: Accessible 4-row layout geometry.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row4","characters":"Row 4: Character count and resize handle.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"filled","State":"Default"},"width":360},{"name":"Variant=focus, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":14,"paddingRight":14,"paddingTop":12,"paddingBottom":12,"itemSpacing":6,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Row1","characters":"Multi-line textarea container","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Row2","characters":"Row 2: Supports rich text input and documentation.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row3","characters":"Row 3: Accessible 4-row layout geometry.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row4","characters":"Row 4: Character count and resize handle.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"focus","State":"Default"},"width":360},{"name":"Variant=error, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":14,"paddingRight":14,"paddingTop":12,"paddingBottom":12,"itemSpacing":6,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":0.996,"g":0.949,"b":0.949},"opacity":1}],"strokes":[{"color":{"r":0.937,"g":0.267,"b":0.267},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Row1","characters":"Multi-line textarea container","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.937,"g":0.267,"b":0.267},"opacity":1}]},{"type":"TEXT","name":"Row2","characters":"Row 2: Supports rich text input and documentation.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row3","characters":"Row 3: Accessible 4-row layout geometry.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row4","characters":"Row 4: Character count and resize handle.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"error","State":"Default"},"width":360},{"name":"Variant=read-only, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":14,"paddingRight":14,"paddingTop":12,"paddingBottom":12,"itemSpacing":6,"cornerRadius":6,"fills":[{"type":"SOLID","color":{"r":1,"g":1,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.894,"g":0.894,"b":0.906},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Row1","characters":"Multi-line textarea container","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.094,"g":0.094,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Row2","characters":"Row 2: Supports rich text input and documentation.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row3","characters":"Row 3: Accessible 4-row layout geometry.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]},{"type":"TEXT","name":"Row4","characters":"Row 4: Character count and resize handle.","fontSize":12,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.443,"g":0.443,"b":0.478},"opacity":1}]}],"variantProperties":{"Variant":"read-only","State":"Default"},"width":360}],"canvasPosition":{"x":100,"y":550}},{"name":"Alert","category":"feedback","description":"High-contrast feedback notification callout communicating critical status updates across info, success, warning, and error variants.","variants":[{"name":"Variant=info, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":16,"paddingRight":16,"paddingTop":12,"paddingBottom":12,"itemSpacing":4,"cornerRadius":8,"fills":[{"type":"SOLID","color":{"r":0.937,"g":0.965,"b":1},"opacity":1}],"strokes":[{"color":{"r":0.749,"g":0.859,"b":0.996},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Title","characters":"ℹ  Information","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":600,"fills":[{"type":"SOLID","color":{"r":0.118,"g":0.251,"b":0.686},"opacity":1}]},{"type":"TEXT","name":"Message","characters":"System update scheduled for 02:00 UTC tonight.","fontSize":11,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.118,"g":0.251,"b":0.686},"opacity":1}]}],"variantProperties":{"Variant":"info","State":"Default"},"width":360},{"name":"Variant=success, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":16,"paddingRight":16,"paddingTop":12,"paddingBottom":12,"itemSpacing":4,"cornerRadius":8,"fills":[{"type":"SOLID","color":{"r":0.925,"g":0.992,"b":0.961},"opacity":1}],"strokes":[{"color":{"r":0.655,"g":0.953,"b":0.816},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Title","characters":"✓  Success","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":600,"fills":[{"type":"SOLID","color":{"r":0.024,"g":0.373,"b":0.275},"opacity":1}]},{"type":"TEXT","name":"Message","characters":"Changes saved successfully to production environment.","fontSize":11,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.024,"g":0.373,"b":0.275},"opacity":1}]}],"variantProperties":{"Variant":"success","State":"Default"},"width":360},{"name":"Variant=warning, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":16,"paddingRight":16,"paddingTop":12,"paddingBottom":12,"itemSpacing":4,"cornerRadius":8,"fills":[{"type":"SOLID","color":{"r":1,"g":0.984,"b":0.922},"opacity":1}],"strokes":[{"color":{"r":0.992,"g":0.902,"b":0.541},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Title","characters":"⚠  Warning","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":600,"fills":[{"type":"SOLID","color":{"r":0.573,"g":0.251,"b":0.055},"opacity":1}]},{"type":"TEXT","name":"Message","characters":"Please review your configuration before proceeding.","fontSize":11,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.573,"g":0.251,"b":0.055},"opacity":1}]}],"variantProperties":{"Variant":"warning","State":"Default"},"width":360},{"name":"Variant=error, State=Default","type":"COMPONENT","layoutMode":"VERTICAL","primaryAxisSizingMode":"AUTO","counterAxisSizingMode":"FIXED","primaryAxisAlignItems":"MIN","counterAxisAlignItems":"MIN","paddingLeft":16,"paddingRight":16,"paddingTop":12,"paddingBottom":12,"itemSpacing":4,"cornerRadius":8,"fills":[{"type":"SOLID","color":{"r":0.996,"g":0.949,"b":0.949},"opacity":1}],"strokes":[{"color":{"r":0.996,"g":0.792,"b":0.792},"weight":1}],"strokeWeight":1,"children":[{"type":"TEXT","name":"Title","characters":"ⓧ  Error","fontSize":13,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":600,"fills":[{"type":"SOLID","color":{"r":0.6,"g":0.106,"b":0.106},"opacity":1}]},{"type":"TEXT","name":"Message","characters":"Action failed: Unable to connect to canonical server.","fontSize":11,"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontWeight":400,"fills":[{"type":"SOLID","color":{"r":0.6,"g":0.106,"b":0.106},"opacity":1}]}],"variantProperties":{"Variant":"error","State":"Default"},"width":360}],"canvasPosition":{"x":600,"y":550}}];
+
+      let currentPayload = {
+        collections: EMBEDDED_COLLECTIONS,
+        componentSets: EMBEDDED_COMPONENTS
+      };
+
       // Tab switching
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -495,6 +493,9 @@
           btn.classList.add('active');
           const tabId = btn.getAttribute('data-tab');
           document.getElementById(tabId).classList.add('active');
+          if (tabId === 'tab-connect') {
+            loadProjectsList();
+          }
         });
       });
 
@@ -509,173 +510,156 @@
         box.scrollTop = box.scrollHeight;
       }
 
-      // Default sample design system payload (compatible with adapter)
-      let currentPayload = {
-        collections: [
-          {
-            name: "Semantic Colors",
-            modes: ["Light", "Dark"],
-            variables: [
-              {
-                name: "background/default",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 1, g: 1, b: 1 },
-                valuesByMode: {
-                  Light: { r: 1, g: 1, b: 1 },
-                  Dark: { r: 0.05, g: 0.07, b: 0.1 }
-                },
-                description: "Default page background"
-              },
-              {
-                name: "surface/primary",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 1, g: 1, b: 1 },
-                valuesByMode: {
-                  Light: { r: 1, g: 1, b: 1 },
-                  Dark: { r: 0.09, g: 0.12, b: 0.17 }
-                },
-                description: "Primary container surface"
-              },
-              {
-                name: "text/primary",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 0.07, g: 0.07, b: 0.07 },
-                valuesByMode: {
-                  Light: { r: 0.07, g: 0.07, b: 0.07 },
-                  Dark: { r: 0.98, g: 0.98, b: 0.98 }
-                },
-                description: "Primary body text"
-              },
-              {
-                name: "action/primary",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 0.07, g: 0.07, b: 0.07 },
-                valuesByMode: {
-                  Light: { r: 0.07, g: 0.07, b: 0.07 },
-                  Dark: { r: 0.98, g: 0.98, b: 0.98 }
-                },
-                description: "Primary action button"
-              },
-              {
-                name: "action/primaryForeground",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 1, g: 1, b: 1 },
-                valuesByMode: {
-                  Light: { r: 1, g: 1, b: 1 },
-                  Dark: { r: 0.07, g: 0.07, b: 0.07 }
-                },
-                description: "Action button foreground label"
-              },
-              {
-                name: "border/default",
-                collectionName: "Semantic Colors",
-                resolvedType: "COLOR",
-                value: { r: 0.89, g: 0.91, b: 0.93 },
-                valuesByMode: {
-                  Light: { r: 0.89, g: 0.91, b: 0.93 },
-                  Dark: { r: 0.18, g: 0.22, b: 0.28 }
-                },
-                description: "Default structural border"
-              }
-            ]
-          },
-          {
-            name: "Spacing & Radius",
-            modes: ["Value"],
-            variables: [
-              { name: "spacing/xs", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 4 },
-              { name: "spacing/sm", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 8 },
-              { name: "spacing/md", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 16 },
-              { name: "spacing/lg", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 24 },
-              { name: "radius/sm", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 4 },
-              { name: "radius/md", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 6 },
-              { name: "radius/lg", collectionName: "Spacing & Radius", resolvedType: "FLOAT", value: 8 }
-            ]
-          }
-        ],
-        componentSets: [
-          {
-            name: "Button",
-            category: "actions",
-            description: "Interactive button with Auto Layout and variant states",
-            variants: [
-              {
-                name: "Variant=primary, Size=md, State=Default",
-                layoutMode: "HORIZONTAL",
-                paddingLeft: 16,
-                paddingRight: 16,
-                paddingTop: 8,
-                paddingBottom: 8,
-                itemSpacing: 8,
-                cornerRadius: 6,
-                fills: [{ type: "SOLID", color: { r: 0.07, g: 0.07, b: 0.07 }, opacity: 1 }],
-                strokes: [],
-                strokeWeight: 0,
-                children: [
-                  {
-                    type: "TEXT",
-                    name: "Label",
-                    characters: "Primary Action",
-                    fontSize: 14,
-                    fontFamily: "Inter",
-                    fontWeight: 500,
-                    fills: [{ type: "SOLID", color: { r: 1, g: 1, b: 1 }, opacity: 1 }]
-                  }
-                ]
-              },
-              {
-                name: "Variant=secondary, Size=md, State=Default",
-                layoutMode: "HORIZONTAL",
-                paddingLeft: 16,
-                paddingRight: 16,
-                paddingTop: 8,
-                paddingBottom: 8,
-                itemSpacing: 8,
-                cornerRadius: 6,
-                fills: [{ type: "SOLID", color: { r: 0.96, g: 0.96, b: 0.97 }, opacity: 1 }],
-                strokes: [{ color: { r: 0.89, g: 0.91, b: 0.93 }, weight: 1 }],
-                strokeWeight: 1,
-                children: [
-                  {
-                    type: "TEXT",
-                    name: "Label",
-                    characters: "Secondary Action",
-                    fontSize: 14,
-                    fontFamily: "Inter",
-                    fontWeight: 500,
-                    fills: [{ type: "SOLID", color: { r: 0.07, g: 0.07, b: 0.07 }, opacity: 1 }]
-                  }
-                ]
-              }
-            ],
-            canvasPosition: { x: 100, y: 100 }
-          }
-        ]
-      };
+      function updateStatus(text, isLive = true) {
+        const el = document.getElementById('connStatus');
+        const dot = document.getElementById('statusDot');
+        if (el) el.textContent = text;
+        if (dot) {
+          dot.style.background = isLive ? 'var(--color-success)' : 'var(--color-warning)';
+        }
+      }
 
-      // Push Variables
+      // Render Collection Checkboxes
+      function renderCollectionsUI() {
+        const container = document.getElementById('collectionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        let totalVars = 0;
+        currentPayload.collections.forEach((col) => {
+          totalVars += col.variables.length;
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          const safeId = 'chkCol_' + col.name.replace(/[^a-zA-Z0-9]/g, '_');
+
+          let subtitle = '';
+          if (col.modes && col.modes.length > 1) {
+            subtitle = ` (${col.modes.join(' & ')} modes)`;
+          }
+
+          row.innerHTML = `
+            <label class="checkbox-label">
+              <input type="checkbox" id="${safeId}" data-col-name="${col.name}" checked />
+              <span>${col.name}${subtitle}</span>
+            </label>
+            <span class="badge">${col.variables.length} vars</span>
+          `;
+          container.appendChild(row);
+
+          row.querySelector('input').addEventListener('change', updateVariablesCount);
+        });
+
+        updateVariablesCount();
+      }
+
+      function updateVariablesCount() {
+        const checkedInputs = Array.from(document.querySelectorAll('#collectionsContainer input[type="checkbox"]:checked'));
+        const selectedNames = checkedInputs.map(input => input.getAttribute('data-col-name'));
+        const selectedCols = currentPayload.collections.filter(c => selectedNames.includes(c.name));
+        const totalVars = selectedCols.reduce((sum, c) => sum + c.variables.length, 0);
+
+        const summary = document.getElementById('varsSummaryText');
+        if (summary) {
+          summary.textContent = `${selectedCols.length} of ${currentPayload.collections.length} collections selected (${totalVars} variables total)`;
+        }
+
+        const btnLabel = document.getElementById('btnSyncVariablesLabel');
+        if (btnLabel) {
+          btnLabel.textContent = `Push Variables to Figma (${totalVars} vars)`;
+        }
+      }
+
+      // Render Components Checkboxes
+      function renderComponentsUI() {
+        const list = document.getElementById('componentsList');
+        if (!list) return;
+        list.innerHTML = '';
+
+        let totalVariants = 0;
+        currentPayload.componentSets.forEach((set) => {
+          totalVariants += set.variants.length;
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          const safeId = 'chkComp_' + set.name.replace(/[^a-zA-Z0-9]/g, '_');
+
+          row.innerHTML = `
+            <label class="checkbox-label">
+              <input type="checkbox" id="${safeId}" data-comp-name="${set.name}" checked />
+              <span style="font-weight: 500;">${set.name}</span>
+            </label>
+            <span class="badge">${set.variants.length} variants • ${set.category || 'UI'}</span>
+          `;
+          list.appendChild(row);
+
+          row.querySelector('input').addEventListener('change', updateComponentsCount);
+        });
+
+        const subtitle = document.getElementById('compSubtitle');
+        if (subtitle) {
+          subtitle.textContent = `Generate native component frames with variant sets on canvas (${currentPayload.componentSets.length} component sets • ${totalVariants} variants)`;
+        }
+
+        updateComponentsCount();
+      }
+
+      function updateComponentsCount() {
+        const checkedInputs = Array.from(document.querySelectorAll('#componentsList input[type="checkbox"]:checked'));
+        const selectedNames = checkedInputs.map(input => input.getAttribute('data-comp-name'));
+        const selectedSets = currentPayload.componentSets.filter(s => selectedNames.includes(s.name));
+        const totalVariants = selectedSets.reduce((sum, s) => sum + s.variants.length, 0);
+
+        const btnLabel = document.getElementById('btnGenerateComponentsLabel');
+        if (btnLabel) {
+          btnLabel.textContent = `Generate Components in Canvas (${selectedSets.length} sets • ${totalVariants} variants)`;
+        }
+
+        const selectAll = document.getElementById('chkSelectAllComponents');
+        if (selectAll) {
+          selectAll.checked = selectedSets.length === currentPayload.componentSets.length;
+          const labelSpan = selectAll.nextElementSibling;
+          if (labelSpan) {
+            labelSpan.textContent = `Select All (${currentPayload.componentSets.length})`;
+          }
+        }
+      }
+
+      // Select All Components toggle
+      document.getElementById('chkSelectAllComponents')?.addEventListener('change', (e) => {
+        const isChecked = e.target.checked;
+        document.querySelectorAll('#componentsList input[type="checkbox"]').forEach(cb => {
+          cb.checked = isChecked;
+        });
+        updateComponentsCount();
+      });
+
+      // Push Variables Button
       document.getElementById('btnSyncVariables').addEventListener('click', () => {
-        logMessage('syncLog', 'Pushing variable collections to Figma document...');
+        const checkedInputs = Array.from(document.querySelectorAll('#collectionsContainer input[type="checkbox"]:checked'));
+        const selectedNames = checkedInputs.map(input => input.getAttribute('data-col-name'));
+        const selectedCols = currentPayload.collections.filter(c => selectedNames.includes(c.name));
+        const totalVars = selectedCols.reduce((sum, c) => sum + c.variables.length, 0);
+
+        logMessage('syncLog', `Pushing ${selectedCols.length} collections (${totalVars} variables) to Figma...`);
         parent.postMessage({
           pluginMessage: {
             type: 'SYNC_VARIABLES',
-            payload: { collections: currentPayload.collections }
+            payload: { collections: selectedCols }
           }
         }, '*');
       });
 
-      // Generate Components
+      // Generate Components Button
       document.getElementById('btnGenerateComponents').addEventListener('click', () => {
-        logMessage('componentLog', 'Creating Auto Layout component sets on canvas...');
+        const checkedInputs = Array.from(document.querySelectorAll('#componentsList input[type="checkbox"]:checked'));
+        const selectedNames = checkedInputs.map(input => input.getAttribute('data-comp-name'));
+        const selectedSets = currentPayload.componentSets.filter(s => selectedNames.includes(s.name));
+        const totalVariants = selectedSets.reduce((sum, s) => sum + s.variants.length, 0);
+
+        logMessage('componentLog', `Generating ${selectedSets.length} Auto Layout component sets (${totalVariants} variants) on canvas...`);
         parent.postMessage({
           pluginMessage: {
             type: 'GENERATE_COMPONENTS',
-            payload: { componentSets: currentPayload.componentSets }
+            payload: { componentSets: selectedSets }
           }
         }, '*');
       });
@@ -690,6 +674,7 @@
 
       // Reconcile
       document.getElementById('btnReconcile').addEventListener('click', () => {
+        logMessage('syncLog', 'Reconciling all collections to Figma...');
         parent.postMessage({
           pluginMessage: {
             type: 'SYNC_VARIABLES',
@@ -711,24 +696,201 @@
         parent.postMessage({ pluginMessage: { type: 'CLOSE_PLUGIN' } }, '*');
       });
 
-      // Fetch Latest from Server
-      document.getElementById('btnPullLatest').addEventListener('click', async () => {
-        const endpoint = document.getElementById('inputEndpoint').value.trim();
-        const projectId = document.getElementById('inputProjectId').value.trim();
-        logMessage('connectLog', `Querying DS-OS API at ${endpoint}/api/v1/projects/${projectId}/figma/collections ...`);
+      // Robust Fetch Helper with localhost:3000 / localhost:3001 fallback
+      async function tryFetchJson(urlPath, timeoutMs = 6000) {
+        const inputEp = document.getElementById('inputEndpoint');
+        const baseEndpoint = (inputEp?.value || 'http://localhost:3000').trim().replace(/\/+$/, '');
+        const endpointsToTry = [baseEndpoint];
+        if (baseEndpoint.includes(':3000')) {
+          endpointsToTry.push(baseEndpoint.replace(':3000', ':3001'));
+        } else if (baseEndpoint.includes(':3001')) {
+          endpointsToTry.push(baseEndpoint.replace(':3001', ':3000'));
+        }
+
+        let lastError = null;
+        for (const ep of endpointsToTry) {
+          try {
+            const controller = new AbortController();
+            const tid = setTimeout(() => controller.abort(), timeoutMs);
+            const res = await fetch(`${ep}${urlPath}`, {
+              signal: controller.signal,
+              cache: 'no-store',
+              headers: { 'Accept': 'application/json' },
+            });
+            clearTimeout(tid);
+            if (res.ok) {
+              const data = await res.json();
+              if (inputEp && ep !== baseEndpoint) {
+                inputEp.value = ep;
+              }
+              return { success: true, endpoint: ep, data };
+            }
+          } catch (err) {
+            lastError = err;
+          }
+        }
+        return { success: false, error: lastError };
+      }
+
+      // Discover and populate projects from server
+      async function loadProjectsList() {
+        const select = document.getElementById('selectProjectId');
+        logMessage('connectLog', 'Discovering created design system projects from server...');
+
+        const result = await tryFetchJson('/api/v1/projects', 6000);
+        if (result.success && result.data?.projects && result.data.projects.length > 0) {
+          const projects = result.data.projects;
+          select.innerHTML = '';
+          projects.forEach((p) => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            const tokenCount = p.tokensCount ? ` • ${p.tokensCount} tokens` : '';
+            const compCount = p.componentsCount ? ` • ${p.componentsCount} components` : '';
+            opt.textContent = `${p.name || p.id} (${p.id}${tokenCount}${compCount})`;
+            select.appendChild(opt);
+          });
+
+          const activeId = result.data.latestProjectId || projects[0].id;
+          select.value = activeId;
+          logMessage('connectLog', `Discovered ${projects.length} project(s) on ${result.endpoint}. Selected: ${activeId}`);
+          await fetchCanonicalSpec(result.endpoint, activeId);
+          return true;
+        } else {
+          logMessage('connectLog', `Notice: Server unreachable (${result.error?.message || 'Offline'}). Using embedded spec.`);
+          updateStatus('Ready (Offline Spec)', false);
+          return false;
+        }
+      }
+
+      // Fetch Latest Canonical Specification from Server
+      async function fetchCanonicalSpec(endpoint, projectId) {
+        logMessage('connectLog', `Querying DS-OS API at ${endpoint}/api/v1/projects/${projectId} ...`);
 
         try {
-          const res = await fetch(`${endpoint}/api/v1/projects/${projectId}/figma/collections`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (data.collections) {
-            currentPayload.collections = data.collections;
-            logMessage('connectLog', `Successfully loaded ${data.collections.length} collections from server.`);
+          const [colResult, compResult] = await Promise.all([
+            tryFetchJson(`/api/v1/projects/${projectId}/figma/collections`, 8000),
+            tryFetchJson(`/api/v1/projects/${projectId}/figma/components`, 8000),
+          ]);
+
+          let collectionsUpdated = false;
+          let componentsUpdated = false;
+
+          if (colResult.success && colResult.data?.collections?.length > 0) {
+            currentPayload.collections = colResult.data.collections;
+            collectionsUpdated = true;
           }
+
+          if (compResult.success && compResult.data?.componentSets?.length > 0) {
+            currentPayload.componentSets = compResult.data.componentSets;
+            componentsUpdated = true;
+          }
+
+          renderCollectionsUI();
+          renderComponentsUI();
+
+          const totalVars = currentPayload.collections.reduce((sum, c) => sum + c.variables.length, 0);
+          const totalVariants = currentPayload.componentSets.reduce((sum, s) => sum + s.variants.length, 0);
+
+          updateStatus(`Connected (${projectId})`, true);
+          logMessage('connectLog', `Success! Loaded ${totalVars} variables & ${currentPayload.componentSets.length} component sets (${totalVariants} variants).`);
         } catch (err) {
-          logMessage('connectLog', `Notice: Server unreachable (${err.message}). Using local embedded spec.`);
+          logMessage('connectLog', `Notice: Spec pull failed (${err.message}). Using local embedded spec.`);
+          updateStatus('Ready (Offline Spec)', false);
+        }
+      }
+
+      // Event: User manually clicks "Refresh Projects"
+      document.getElementById('btnRefreshProjects')?.addEventListener('click', () => {
+        loadProjectsList();
+      });
+
+      // Event: User changes selected project in dropdown
+      document.getElementById('selectProjectId')?.addEventListener('change', (e) => {
+        const ep = document.getElementById('inputEndpoint')?.value.trim() || 'http://localhost:3000';
+        const selectedId = e.target.value;
+        logMessage('connectLog', `Switching to project: ${selectedId}...`);
+        fetchCanonicalSpec(ep, selectedId);
+      });
+
+      // Event: User clicks "Fetch Canonical Spec from Server"
+      document.getElementById('btnPullLatest')?.addEventListener('click', async () => {
+        const select = document.getElementById('selectProjectId');
+        if (!select.options.length || select.options[0].value === 'project-current') {
+          const loaded = await loadProjectsList();
+          if (loaded) return;
+        }
+        const endpoint = document.getElementById('inputEndpoint')?.value.trim() || 'http://localhost:3000';
+        const projectId = select.value || 'project-current';
+        fetchCanonicalSpec(endpoint, projectId);
+      });
+
+      // Event: User clicks "Publish Complete Design System (11 Pages)"
+      document.getElementById('btnPublishFullSystem')?.addEventListener('click', async () => {
+        const select = document.getElementById('selectProjectId');
+        const endpoint = document.getElementById('inputEndpoint')?.value.trim() || 'http://localhost:3000';
+        const projectId = select?.value || 'project-current';
+
+        logMessage('connectLog', `Initiating 11-page publication manifest retrieval for ${projectId}...`);
+        const result = await tryFetchJson(`/api/v1/projects/${projectId}/figma/publish`, 12000);
+        if (result.success && result.data) {
+          logMessage('connectLog', `Publishing to Figma canvas: 11 pages, ${result.data.totalComponents} component sets, ${result.data.collections.length} variable collections.`);
+          parent.postMessage({
+            pluginMessage: {
+              type: 'PUBLISH_FULL_SYSTEM',
+              payload: result.data,
+            }
+          }, '*');
+        } else {
+          logMessage('connectLog', `Notice: Server unreachable (${result.error?.message || 'Error'}). Publishing embedded spec.`);
+          parent.postMessage({
+            pluginMessage: {
+              type: 'PUBLISH_FULL_SYSTEM',
+              payload: {
+                designSystemName: 'Design System OS',
+                version: '1.0.0',
+                pages: [
+                  { pageNumber: '01', name: '01 — Overview' },
+                  { pageNumber: '02', name: '02 — Foundations' },
+                  { pageNumber: '03', name: '03 — Color System' },
+                  { pageNumber: '04', name: '04 — Typography' },
+                  { pageNumber: '05', name: '05 — Spacing & Layout' },
+                  { pageNumber: '06', name: '06 — Themes' },
+                  { pageNumber: '07', name: '07 — Components' },
+                  { pageNumber: '08', name: '08 — Component States' },
+                  { pageNumber: '09', name: '09 — Component Showcase' },
+                  { pageNumber: '10', name: '10 — Patterns & Templates' },
+                  { pageNumber: '11', name: '11 — Documentation' },
+                ],
+                collections: currentPayload.collections,
+                componentsByCategory: [
+                  {
+                    category: 'all',
+                    title: 'Components',
+                    componentSets: currentPayload.componentSets,
+                    canvasPosition: { x: 100, y: 100 }
+                  }
+                ],
+                totalComponents: currentPayload.componentSets.length,
+                totalVariants: currentPayload.componentSets.reduce((s, c) => s + c.variants.length, 0),
+              }
+            }
+          }, '*');
         }
       });
+
+      // Initialize
+      async function initPlugin() {
+        renderCollectionsUI();
+        renderComponentsUI();
+
+        // Automatically discover projects on launch
+        await loadProjectsList();
+
+        logMessage('syncLog', 'Ready: design tokens across collections available.');
+        logMessage('componentLog', 'Ready: Auto Layout component sets available for canvas generation.');
+      }
+
+      initPlugin();
 
       // Handle responses from Figma main thread (code.ts)
       window.onmessage = (event) => {
@@ -737,13 +899,27 @@
 
         if (msg.type === 'SYNC_VARIABLES_SUCCESS') {
           logMessage('syncLog', `Success! Synced ${msg.data.total} variables.`);
+          const badge = document.getElementById('driftScoreBadge');
+          if (badge) badge.textContent = '100%';
+          const title = document.getElementById('driftTitle');
+          if (title) title.textContent = 'Variables Synchronized';
+        } else if (msg.type === 'PUBLISH_FULL_SYSTEM_SUCCESS') {
+          logMessage('connectLog', `🎉 Full System Published! Created ${msg.data.totalPages} pages, ${msg.data.totalComponents} component sets (${msg.data.totalVariants} variants).`);
+          logMessage('componentLog', `Canvas populated with 11 pages and category sections.`);
+          updateStatus('Published (11 Pages)', true);
         } else if (msg.type === 'GENERATE_COMPONENTS_SUCCESS') {
           logMessage('componentLog', `Success! Created ${msg.data.setsCount} component sets (${msg.data.variantsCount} variants) on canvas.`);
         } else if (msg.type === 'EXPORT_VARIABLES_SUCCESS') {
-          logMessage('connectLog', `Exported ${msg.payload.length} variable collections.`);
-          console.log('[DS-OS Export]', JSON.stringify(msg.payload, null, 2));
+          const count = msg.payload ? msg.payload.length : 0;
+          let totalExtracted = 0;
+          if (msg.payload) {
+            totalExtracted = msg.payload.reduce((sum, c) => sum + (c.variables ? c.variables.length : 0), 0);
+          }
+          logMessage('connectLog', `Exported ${count} collections (${totalExtracted} variables).`);
+          logMessage('syncLog', `Scanned document: found ${totalExtracted} variables across ${count} collections.`);
         } else if (msg.type === 'ERROR') {
           logMessage('syncLog', `Error: ${msg.message}`);
+          logMessage('componentLog', `Error: ${msg.message}`);
         }
       };
     </script>

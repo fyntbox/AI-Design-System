@@ -1,0 +1,74 @@
+/* Scoped CSS for Input — strictly pure text, width >= 350px */
+.ds-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1, 4px);
+  width: 100%;
+  min-width: 350px;
+  max-width: 480px;
+}
+
+.ds-input-label {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-caption, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-text-secondary, #71717a);
+}
+
+.ds-input {
+  width: 100%;
+  min-width: 350px;
+  height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--color-border-default, #e5e7eb);
+  background-color: var(--color-surface-primary, #ffffff);
+  color: var(--color-text-primary, #121212);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body-sm, 14px);
+  outline: none;
+  transition: border-color var(--duration-fast, 150ms) ease, box-shadow var(--duration-fast, 150ms) ease;
+}
+
+.ds-input:focus {
+  border-color: var(--color-action-primary, #121212);
+  box-shadow: 0 0 0 1px var(--color-action-primary, #121212);
+}
+
+.ds-input--filled {
+  background-color: var(--color-surface-secondary, #f3f4f6);
+  border-color: transparent;
+}
+
+.ds-input--underline {
+  border-radius: 0px !important;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 2px solid var(--color-border-strong, #64748b);
+  background-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  box-shadow: none;
+}
+
+.ds-input--underline:focus {
+  outline: none;
+  box-shadow: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom-color: var(--color-action-primary, #121212);
+}
+
+.ds-input--error,
+.ds-input[aria-invalid="true"] {
+  border-color: var(--color-status-danger, #ef4444);
+  background-color: #fef2f2;
+}
+
+.ds-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-surface-secondary, #f3f4f6);
+}

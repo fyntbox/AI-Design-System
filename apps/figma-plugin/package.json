@@ -9,11 +9,11 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@ds-os/mcp-contracts": "workspace:*",
-    "@ds-os/shared": "workspace:*"
+    "@ds-os/mcp-contracts": "*",
+    "@ds-os/shared": "*"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "@figma/plugin-typings": "^1.92.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

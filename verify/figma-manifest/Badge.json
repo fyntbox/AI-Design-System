@@ -1,0 +1,33 @@
+{
+  "component": "Badge",
+  "generatedAt": "2026-11-09T00:00:00.000Z",
+  "componentSetNodeId": "103:200",
+  "variants": [
+    {
+      "nodeId": "103:201",
+      "properties": { "variant": "neutral", "tone": "subtle", "size": "sm" },
+      "layout": { "height": 20, "paddingTop": 0, "paddingRight": 8, "paddingBottom": 0, "paddingLeft": 8, "gap": 4, "borderRadius": 9999 }
+    },
+    {
+      "nodeId": "103:202",
+      "properties": { "variant": "neutral", "tone": "subtle", "size": "md" },
+      "layout": { "height": 24, "paddingTop": 4, "paddingRight": 8, "paddingBottom": 4, "paddingLeft": 8, "gap": 4, "borderRadius": 9999 }
+    },
+    {
+      "nodeId": "103:203",
+      "properties": { "variant": "success", "tone": "subtle", "size": "md" },
+      "layout": { "height": 24, "paddingTop": 4, "paddingRight": 8, "paddingBottom": 4, "paddingLeft": 8, "gap": 4, "borderRadius": 9999 }
+    },
+    {
+      "nodeId": "103:204",
+      "properties": { "variant": "warning", "tone": "subtle", "size": "md" },
+      "layout": { "height": 24, "paddingTop": 4, "paddingRight": 8, "paddingBottom": 4, "paddingLeft": 8, "gap": 4, "borderRadius": 9999 }
+    },
+    {
+      "nodeId": "103:205",
+      "properties": { "variant": "error", "tone": "subtle", "size": "md" },
+      "layout": { "height": 24, "paddingTop": 4, "paddingRight": 8, "paddingBottom": 4, "paddingLeft": 8, "gap": 4, "borderRadius": 9999 }
+    }
+  ]
+}
+

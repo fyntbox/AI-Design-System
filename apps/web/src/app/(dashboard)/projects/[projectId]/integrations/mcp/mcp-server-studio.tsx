@@ -18,6 +18,12 @@ import {
   Bot,
   Key,
   Globe,
+  Palette,
+  Moon,
+  Layout,
+  Code2,
+  ArrowRight,
+  Info,
 } from 'lucide-react'
 
 interface McpToolParam {
@@ -33,6 +39,138 @@ interface McpTool {
   description: string
   params: McpToolParam[]
 }
+
+interface SetupGuide {
+  title: string
+  fileLocations: { label: string; path: string }[]
+  steps: string[]
+  tips: string
+}
+
+const CLIENT_SETUP_GUIDES: Record<string, SetupGuide> = {
+  antigravity: {
+    title: 'Google Antigravity Setup',
+    fileLocations: [
+      { label: 'Workspace Config', path: '.gemini/antigravity/mcp_config.json' },
+      { label: 'Global Config', path: '~/.gemini/antigravity/mcp_config.json' },
+    ],
+    steps: [
+      'Compile the MCP bundle: run "npm run build --workspace=@ds-os/mcp-server".',
+      'Paste the JSON configuration snippet into your project workspace at .gemini/antigravity/mcp_config.json under the "mcpServers" key.',
+      'Antigravity automatically discovers workspace MCP servers on startup. You can also reload via Command Palette (Ctrl+Shift+P / Cmd+Shift+P) -> "Developer: Reload Window".',
+      'Open the Antigravity chat panel: all 14 consolidated design system tools (e.g. get_color_palette, search_components, audit_code_compliance) will be active.',
+    ],
+    tips: 'In Antigravity chat, your assistant proactively executes MCP tools to retrieve tokens, verify color contrast, or construct pixel-perfect components.',
+  },
+  cursor: {
+    title: 'Cursor Setup',
+    fileLocations: [
+      { label: 'Project Config', path: '.cursor/mcp.json' },
+      { label: 'Cursor Settings UI', path: 'Settings > Features > MCP > Add New MCP Server' },
+    ],
+    steps: [
+      'Build the MCP server: run "npm run build --workspace=@ds-os/mcp-server".',
+      'Create or open .cursor/mcp.json in your workspace root and paste the JSON configuration snippet above.',
+      'Alternatively, navigate to Cursor Settings > Features > MCP, click "+ Add New MCP Server", select "stdio", and fill in the command and args.',
+      'Confirm the green status indicator next to "design-system-os" under Cursor MCP settings.',
+    ],
+    tips: 'In Cursor Composer (Cmd+I / Ctrl+I) or Chat (Cmd+L / Ctrl+L), ask questions about your design system and Cursor will automatically call the tools.',
+  },
+  claude: {
+    title: 'Claude Code & Claude Desktop Setup',
+    fileLocations: [
+      { label: 'Windows (Claude Desktop)', path: '%APPDATA%\\Claude\\claude_desktop_config.json' },
+      { label: 'macOS (Claude Desktop)', path: '~/Library/Application Support/Claude/claude_desktop_config.json' },
+      { label: 'Claude Code CLI', path: 'claude mcp add design-system-os node <path-to-server.js>' },
+    ],
+    steps: [
+      'Compile the server package: run "npm run build --workspace=@ds-os/mcp-server".',
+      'Open claude_desktop_config.json and paste the configuration into the "mcpServers" object.',
+      'For Claude Code in your terminal, run: claude mcp add design-system-os node ./apps/mcp-server/dist/server.js',
+      'Fully quit Claude Desktop and restart the app, or launch a new Claude Code terminal session.',
+      'Check the hammer icon in the prompt composer to verify all 14 design system tools are loaded.',
+    ],
+    tips: 'Test the integration by asking Claude: "What tools are provided by the design-system-os MCP server?"',
+  },
+  windsurf: {
+    title: 'Windsurf Setup',
+    fileLocations: [
+      { label: 'Global Config', path: '~/.codeium/windsurf/mcp_config.json' },
+      { label: 'Windsurf GUI', path: 'Settings > Cascade > MCP Servers' },
+    ],
+    steps: [
+      'Build the MCP server: run "npm run build --workspace=@ds-os/mcp-server".',
+      'Save the snippet into ~/.codeium/windsurf/mcp_config.json under the "mcpServers" section.',
+      'Restart Windsurf or reload Cascade chat.',
+      'Cascade will automatically recognize the design system server and invoke tools during coding sessions.',
+    ],
+    tips: 'In Cascade, prompt with "Generate an interface using our design system" and it will query tokens and components.',
+  },
+  vscode: {
+    title: 'VS Code MCP Setup',
+    fileLocations: [
+      { label: 'Workspace Root', path: '.vscode/mcp.json' },
+    ],
+    steps: [
+      'Compile the server bundle: run "npm run build --workspace=@ds-os/mcp-server".',
+      'Save the JSON configuration above into .vscode/mcp.json.',
+      'Reload VS Code using Command Palette -> "Developer: Reload Window".',
+      'Your MCP agent or extension will now connect via stdio.',
+    ],
+    tips: 'You can also connect to the HTTP/SSE transport endpoint directly at http://localhost:3000/api/mcp/sse.',
+  },
+}
+
+const CHAT_PROMPT_EXAMPLES = [
+  {
+    category: 'Tokens & Colors',
+    badge: 'Palette & Theme',
+    title: 'Brand Colors & Semantic Borders',
+    prompt: 'What is the primary brand color scale and semantic border tokens in this design system?',
+    description: 'Retrieves foundations.colors and semantic border tokens (subtle, default, strong, focus) for both light and dark themes.',
+    tools: ['get_color_palette', 'get_theme_colors'],
+  },
+  {
+    category: 'Tokens & Colors',
+    badge: 'Dark Mode',
+    title: 'Dark Theme Surface & Inversion',
+    prompt: 'What are the dark mode semantic colors for background, surface, text, and border tokens?',
+    description: 'Queries themes.dark to ensure correct contrast ratios, surface layering, and border outlines.',
+    tools: ['get_theme_colors'],
+  },
+  {
+    category: 'Components',
+    badge: 'Code Generation',
+    title: 'Generate Production React Button',
+    prompt: 'Generate an accessible React Button component with primary, secondary, and outline variants adhering to our design system tokens.',
+    description: 'Fetches component specifications, props, variant definitions, and matching CSS token variables.',
+    tools: ['get_component_details', 'get_component_react_code'],
+  },
+  {
+    category: 'Components',
+    badge: 'AI UI Patterns',
+    title: 'Build AI Prompt Input & Message Card',
+    prompt: 'Create an AI prompt input and response card with avatar, streaming indicator, and border tokens matching our design system.',
+    description: 'Uses design system card specifications, elevation tokens, and AI-specific interaction states.',
+    tools: ['get_component_details', 'get_theme_colors'],
+  },
+  {
+    category: 'Layout & Spacing',
+    badge: 'Spacing & Radius',
+    title: '4px Baseline Spacing & Border Radius',
+    prompt: 'What are the 4px baseline spacing steps and border-radius tokens for card surfaces and modal dialogs?',
+    description: 'Retrieves foundations.spacing (0-64px) and foundations.radius (none, sm, md, lg, full).',
+    tools: ['get_spacing_and_layout'],
+  },
+  {
+    category: 'Audit & Linting',
+    badge: 'Drift & Compliance',
+    title: 'Audit Code & Flag Hardcoded Values',
+    prompt: 'Audit this Tailwind component code for hardcoded colors or arbitrary sizes, and replace them with our design system tokens.',
+    description: 'Invokes audit_code_compliance to detect design drift, invalid tokens, and accessibility contrast issues.',
+    tools: ['audit_code_compliance', 'get_brand_and_accessibility_guidelines'],
+  },
+]
 
 interface McpServerStudioProps {
   projectId: string
@@ -53,7 +191,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
   const [isLoadingResource, setIsLoadingResource] = useState(false)
 
   const handleCopy = (key: string, text: string) => {
-    navigator.clipboard.writeText(text)
+    navigator.clipboard?.writeText(text).catch(() => { })
     setCopiedKey(key)
     setTimeout(() => setCopiedKey(null), 2000)
   }
@@ -90,13 +228,13 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
     setSelectedResource(type)
     setIsLoadingResource(true)
     try {
-      let toolName = 'get_design_system'
-      if (type === 'tokens') toolName = 'get_design_tokens'
-      if (type === 'themes/light') toolName = 'get_theme_tokens'
-      if (type === 'themes/dark') toolName = 'get_theme_tokens'
-      if (type === 'guidelines') toolName = 'get_design_guidelines'
+      let toolName = 'get_design_system_overview'
+      if (type === 'tokens') toolName = 'get_all_design_tokens'
+      if (type === 'themes/light') toolName = 'get_theme_colors'
+      if (type === 'themes/dark') toolName = 'get_theme_colors'
+      if (type === 'guidelines') toolName = 'get_brand_and_accessibility_guidelines'
       if (type === 'motion') toolName = 'get_motion_tokens'
-      if (type === 'version') toolName = 'get_design_system_version'
+      if (type === 'version') toolName = 'get_design_system_overview'
 
       const args = type.includes('dark') ? { mode: 'dark' } : type.includes('light') ? { mode: 'light' } : {}
 
@@ -133,10 +271,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-2">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-[#121212] text-white">
-              <Cpu size={14} />
-            </span>
-            <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               Model Context Protocol (MCP) Server
             </h1>
           </div>
@@ -146,7 +281,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>MCP Server Active (v1.0.0)</span>
           </span>
@@ -158,7 +293,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
         <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
           <div className="text-[11px] font-medium text-[var(--text-secondary)]">Registered MCP Tools</div>
           <div className="mt-1 text-lg font-bold text-[var(--text-primary)]">{tools.length}</div>
-          <div className="mt-0.5 text-[10px] text-[var(--text-tertiary)]">24 Read Tools • 3 Write Tools</div>
+          <div className="mt-0.5 text-[10px] text-[var(--text-tertiary)]">12 Read Tools • 2 Write Tools</div>
         </div>
         <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-3">
           <div className="text-[11px] font-medium text-[var(--text-secondary)]">Resource URIs</div>
@@ -177,43 +312,47 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
         </div>
       </div>
 
-      {/* Tabs Bar */}
-      <div className="flex">
+      {/* Tabs Bar (Pill Tabs) */}
+      <div className="flex flex-wrap items-center gap-2">
         <button
+          type="button"
           onClick={() => setActiveTab('setup')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'setup'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${activeTab === 'setup'
+            ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+            : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
             }`}
         >
           <Bot size={14} />
           <span>IDE Agent Setup</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('tools')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'tools'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${activeTab === 'tools'
+            ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+            : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
             }`}
         >
           <Sliders size={14} />
           <span>Tools Playground ({tools.length})</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('resources')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'resources'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${activeTab === 'resources'
+            ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+            : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
             }`}
         >
           <Globe size={14} />
           <span>Resource URIs (8)</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('security')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'security'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${activeTab === 'security'
+            ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+            : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
             }`}
         >
           <ShieldCheck size={14} />
@@ -242,8 +381,8 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                   key={client.id}
                   onClick={() => setSelectedClient(client.id as any)}
                   className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${active
-                      ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
-                      : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
+                    ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
+                    : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                     }`}
                 >
                   <div className="flex items-center justify-between">
@@ -274,7 +413,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                   onClick={() =>
                     handleCopy('config-json', JSON.stringify(activeConfig?.config, null, 2))
                   }
-                  className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[#121212] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#262626]"
+                  className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--action-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] transition-colors cursor-pointer"
                 >
                   {copiedKey === 'config-json' ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
                   <span>Copy Config</span>
@@ -287,18 +426,177 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                 </pre>
               </div>
 
-              {/* Instructions */}
-              <div className="mt-4 pt-4 text-xs text-[var(--text-secondary)] space-y-2">
-                <div className="font-semibold text-[var(--text-primary)]">Quick Setup:</div>
-                <p>
-                  1. Run <code className="bg-[var(--surface-secondary)] px-1 py-0.5 rounded text-[11px]">pnpm --filter @ds-os/mcp-server build</code> to produce production binaries.
-                </p>
-                <p>
-                  2. Paste the snippet above into your IDE settings file.
-                </p>
-                <p>
-                  3. Restart or reload your AI assistant. You will now have 27 design system tools available inside chat!
-                </p>
+              {/* Detailed Quick Setup Instructions */}
+              <div className="mt-5  pt-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--surface-secondary)] text-[var(--text-primary)]">
+                      <Terminal size={12} />
+                    </span>
+                    <span className="text-xs font-bold text-[var(--text-primary)]">
+                      {CLIENT_SETUP_GUIDES[selectedClient]?.title || 'Quick Setup Guide'}
+                    </span>
+                  </div>
+                  <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    28 Tools Ready
+                  </span>
+                </div>
+
+                {/* Configuration File Paths */}
+                {CLIENT_SETUP_GUIDES[selectedClient]?.fileLocations && (
+                  <div className="space-y-1.5 rounded-[var(--radius-sm)] bg-[var(--surface-secondary)] p-3">
+                    <div className="text-[10.5px] font-semibold text-[var(--text-secondary)]">Configuration Target:</div>
+                    <div className="space-y-1">
+                      {CLIENT_SETUP_GUIDES[selectedClient].fileLocations.map((loc, idx) => (
+                        <div key={idx} className="flex items-center justify-between text-[11px] font-mono">
+                          <span className="text-[var(--text-secondary)]">{loc.label}: <span className="text-[var(--text-primary)] font-medium">{loc.path}</span></span>
+                          <button
+                            onClick={() => handleCopy(`path-${idx}`, loc.path)}
+                            className="ml-2 flex items-center gap-1 rounded bg-[var(--surface-primary)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] border border-[var(--border-default)] hover:text-[var(--text-primary)]"
+                          >
+                            {copiedKey === `path-${idx}` ? <Check size={10} className="text-emerald-500" /> : <Copy size={10} />}
+                            <span>{copiedKey === `path-${idx}` ? 'Copied' : 'Copy'}</span>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step by step */}
+                <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+                  <div className="font-semibold text-[var(--text-primary)]">Step-by-step Setup:</div>
+                  <ol className="space-y-1.5 list-decimal list-inside pl-1 text-[11.5px] leading-relaxed">
+                    {(CLIENT_SETUP_GUIDES[selectedClient]?.steps || []).map((step, sIdx) => (
+                      <li key={sIdx} className="text-[var(--text-secondary)]">
+                        <span className="text-[var(--text-primary)]">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* Transport Options Callout */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px]">
+                  <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-2.5">
+                    <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                      <Terminal size={12} className="text-emerald-600" />
+                      <span>Stdio Transport (Default)</span>
+                    </div>
+                    <p className="mt-1 text-[10.5px] text-[var(--text-secondary)] leading-normal">
+                      Runs the MCP server locally with <code className="bg-[var(--surface-primary)] px-1 py-0.2 rounded font-mono text-[10px]">PROJECT_ID={projectId}</code>. Ideal for local IDE coding workflows.
+                    </p>
+                  </div>
+                  <div className="rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-2.5">
+                    <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                      <Globe size={12} className="text-blue-600" />
+                      <span>SSE / HTTP Remote Endpoint</span>
+                    </div>
+                    <p className="mt-1 text-[10.5px] text-[var(--text-secondary)] leading-normal">
+                      Connect remote or web-based agents directly to <code className="bg-[var(--surface-primary)] px-1 py-0.2 rounded font-mono text-[10px]">http://localhost:3000/api/mcp/sse</code>.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Tip */}
+                {CLIENT_SETUP_GUIDES[selectedClient]?.tips && (
+                  <div className="flex items-start gap-2 rounded-[var(--radius-sm)] bg-amber-500/10 border border-amber-500/20 p-2.5 text-[11px] text-amber-800 dark:text-amber-200">
+                    <Sparkles size={13} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <span>{CLIENT_SETUP_GUIDES[selectedClient].tips}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* HOW TO USE THE DESIGN SYSTEM IN CHAT */}
+            <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2  pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded bg-[var(--action-primary)] text-[var(--action-primary-foreground)]">
+                    <Bot size={13} />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                      How to Use the Design System in Chat
+                    </h3>
+                    <p className="text-[11px] text-[var(--text-secondary)]">
+                      Your AI assistant automatically queries MCP tools in the background. Copy any prompt below directly into your AI chat:
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-medium text-[var(--text-tertiary)] shrink-0">
+                  {CHAT_PROMPT_EXAMPLES.length} Prompt Templates
+                </span>
+              </div>
+
+              {/* Grid of Prompt Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {CHAT_PROMPT_EXAMPLES.map((item, idx) => {
+                  const promptKey = `prompt-${idx}`
+                  const isCopied = copiedKey === promptKey
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)]/50 p-3.5 hover:border-[var(--border-strong)] transition-all space-y-2.5"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-semibold tracking-wider text-[var(--text-tertiary)] uppercase">
+                            {item.category}
+                          </span>
+                          <span className="rounded bg-[var(--surface-tertiary)] px-1.5 py-0.5 text-[9.5px] font-medium text-[var(--text-secondary)]">
+                            {item.badge}
+                          </span>
+                        </div>
+                        <h4 className="text-xs font-bold text-[var(--text-primary)]">{item.title}</h4>
+                        <div className="rounded bg-[#18181b] p-2.5 font-mono text-[11px] text-[#e4e4e7] leading-relaxed relative group">
+                          "{item.prompt}"
+                        </div>
+                        <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1 ">
+                        <div className="flex flex-wrap gap-1">
+                          {item.tools.map((tool) => (
+                            <span
+                              key={tool}
+                              className="rounded bg-[var(--surface-primary)] px-1.5 py-0.2 font-mono text-[9px] text-[var(--text-secondary)] border border-[var(--border-default)]"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                        <button
+                          onClick={() => handleCopy(promptKey, item.prompt)}
+                          className="flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--action-primary)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] transition-colors shrink-0 cursor-pointer"
+                        >
+                          {isCopied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                          <span>{isCopied ? 'Copied!' : 'Copy Prompt'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Best Practices Callout */}
+              <div className="mt-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-3 text-xs space-y-2">
+                <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <Sparkles size={13} className="text-indigo-600" />
+                  <span>AI Prompting Best Practices for Design Systems</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[var(--text-secondary)]">
+                  <div>
+                    <strong className="text-[var(--text-primary)]">1. Name Components:</strong> Ask for specific components like <code className="bg-[var(--surface-primary)] px-1 rounded font-mono text-[10px]">Button</code>, <code className="bg-[var(--surface-primary)] px-1 rounded font-mono text-[10px]">Dialog</code>, <code className="bg-[var(--surface-primary)] px-1 rounded font-mono text-[10px]">Toast</code>, or <code className="bg-[var(--surface-primary)] px-1 rounded font-mono text-[10px]">Drawer</code>.
+                  </div>
+                  <div>
+                    <strong className="text-[var(--text-primary)]">2. Request Modes:</strong> Mention light or dark themes to verify contrast and border visibility automatically.
+                  </div>
+                  <div>
+                    <strong className="text-[var(--text-primary)]">3. Audit Code:</strong> Paste JSX or Tailwind markup into chat and ask: <em className="text-[var(--text-primary)]">"Audit this code for design system drift."</em>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -329,8 +627,8 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                       else setToolArgs('{}')
                     }}
                     className={`w-full text-left rounded-[var(--radius-md)] p-2.5 transition-all ${active
-                        ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
-                        : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
+                      ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
+                      : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                       }`}
                   >
                     <div className="flex items-center justify-between">
@@ -357,7 +655,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                 <button
                   onClick={handleExecuteTool}
                   disabled={isExecuting}
-                  className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[#121212] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#262626] disabled:opacity-50"
+                  className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   <Play size={12} className={isExecuting ? 'animate-spin' : ''} />
                   <span>Execute Tool</span>
@@ -414,8 +712,8 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                   key={res.type}
                   onClick={() => handleSelectResource(res.type)}
                   className={`w-full text-left rounded-[var(--radius-md)] p-3 transition-all ${active
-                      ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
-                      : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
+                    ? 'border border-[var(--border-strong)] bg-[var(--surface-secondary)] font-semibold shadow-2xs'
+                    : 'border border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                     }`}
                 >
                   <div className="text-xs text-[var(--text-primary)]">{res.name}</div>

@@ -1,0 +1,47 @@
+/* Scoped CSS for IconButton [icon + label] */
+.ds-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2, 8px);
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid transparent;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body-sm, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--duration-fast, 150ms) ease;
+}
+
+.ds-icon-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #121212);
+  outline-offset: 2px;
+}
+
+.ds-icon-button--primary {
+  background-color: var(--color-action-primary, #121212);
+  color: var(--color-action-primary-foreground, #ffffff);
+}
+.ds-icon-button--secondary {
+  background-color: var(--color-surface-secondary, #f3f4f6);
+  color: var(--color-text-primary, #121212);
+  border-color: var(--color-border-default, #e5e7eb);
+}
+.ds-icon-button--outline {
+  background-color: transparent;
+  color: var(--color-action-primary, #121212);
+  border-color: var(--color-action-primary, #121212);
+}
+.ds-icon-button--ghost {
+  background-color: transparent;
+  color: var(--color-text-primary, #121212);
+}
+
+.ds-icon-button__icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+}

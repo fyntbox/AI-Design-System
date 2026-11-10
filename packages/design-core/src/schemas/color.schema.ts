@@ -52,6 +52,12 @@ export const ColorFoundationsSchema = z.object({
     danger: z.union([ColorScaleSchema, z.record(z.string(), z.string())]),
     info: z.union([ColorScaleSchema, z.record(z.string(), z.string())]).optional(),
   }),
+  border: z.object({
+    subtle: z.string().optional(),
+    default: z.string().optional(),
+    strong: z.string().optional(),
+    focus: z.string().optional(),
+  }).optional(),
 })
 export type ColorFoundations = z.infer<typeof ColorFoundationsSchema>
 

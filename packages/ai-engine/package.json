@@ -11,16 +11,19 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@ds-os/ai-model-router": "workspace:*",
-    "@ds-os/ai-prompts": "workspace:*",
-    "@ds-os/design-core": "workspace:*",
-    "@ds-os/design-tokens": "workspace:*",
-    "@ds-os/design-validators": "workspace:*",
-    "@ds-os/shared": "workspace:*",
+    "@ds-os/ai-model-router": "*",
+    "@ds-os/ai-prompts": "*",
+    "@ds-os/code-generator": "*",
+    "@ds-os/design-core": "*",
+    "@ds-os/design-tokens": "*",
+    "@ds-os/design-validators": "*",
+    "@ds-os/figma-adapter": "*",
+    "@ds-os/mcp-contracts": "*",
+    "@ds-os/shared": "*",
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@ds-os/config-typescript": "workspace:*",
+    "@ds-os/config-typescript": "*",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.3"
   }

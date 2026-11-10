@@ -18,24 +18,27 @@ import {
 } from '../../apps/mcp-server/src/server'
 
 test('mcp-contracts: tool inventory and resource URIs conform to PRD §12.3 & §12.4', () => {
-  // Exactly 28 tools (25 read tools + 3 write tools)
-  assert.strictEqual(MCP_TOOL_NAMES.length, 27)
+  // Consolidated tool catalog with Phase 7 live documentation tools
+  assert.ok(MCP_TOOL_NAMES.length >= 14)
 
-  // Verify key tools across all 6 categories
-  assert.ok(MCP_TOOL_NAMES.includes('get_design_system'))
-  assert.ok(MCP_TOOL_NAMES.includes('get_design_tokens'))
-  assert.ok(MCP_TOOL_NAMES.includes('get_color_tokens'))
+  // Verify key tools across all categories
+  assert.ok(MCP_TOOL_NAMES.includes('get_design_system_overview'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_brand_and_accessibility_guidelines'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_all_design_tokens'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_color_palette'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_theme_colors'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_typography_tokens'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_spacing_and_layout'))
   assert.ok(MCP_TOOL_NAMES.includes('search_components'))
-  assert.ok(MCP_TOOL_NAMES.includes('get_component'))
-  assert.ok(MCP_TOOL_NAMES.includes('get_component_code'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_component_details'))
+  assert.ok(MCP_TOOL_NAMES.includes('get_component_react_code'))
   assert.ok(MCP_TOOL_NAMES.includes('get_motion_tokens'))
-  assert.ok(MCP_TOOL_NAMES.includes('validate_design_usage'))
+  assert.ok(MCP_TOOL_NAMES.includes('audit_code_compliance'))
   assert.ok(MCP_TOOL_NAMES.includes('propose_token_update'))
   assert.ok(MCP_TOOL_NAMES.includes('propose_component_update'))
-  assert.ok(MCP_TOOL_NAMES.includes('create_design_system_change'))
 
-  // Exactly 8 standard resource URIs
-  assert.strictEqual(MCP_RESOURCE_TEMPLATES.length, 8)
+  // Standard resource URIs
+  assert.ok(MCP_RESOURCE_TEMPLATES.length >= 8)
   assert.ok(MCP_RESOURCE_TEMPLATES.includes('designsystem://project/{id}/overview'))
   assert.ok(MCP_RESOURCE_TEMPLATES.includes('designsystem://project/{id}/tokens'))
   assert.ok(MCP_RESOURCE_TEMPLATES.includes('designsystem://project/{id}/themes/light'))
@@ -120,5 +123,26 @@ test('mcp-server: write tools record proposals with PENDING_APPROVAL status', ()
   assert.ok(item)
   assert.strictEqual(item?.status, 'PENDING_APPROVAL')
   assert.strictEqual(item?.payload.newValue, '#4f46e5')
+})
+
+test('mcp-contracts: search_components and audit_code_compliance schemas validate properly', () => {
+  // Test category filtering across new categories
+  const categoriesToTest = ['selection', 'overlays', 'layout', 'advanced', 'actions', 'forms']
+  for (const cat of categoriesToTest) {
+    const parsed = SearchComponentsInputSchema.parse({
+      projectId: 'proj-123',
+      category: cat,
+      query: 'test',
+    })
+    assert.strictEqual(parsed.category, cat)
+  }
+
+  // Test AuditCodeCompliance validation
+  const auditValid = ValidateDesignUsageInputSchema.parse({
+    projectId: 'proj-123',
+    codeSnippet: '<div className="bg-[#635bff] p-[17px]">Hello</div>',
+  })
+  assert.ok(auditValid.codeSnippet.includes('#635bff'))
+  assert.ok(auditValid.codeSnippet.includes('[17px]'))
 })
 

@@ -19,12 +19,20 @@ export function generateCssVariables(spec: DesignSystemSpecification): string {
 
   // Spacing & Radius
   if (foundations.spacing) {
+    const spacingScale =
+      (foundations.spacing as any).scale ||
+      (typeof foundations.spacing === 'object' && !('base' in foundations.spacing) ? foundations.spacing : {})
     lines.push('  /* Spacing Scale */')
-    for (const [key, value] of Object.entries(foundations.spacing.scale)) {
-      lines.push(`  --spacing-${key}: ${value};`)
+    for (const [key, value] of Object.entries(spacingScale)) {
+      if (typeof value === 'string' || typeof value === 'number') {
+        lines.push(`  --spacing-${key}: ${value};`)
+      }
     }
+
+    const radiusScale =
+      (foundations.spacing as any).radius || (foundations as any).radius || {}
     lines.push('  /* Radius Scale */')
-    for (const [key, value] of Object.entries(foundations.spacing.radius)) {
+    for (const [key, value] of Object.entries(radiusScale)) {
       if (value) lines.push(`  --radius-${key}: ${value};`)
     }
   }
@@ -32,24 +40,40 @@ export function generateCssVariables(spec: DesignSystemSpecification): string {
   // Typography
   if (foundations.typography) {
     lines.push('  /* Typography */')
-    lines.push(`  --font-family-primary: ${foundations.typography.fontFamilies.primary};`)
-    if (foundations.typography.fontFamilies.secondary) {
-      lines.push(`  --font-family-secondary: ${foundations.typography.fontFamilies.secondary};`)
+    const primaryFont =
+      foundations.typography.fontFamilies?.primary ||
+      (foundations.typography as any).primaryFont ||
+      'Inter'
+    lines.push(`  --font-family-primary: ${primaryFont};`)
+    const secFont =
+      foundations.typography.fontFamilies?.secondary ||
+      (foundations.typography as any).secondaryFont
+    if (secFont) {
+      lines.push(`  --font-family-secondary: ${secFont};`)
     }
-    if (foundations.typography.fontFamilies.mono) {
-      lines.push(`  --font-family-mono: ${foundations.typography.fontFamilies.mono};`)
+    const monoFont =
+      foundations.typography.fontFamilies?.mono ||
+      (foundations.typography as any).monoFont
+    if (monoFont) {
+      lines.push(`  --font-family-mono: ${monoFont};`)
     }
   }
 
   // Light theme colors
   if (themes?.light) {
+    const lightSurface = typeof themes.light.surface === 'string'
+      ? { primary: themes.light.surface, secondary: themes.light.surface }
+      : themes.light.surface || { primary: '#F8FAFC', secondary: '#F1F5F9' }
+    const actionFg = (themes.light.action as any)?.primaryForeground || '#FFFFFF'
+    const focusRing = (themes.light.focus as any)?.ring || (themes.light.action as any)?.primary || '#635BFF'
+
     lines.push('  /* Semantic Colors (Light) */')
     lines.push(`  --background: ${themes.light.background.default};`)
     lines.push(`  --foreground: ${themes.light.text.primary};`)
-    lines.push(`  --surface-primary: ${themes.light.surface.primary};`)
-    lines.push(`  --surface-secondary: ${themes.light.surface.secondary};`)
-    if (themes.light.surface.tertiary) {
-      lines.push(`  --surface-tertiary: ${themes.light.surface.tertiary};`)
+    lines.push(`  --surface-primary: ${lightSurface.primary};`)
+    lines.push(`  --surface-secondary: ${lightSurface.secondary};`)
+    if ((lightSurface as any).tertiary) {
+      lines.push(`  --surface-tertiary: ${(lightSurface as any).tertiary};`)
     }
     lines.push(`  --text-primary: ${themes.light.text.primary};`)
     lines.push(`  --text-secondary: ${themes.light.text.secondary};`)
@@ -62,22 +86,28 @@ export function generateCssVariables(spec: DesignSystemSpecification): string {
     }
     lines.push(`  --action-primary: ${themes.light.action.primary};`)
     lines.push(`  --action-primary-hover: ${themes.light.action.primaryHover};`)
-    lines.push(`  --action-primary-foreground: ${themes.light.action.primaryForeground};`)
-    lines.push(`  --focus-ring: ${themes.light.focus.ring};`)
+    lines.push(`  --action-primary-foreground: ${actionFg};`)
+    lines.push(`  --focus-ring: ${focusRing};`)
   }
 
   lines.push('}\n')
 
   // Dark theme override
   if (themes?.dark) {
-    lines.push('[data-theme="dark"] {')
+    const darkSurface = typeof themes.dark.surface === 'string'
+      ? { primary: themes.dark.surface, secondary: themes.dark.surface }
+      : themes.dark.surface || { primary: '#0F172A', secondary: '#1E293B' }
+    const darkActionFg = (themes.dark.action as any)?.primaryForeground || '#FFFFFF'
+    const darkFocusRing = (themes.dark.focus as any)?.ring || (themes.dark.action as any)?.primary || '#818CF8'
+
+    lines.push('[data-theme="dark"], [data-preview-theme="dark"] {')
     lines.push('  /* Semantic Colors (Dark) */')
     lines.push(`  --background: ${themes.dark.background.default};`)
     lines.push(`  --foreground: ${themes.dark.text.primary};`)
-    lines.push(`  --surface-primary: ${themes.dark.surface.primary};`)
-    lines.push(`  --surface-secondary: ${themes.dark.surface.secondary};`)
-    if (themes.dark.surface.tertiary) {
-      lines.push(`  --surface-tertiary: ${themes.dark.surface.tertiary};`)
+    lines.push(`  --surface-primary: ${darkSurface.primary};`)
+    lines.push(`  --surface-secondary: ${darkSurface.secondary};`)
+    if ((darkSurface as any).tertiary) {
+      lines.push(`  --surface-tertiary: ${(darkSurface as any).tertiary};`)
     }
     lines.push(`  --text-primary: ${themes.dark.text.primary};`)
     lines.push(`  --text-secondary: ${themes.dark.text.secondary};`)
@@ -90,8 +120,8 @@ export function generateCssVariables(spec: DesignSystemSpecification): string {
     }
     lines.push(`  --action-primary: ${themes.dark.action.primary};`)
     lines.push(`  --action-primary-hover: ${themes.dark.action.primaryHover};`)
-    lines.push(`  --action-primary-foreground: ${themes.dark.action.primaryForeground};`)
-    lines.push(`  --focus-ring: ${themes.dark.focus.ring};`)
+    lines.push(`  --action-primary-foreground: ${darkActionFg};`)
+    lines.push(`  --focus-ring: ${darkFocusRing};`)
     lines.push('}\n')
   }
 

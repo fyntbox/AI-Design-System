@@ -22,6 +22,7 @@ import {
   Textarea,
   Label,
   Select,
+  CustomSelect,
   Card,
   CardHeader,
   CardTitle,
@@ -55,6 +56,9 @@ export function SettingsStudio({
   const [cacheStats, setCacheStats] = useState<CacheStats>(initialCacheStats)
   const [latencyStats, setLatencyStats] = useState<LatencyStats[]>(initialLatency)
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [modelDesign, setModelDesign] = useState('moonshotai/kimi-k2.6')
+  const [modelCode, setModelCode] = useState('deepseek/deepseek-v4.1-flash')
+  const [modelFast, setModelFast] = useState('z-ai/glm-5.3-flash')
 
   const handleSave = () => {
     setIsSaved(true)
@@ -78,25 +82,21 @@ export function SettingsStudio({
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-16 space-y-8">
+    <div className="w-full pb-16 space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
-            <Sliders size={14} />
-            <span>Platform Hardening</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Project Settings & Production Health
           </h1>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Manage system metadata, OpenRouter AI models, token budget expenditures, and production performance.
+            Manage system metadata, intelligence engines, token budget expenditures, and production performance.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           {isSaved && (
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-[var(--radius-md)] border border-emerald-200">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1.5 rounded-[var(--radius-md)] border border-emerald-500/20">
               <CheckCircle2 size={13} />
               <span>Saved Successfully</span>
             </span>
@@ -108,34 +108,40 @@ export function SettingsStudio({
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-2">
+      {/* Tabs (Pill Tabs) */}
+      <div className="flex flex-wrap items-center gap-2">
         <button
+          type="button"
           onClick={() => setActiveTab('config')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'config'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
+            activeTab === 'config'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+          }`}
         >
           <Sliders size={14} />
           <span>General & Models</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('costs')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'costs'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
+            activeTab === 'costs'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+          }`}
         >
           <Coins size={14} />
           <span>AI Cost & Spend</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('health')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${activeTab === 'health'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
+            activeTab === 'health'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+          }`}
         >
           <Activity size={14} />
           <span>Production Health & Observability</span>
@@ -179,9 +185,9 @@ export function SettingsStudio({
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-sm">AI Model Routing (PRD §3.1)</CardTitle>
+                  <CardTitle className="text-sm">AI Generation Engines</CardTitle>
                   <CardDescription className="text-xs">
-                    Configure OpenRouter models used for foundation and component generation.
+                    Configure intelligence profiles used for foundation and component generation.
                   </CardDescription>
                 </div>
                 <Cpu size={16} className="text-amber-500" />
@@ -189,11 +195,16 @@ export function SettingsStudio({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="model-design">Design Intelligence Model</Label>
-                <Select id="model-design" defaultValue="moonshotai/kimi-k2.6">
-                  <option value="moonshotai/kimi-k2.6">moonshotai/kimi-k2.6 (Default — High Intelligence)</option>
-                  <option value="deepseek/deepseek-v4.1-flash">deepseek/deepseek-v4.1-flash (Cost-efficient)</option>
-                </Select>
+                <Label htmlFor="model-design">Design Intelligence Engine</Label>
+                <CustomSelect
+                  id="model-design"
+                  value={modelDesign}
+                  onChange={setModelDesign}
+                  options={[
+                    { value: 'moonshotai/kimi-k2.6', label: 'High Intelligence Profile (Default)' },
+                    { value: 'deepseek/deepseek-v4.1-flash', label: 'Balanced Performance Profile' },
+                  ]}
+                />
                 <p className="text-[11px] text-[var(--text-tertiary)]">
                   Handles color theory, WCAG contrast calculation, and brand identity synthesis.
                 </p>
@@ -201,20 +212,30 @@ export function SettingsStudio({
 
               <div className="space-y-1.5">
                 <Label htmlFor="model-code">Component & Code Generator</Label>
-                <Select id="model-code" defaultValue="deepseek/deepseek-v4.1-flash">
-                  <option value="deepseek/deepseek-v4.1-flash">deepseek/deepseek-v4.1-flash (Default — Fast & Accurate)</option>
-                  <option value="moonshotai/kimi-k2.6">moonshotai/kimi-k2.6</option>
-                </Select>
+                <CustomSelect
+                  id="model-code"
+                  value={modelCode}
+                  onChange={setModelCode}
+                  options={[
+                    { value: 'deepseek/deepseek-v4.1-flash', label: 'High-Fidelity Code Profile (Default)' },
+                    { value: 'moonshotai/kimi-k2.6', label: 'Creative Code Profile' },
+                  ]}
+                />
                 <p className="text-[11px] text-[var(--text-tertiary)]">
                   Used for synthesizing React components, Tailwind config, and motion physics.
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="model-fast">Fast Validation Model</Label>
-                <Select id="model-fast" defaultValue="z-ai/glm-5.3-flash">
-                  <option value="z-ai/glm-5.3-flash">z-ai/glm-5.3-flash (Default — Sub-second response)</option>
-                </Select>
+                <Label htmlFor="model-fast">Fast Validation Engine</Label>
+                <CustomSelect
+                  id="model-fast"
+                  value={modelFast}
+                  onChange={setModelFast}
+                  options={[
+                    { value: 'z-ai/glm-5.3-flash', label: 'Fast Validation Profile (Default)' },
+                  ]}
+                />
                 <p className="text-[11px] text-[var(--text-tertiary)]">
                   Used for prompt pre-processing, token verification, and linting checks.
                 </p>
@@ -277,16 +298,16 @@ export function SettingsStudio({
           {/* Model Pricing Reference */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm">Active Model Pricing Schedule (OpenRouter)</CardTitle>
+              <CardTitle className="text-sm">Active Engine Pricing Schedule</CardTitle>
               <CardDescription className="text-xs">
-                Current API rates used for calculating live expenditure metrics.
+                Current operational rates used for calculating live expenditure metrics.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="divide-y divide-[var(--border-default)] text-xs">
                 <div className="py-2.5 flex items-center justify-between">
                   <div>
-                    <strong className="text-[var(--text-primary)]">moonshotai/kimi-k2.6</strong>
+                    <strong className="text-[var(--text-primary)]">Design Foundation Engine</strong>
                     <p className="text-[11px] text-[var(--text-secondary)]">Design Intelligence & Foundation Synthesis</p>
                   </div>
                   <div className="text-right font-mono text-[11px]">
@@ -297,7 +318,7 @@ export function SettingsStudio({
 
                 <div className="py-2.5 flex items-center justify-between">
                   <div>
-                    <strong className="text-[var(--text-primary)]">deepseek/deepseek-v4.1-flash</strong>
+                    <strong className="text-[var(--text-primary)]">Code Generation & Motion Engine</strong>
                     <p className="text-[11px] text-[var(--text-secondary)]">Component Code Gen & Motion Physics</p>
                   </div>
                   <div className="text-right font-mono text-[11px]">
@@ -308,7 +329,7 @@ export function SettingsStudio({
 
                 <div className="py-2.5 flex items-center justify-between">
                   <div>
-                    <strong className="text-[var(--text-primary)]">z-ai/glm-5.3-flash</strong>
+                    <strong className="text-[var(--text-primary)]">Fast Token Validation Engine</strong>
                     <p className="text-[11px] text-[var(--text-secondary)]">Fast Token Validation & Refinements</p>
                   </div>
                   <div className="text-right font-mono text-[11px]">

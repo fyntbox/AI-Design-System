@@ -1,0 +1,33 @@
+{
+  "component": "Input",
+  "generatedAt": "2026-11-09T00:00:00.000Z",
+  "componentSetNodeId": "102:200",
+  "variants": [
+    {
+      "nodeId": "102:201",
+      "properties": { "variant": "default", "size": "sm", "state": "default" },
+      "layout": { "height": 32, "paddingTop": 4, "paddingRight": 8, "paddingBottom": 4, "paddingLeft": 8, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "102:202",
+      "properties": { "variant": "default", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 12, "paddingBottom": 8, "paddingLeft": 12, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "102:203",
+      "properties": { "variant": "default", "size": "lg", "state": "default" },
+      "layout": { "height": 48, "paddingTop": 12, "paddingRight": 16, "paddingBottom": 12, "paddingLeft": 16, "gap": 12, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "102:204",
+      "properties": { "variant": "filled", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 12, "paddingBottom": 8, "paddingLeft": 12, "gap": 8, "borderRadius": 6 }
+    },
+    {
+      "nodeId": "102:205",
+      "properties": { "variant": "underline", "size": "md", "state": "default" },
+      "layout": { "height": 40, "paddingTop": 8, "paddingRight": 12, "paddingBottom": 8, "paddingLeft": 12, "gap": 8, "borderRadius": 0 }
+    }
+  ]
+}
+

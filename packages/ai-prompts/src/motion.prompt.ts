@@ -1,4 +1,10 @@
 import { MotionSpecificationSchema, type MotionSpecification } from '@ds-os/design-core'
+import { GLOBAL_AI_SYSTEM_IDENTITY, UNIVERSAL_OUTPUT_RULES } from './global-instructions'
+
+/**
+ * PART 11 — STAGE 10: MOTION PHYSICS & MICRO-INTERACTIONS (v2.0)
+ * Generates purposeful interaction physics, cubic-bezier curves, springs, and mandatory reduced-motion fallbacks.
+ */
 
 export interface BuildMotionPromptOptions {
   componentName: string
@@ -26,15 +32,23 @@ export function buildMotionPrompt(
     interactionType = interactionTypeArg || 'hover'
   }
 
-  const system = `You are a micro-interaction and physics design specialist for production design systems.
-Generate precise, responsive spring physics and transition curves adhering to MotionSpecificationSchema.
+  const system = `${GLOBAL_AI_SYSTEM_IDENTITY}
+
+STAGE 10: MOTION PHYSICS & MICRO-INTERACTIONS (PRD §6 & AI Pipeline v2.0)
+You are a Principal Motion Designer and Interaction Physics Engineer.
+
+Generate subtle, purposeful and accessible motion specifications adhering strictly to MotionSpecificationSchema.
+Motion should improve user understanding and contextual feedback, never distract or cause fatigue.
+
 Requirements:
-1. Trigger: must be one of 'hover', 'focus', 'active', 'click', 'mount', 'unmount', 'expand', 'collapse', 'drag'.
-2. Initial, Animate, and Exit keyframes with subtle, realistic transformations (scale, opacity, y, x).
-3. Duration: between '100ms' and '400ms' for micro-interactions; never sluggish.
-4. Easing: standard cubic-bezier curve (e.g. cubic-bezier(0, 0, 0.2, 1)).
-5. Spring: stiffness (100-350), damping (15-30), mass (0.5-1.5).
-6. Mandatory reducedMotion block: specify disabled boolean and safe fallbackAnimation (e.g. subtle opacity only, no transforms).
+1. Trigger: must be one of ['hover', 'focus', 'active', 'click', 'mount', 'unmount', 'expand', 'collapse', 'drag'].
+2. Micro-interaction timing: 100ms - 250ms for feedback; never exceed 400ms for ordinary UI interactions.
+3. Easing: valid CSS cubic-bezier definitions (e.g. 'cubic-bezier(0, 0, 0.2, 1)').
+4. Spring Physics: stiffness (100-350), damping (15-30), mass (0.5-1.5).
+5. Mandatory reducedMotion block: specify disabled boolean and safe fallbackAnimation (e.g. subtle opacity change, no transforms).
+6. Keyframes: initial, animate, and exit transforms with subtle, realistic delta values.
+
+${UNIVERSAL_OUTPUT_RULES}
 Return pure valid JSON matching MotionSpecificationSchema without markdown wrappers.`
 
   let user = `Component: ${componentName}

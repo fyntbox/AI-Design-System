@@ -89,7 +89,7 @@ export function CodeStudio({
   }, [currentContent])
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(currentContent)
+    navigator.clipboard?.writeText(currentContent).catch(() => {})
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -107,14 +107,10 @@ export function CodeStudio({
   }
 
   return (
-    <div className="mx-auto max-w-7xl pb-16 space-y-6">
+    <div className="w-full pb-16 space-y-6">
       {/* Studio Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
-            <Code2 size={14} />
-            <span>Phase 7 — Code Studio & Export</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Code Studio & Distribution Bundle
           </h1>
@@ -149,7 +145,7 @@ export function CodeStudio({
             size="sm"
             onClick={handleDownloadZip}
             disabled={isDownloading}
-            className="h-8 px-3.5 text-xs gap-1.5 bg-[#121212] text-white hover:bg-[#333333]"
+            className="h-8 px-3.5 text-xs gap-1.5 bg-[var(--action-primary)] text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)]"
           >
             {isDownloading ? (
               <>
@@ -180,15 +176,28 @@ export function CodeStudio({
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTabGroup(tab.id as any)}
-              className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${isSelected
-                  ? 'bg-[var(--action-primary)] text-white shadow-xs'
-                  : 'border border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              onClick={() => {
+                const nextTab = tab.id as any
+                setActiveTabGroup(nextTab)
+                const matching = fileKeys.filter((f) => {
+                  if (nextTab === 'styles') return f.startsWith('styles/')
+                  if (nextTab === 'tokens') return f.startsWith('tokens/')
+                  if (nextTab === 'components') return f.startsWith('components/')
+                  if (nextTab === 'docs') return f.startsWith('docs/') || f === 'package.json' || f === 'README.md'
+                  return true
+                })
+                if (matching.length > 0 && !matching.includes(selectedFile)) {
+                  setSelectedFile(matching[0]!)
+                }
+              }}
+              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${isSelected
+                  ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+                  : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
             >
               <span>{tab.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10px] font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
+                className={`inline-flex items-center justify-center min-w-[18px] px-1.5 py-0.5 rounded-full text-[10px] font-medium ${isSelected ? 'bg-[var(--action-primary-foreground)]/20 text-[var(--action-primary-foreground)]' : 'bg-[var(--surface-tertiary)] text-[var(--text-tertiary)]'
                   }`}
               >
                 {tab.count}
@@ -222,9 +231,9 @@ export function CodeStudio({
                   key={file}
                   type="button"
                   onClick={() => setSelectedFile(file)}
-                  className={`w-full text-left rounded-[var(--radius-md)] px-2.5 py-2 transition-all flex items-center justify-between cursor-pointer ${isSelected
-                      ? 'border border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
-                      : 'border border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
+                  className={`w-full text-left rounded-[var(--radius-sm)] px-2.5 py-2 transition-all flex items-center justify-between cursor-pointer border ${isSelected
+                      ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] shadow-xs'
+                      : 'border-transparent hover:border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                     }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">

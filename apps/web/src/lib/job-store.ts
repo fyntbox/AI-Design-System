@@ -11,6 +11,14 @@ import {
   generateRadiusScale,
   generateGridTokens,
 } from '@ds-os/design-tokens'
+import {
+  saveSpecToDisk,
+  loadSpecFromDisk,
+  saveComponentsToDisk,
+  loadComponentsFromDisk,
+  saveMotionToDisk,
+  loadMotionFromDisk,
+} from './storage-file'
 
 export interface JobState {
   id: string
@@ -54,6 +62,14 @@ if (process.env.NODE_ENV !== 'production') {
 export function getProjectComponents(projectId: string): ComponentSpecification[] {
   let list = projectComponentsStore.get(projectId)
   if (!list || list.length === 0) {
+    const diskComponents = loadComponentsFromDisk(projectId)
+    if (diskComponents && diskComponents.length > 0) {
+      list = diskComponents
+      projectComponentsStore.set(projectId, list)
+    }
+  }
+
+  if (!list || list.length === 0) {
     // Check if any completed job has components for this project
     for (const job of activeJobs.values()) {
       if (job.projectId === projectId && job.output?.components?.length) {
@@ -67,6 +83,22 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
     // Initialize with deep copy of canonical components
     list = JSON.parse(JSON.stringify(CANONICAL_COMPONENTS))
     projectComponentsStore.set(projectId, list!)
+  } else {
+    // Reconcile/sync with canonical specifications to ensure all latest canonical components and variants exist
+    for (const canonical of CANONICAL_COMPONENTS) {
+      const existing = list.find(
+        (c) => c.name.toLowerCase() === canonical.name.toLowerCase()
+      )
+      if (!existing) {
+        list.push(JSON.parse(JSON.stringify(canonical)))
+      } else {
+        // Enforce canonical variants as single source of truth for canonical components
+        existing.variants = [...canonical.variants]
+        existing.category = canonical.category
+        if (canonical.codeOutput) existing.codeOutput = canonical.codeOutput
+        if (canonical.states) existing.states = canonical.states
+      }
+    }
   }
   return list!
 }
@@ -97,6 +129,7 @@ export function updateProjectComponent(
     } as ComponentSpecification
     components.push(newComp)
     projectComponentsStore.set(projectId, components)
+    saveComponentsToDisk(projectId, components)
     return newComp
   }
 
@@ -124,11 +157,19 @@ export function updateProjectComponent(
 
   components[idx] = merged
   projectComponentsStore.set(projectId, components)
+  saveComponentsToDisk(projectId, components)
   return merged
 }
 
 export function getProjectMotion(projectId: string): MotionFoundations {
   let motion = projectMotionStore.get(projectId)
+  if (!motion) {
+    const diskMotion = loadMotionFromDisk(projectId)
+    if (diskMotion) {
+      motion = diskMotion
+      projectMotionStore.set(projectId, motion)
+    }
+  }
   if (!motion) {
     for (const job of activeJobs.values()) {
       if (job.projectId === projectId && job.output?.motion) {
@@ -165,6 +206,7 @@ export function updateProjectMotion(
     springs: { ...current.springs, ...updates.springs },
   }
   projectMotionStore.set(projectId, merged)
+  saveMotionToDisk(projectId, merged)
   return merged
 }
 
@@ -212,11 +254,19 @@ export function updateProjectMotionSpec(
 
 export function saveProjectDesignSystemSpec(projectId: string, spec: DesignSystemSpecification): void {
   projectSpecsStore.set(projectId, spec)
+  saveSpecToDisk(projectId, spec)
 }
 
 export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpecification {
-  const existingCustom = projectSpecsStore.get(projectId)
-  if (existingCustom) {
+  let existingCustom = projectSpecsStore.get(projectId)
+  if (!existingCustom) {
+    const diskSpec = loadSpecFromDisk(projectId)
+    if (diskSpec) {
+      existingCustom = diskSpec
+      projectSpecsStore.set(projectId, diskSpec)
+      return diskSpec
+    }
+  } else {
     return existingCustom
   }
 

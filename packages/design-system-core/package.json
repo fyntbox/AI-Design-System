@@ -1,0 +1,31 @@
+{
+  "name": "@dso/design-system-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./stable-ids": "./src/stable-ids.ts",
+    "./color-utils": "./src/color-utils.ts",
+    "./naming-utils": "./src/naming-utils.ts",
+    "./token-resolver": "./src/token-resolver.ts",
+    "./canonical-components": "./src/canonical-components.ts",
+    "./version-diff": "./src/version-diff.ts",
+    "./specification": "./src/specification.ts"
+  },
+  "dependencies": {
+    "@dso/schemas": "workspace:*",
+    "@dso/types": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@ds-os/config-typescript": "*",
+    "typescript": "^5.6.3"
+  }
+}
+

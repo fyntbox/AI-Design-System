@@ -176,6 +176,8 @@ export class OpenRouterClient {
 
   /**
    * Extracts clean JSON from markdown code blocks or surrounding text.
+   * Handles common LLM output patterns including trailing commas,
+   * unquoted values, and text before/after JSON.
    */
   private extractAndParseJson(text: string): unknown {
     const trimmed = text.trim()
@@ -185,7 +187,7 @@ export class OpenRouterClient {
       try {
         return JSON.parse(trimmed)
       } catch {
-        // Fall through
+        // Fall through to repair attempt
       }
     }
 
@@ -193,21 +195,48 @@ export class OpenRouterClient {
     const jsonMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/)
     if (jsonMatch?.[1]) {
       try {
-        return JSON.parse(jsonMatch[1])
+        return JSON.parse(jsonMatch[1].trim())
       } catch {
         // Fall through
       }
     }
 
-    // 3. Fallback: find first { and last }
+    // 3. Find first { and last }
     const firstBrace = trimmed.indexOf('{')
     const lastBrace = trimmed.lastIndexOf('}')
     if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
       const slice = trimmed.substring(firstBrace, lastBrace + 1)
-      return JSON.parse(slice)
+      try {
+        return JSON.parse(slice)
+      } catch {
+        // Try repairing the extracted JSON
+        const repaired = this.repairJson(slice)
+        try {
+          return JSON.parse(repaired)
+        } catch {
+          // Fall through
+        }
+      }
     }
 
     throw new Error('No valid JSON could be extracted from AI response')
+  }
+
+  /**
+   * Attempts to repair common JSON issues from LLM output:
+   * - Trailing commas before } or ]
+   * - Single quotes instead of double quotes
+   * - Unquoted property names
+   */
+  private repairJson(raw: string): string {
+    let s = raw
+    // Remove trailing commas before } or ]
+    s = s.replace(/,(\s*[}\]])/g, '$1')
+    // Replace single-quoted strings with double-quoted (simple cases)
+    s = s.replace(/'/g, '"')
+    // Remove comments (// style)
+    s = s.replace(/\/\/[^\n]*/g, '')
+    return s
   }
 }
 

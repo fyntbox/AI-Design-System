@@ -17,10 +17,9 @@ export async function POST(
     const spec = getProjectDesignSystemSpec(projectId)
 
     switch (toolName) {
-      case 'get_design_system':
-        return NextResponse.json({ result: spec })
-
+      case 'get_design_system_overview':
       case 'get_design_system_summary':
+      case 'get_design_system':
         return NextResponse.json({
           result: {
             name: spec.name,
@@ -29,9 +28,12 @@ export async function POST(
             componentsCount: spec.components.length,
             brandPrimary: spec.foundations.colors.brand?.primary,
             themeModes: spec.mode,
+            foundations: spec.foundations,
+            themes: spec.themes,
           },
         })
 
+      case 'get_brand_and_accessibility_guidelines':
       case 'get_design_guidelines':
         return NextResponse.json({
           result: `
@@ -53,9 +55,11 @@ export async function POST(
           },
         })
 
+      case 'get_all_design_tokens':
       case 'get_design_tokens':
         return NextResponse.json({ result: spec.foundations })
 
+      case 'get_color_palette':
       case 'get_color_tokens':
         return NextResponse.json({
           result: {
@@ -68,15 +72,28 @@ export async function POST(
       case 'get_typography_tokens':
         return NextResponse.json({ result: spec.foundations.typography })
 
+      case 'get_spacing_and_layout':
+        return NextResponse.json({
+          result: {
+            baseGrid: spec.foundations.spacing.base,
+            spacingScale: spec.foundations.spacing.scale,
+            radiusScale: spec.foundations.spacing.radius,
+            gridBreakpoints: spec.foundations.grid,
+          },
+        })
+
       case 'get_spacing_tokens':
         return NextResponse.json({ result: spec.foundations.spacing })
 
       case 'get_grid_tokens':
         return NextResponse.json({ result: spec.foundations.grid })
 
+      case 'get_theme_colors':
       case 'get_theme_tokens': {
-        const mode = args.mode === 'dark' ? 'dark' : 'light'
-        return NextResponse.json({ result: spec.themes[mode] })
+        const mode = args.mode === 'dark' ? 'dark' : args.mode === 'both' ? 'both' : 'light'
+        return NextResponse.json({
+          result: mode === 'both' ? spec.themes : spec.themes[mode],
+        })
       }
 
       case 'search_components': {
@@ -90,6 +107,7 @@ export async function POST(
         return NextResponse.json({ result: matched })
       }
 
+      case 'get_component_details':
       case 'get_component':
       case 'get_component_specification': {
         const name = String(args.componentName || 'Button').toLowerCase()
@@ -112,6 +130,7 @@ export async function POST(
         })
       }
 
+      case 'get_component_react_code':
       case 'get_component_code': {
         const name = String(args.componentName || 'Button').toLowerCase()
         const comp = spec.components.find((c) => c.name.toLowerCase() === name)
@@ -122,8 +141,10 @@ export async function POST(
       }
 
       case 'get_motion_tokens':
+      case 'get_motion_specification':
         return NextResponse.json({ result: spec.motion })
 
+      case 'audit_code_compliance':
       case 'validate_design_usage': {
         const code = String(args.codeSnippet || '')
         const hardcodedHex = Array.from(new Set(code.match(/#[0-9A-Fa-f]{3,8}/g) || []))
@@ -155,6 +176,16 @@ export async function POST(
             success: true,
             status: 'PENDING_APPROVAL',
             message: `Proposal to update ${args.tokenPath} to ${args.newValue} queued for approval.`,
+          },
+        })
+
+      case 'propose_component_update':
+      case 'create_design_system_change':
+        return NextResponse.json({
+          result: {
+            success: true,
+            status: 'PENDING_APPROVAL',
+            message: `Proposal for component ${args.componentName || 'change'} queued for approval.`,
           },
         })
 

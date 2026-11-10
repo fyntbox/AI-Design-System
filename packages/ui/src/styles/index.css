@@ -1,0 +1,43 @@
+/* Design System OS — Global Theme Stylesheet Entry Point */
+
+@import "./themes/light.css";
+@import "./themes/dark.css";
+@import "./themes/semantic.css";
+@import "./themes/status.css";
+@import "./utilities/focus.css";
+@import "./utilities/scrollbar.css";
+
+/* Default Fallback */
+:root {
+  color-scheme: light;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Restrained Theme Switching Transitions (PRD §11.3) */
+body,
+[data-theme] {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+/* Reduced Motion Override (PRD §16.4) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

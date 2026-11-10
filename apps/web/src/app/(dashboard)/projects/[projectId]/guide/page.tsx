@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
-import { BookOpenText, FileText, Download } from 'lucide-react'
+import Link from 'next/link'
+import { BookOpenText, FileText, Download, ArrowRight, Sparkles } from 'lucide-react'
 import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '@ds-os/ui'
 
 export const metadata: Metadata = { title: 'Style Guide & Docs' }
+export const dynamic = 'force-dynamic'
 
 export default async function GuidePage({
   params,
@@ -12,14 +14,34 @@ export default async function GuidePage({
   const { projectId } = await params
 
   return (
-    <div className="mx-auto max-w-6xl pb-16 space-y-8">
+    <div className="w-full pb-16 space-y-8">
+      {/* Promotion Banner to Documentation Studio */}
+      <div className="rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)] shrink-0">
+            <BookOpenText size={20} />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              Interactive Documentation Studio Available
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Experience the 3-column workspace with live component preview, exact 4-way padding overlays, Figma deep links, and multi-format exports.
+            </p>
+          </div>
+        </div>
+
+        <Button asChild size="sm" className="gap-2 bg-[var(--action-primary)] text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] shrink-0">
+          <Link href={`/projects/${projectId}/documentation` as any}>
+            <span>Open Documentation Studio</span>
+            <ArrowRight size={14} />
+          </Link>
+        </Button>
+      </div>
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold  tracking-wider text-[var(--text-tertiary)]">
-            <BookOpenText size={14} />
-            <span>Living Documentation</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             Design System Style Guide
           </h1>

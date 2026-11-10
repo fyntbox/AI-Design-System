@@ -3,19 +3,31 @@
   "private": true,
   "version": "0.0.1",
   "description": "AI-Native Design System OS",
+  "packageManager": "pnpm@9.15.0",
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev --parallel",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
+    "preflight": "node --import tsx scripts/preflight.ts",
+    "tokens:build": "node --import tsx scripts/build-tokens.ts",
+    "tokens:contrast": "node --import tsx scripts/check-token-contrast.ts",
+    "tokens:sync": "node --import tsx scripts/sync-figma-variables.ts",
+    "validate:specs": "node --import tsx scripts/validate-specs.ts",
+    "generate:components": "node --import tsx scripts/generate-code-from-spec.ts",
+    "verify": "node --import tsx verify/cli.ts",
+    "lint:tokens": "node --import tsx scripts/lint-tokens.ts",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
     "test": "node --import tsx --test tests/unit/*.test.ts",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\" --ignore-path .gitignore",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\" --ignore-path .gitignore",
     "db:generate": "prisma generate --schema=prisma/schema.prisma",
     "db:push": "prisma db push --schema=prisma/schema.prisma",
     "db:migrate": "prisma migrate deploy --schema=prisma/schema.prisma",
-    "db:studio": "cd packages/database && pnpm prisma studio",
-    "clean": "turbo run clean && rm -rf node_modules"
+    "db:studio": "cd packages/database && npx prisma studio",
+    "mcp:stdio": "node scripts/mcp-stdio.js",
+    "clean": "turbo clean",
+    "check": "pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@prisma/client": "^5.22.0",
@@ -30,6 +42,5 @@
   "engines": {
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
-  },
-  "packageManager": "pnpm@11.9.0"
+  }
 }

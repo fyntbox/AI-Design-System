@@ -1,0 +1,57 @@
+/* Scoped CSS for Alert — 4 status variants, width >= 350px */
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3, 12px);
+  width: 100%;
+  min-width: 350px;
+  max-width: 480px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid transparent;
+  font-family: var(--font-family-primary);
+}
+
+.ds-alert__icon {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.ds-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-alert__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--font-weight-bold, 600);
+}
+
+.ds-alert__description {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* 4 Distinct Status Variants */
+.ds-alert--info {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+.ds-alert--success {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+.ds-alert--warning {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.ds-alert--error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}

@@ -60,7 +60,7 @@ export function VersionStudio({
   const [successBanner, setSuccessBanner] = useState<string | null>(null)
 
   const handleCopy = (key: string, text: string) => {
-    navigator.clipboard.writeText(text)
+    navigator.clipboard?.writeText(text).catch(() => {})
     setCopiedKey(key)
     setTimeout(() => setCopiedKey(null), 2000)
   }
@@ -147,15 +147,12 @@ export function VersionStudio({
   const latestVersion = versions[versions.length - 1]?.version || '1.0.0'
 
   return (
-    <div className="space-y-6">
+    <div className="w-full pb-16 space-y-6">
       {/* Studio Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-2">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-[#121212] text-white">
-              <History size={14} />
-            </span>
-            <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               Version History & Release Studio
             </h1>
           </div>
@@ -167,7 +164,7 @@ export function VersionStudio({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsPublishModalOpen(true)}
-            className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[#121212] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#262626] transition-colors"
+            className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--action-primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] transition-colors cursor-pointer"
           >
             <Plus size={13} />
             <span>Publish Release</span>
@@ -177,14 +174,14 @@ export function VersionStudio({
 
       {/* Success Notification */}
       {successBanner && (
-        <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+        <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs text-emerald-600 dark:text-emerald-400">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+            <CheckCircle2 size={16} className="text-emerald-500 shrink-0" />
             <span>{successBanner}</span>
           </div>
           <button
             onClick={() => setSuccessBanner(null)}
-            className="text-emerald-700 hover:text-emerald-900 font-semibold"
+            className="text-emerald-600 dark:text-emerald-400 hover:opacity-80 font-semibold"
           >
             Dismiss
           </button>
@@ -226,36 +223,39 @@ export function VersionStudio({
         </div>
       </div>
 
-      {/* Tabs Bar */}
-      <div className="flex">
+      {/* Tabs Bar (Pill Tabs) */}
+      <div className="flex flex-wrap items-center gap-2">
         <button
+          type="button"
           onClick={() => setActiveTab('timeline')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
             activeTab === 'timeline'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
           }`}
         >
           <GitCommit size={14} />
           <span>Version Timeline ({versions.length})</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('diff')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
             activeTab === 'diff'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
           }`}
         >
           <GitBranch size={14} />
           <span>Visual Diff Engine ({diffReport.totalChanges} changes)</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('audit')}
-          className={`flex items-center gap-2 border-b-2 px-4 py-2 text-xs font-semibold transition-all ${
+          className={`shrink-0 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer select-none ${
             activeTab === 'audit'
-              ? 'border-[#121212] text-[#121212]'
-              : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              ? 'border-[var(--action-primary)] bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
+              : 'border-[var(--border-default)] bg-[var(--surface-primary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
           }`}
         >
           <Clock size={14} />
@@ -303,7 +303,7 @@ export function VersionStudio({
               .reverse()
               .map((ver, idx) => (
                 <div key={ver.id} className="relative">
-                  <span className="absolute -left-6 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#121212] text-white ring-4 ring-white">
+                  <span className="absolute -left-6 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--action-primary)] text-[var(--action-primary-foreground)] ring-4 ring-[var(--surface-primary)]">
                     <Tag size={10} />
                   </span>
                   <div className="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-4 shadow-2xs hover:border-[var(--border-strong)] transition-all">
@@ -313,7 +313,7 @@ export function VersionStudio({
                           v{ver.version}
                         </span>
                         {idx === 0 && (
-                          <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 border border-emerald-200">
+                          <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                             Latest Release
                           </span>
                         )}
@@ -558,17 +558,17 @@ export function VersionStudio({
               </thead>
               <tbody>
                 {syncLogs.map((log) => {
-                  let targetBadge = 'bg-gray-100 text-gray-800'
+                  let targetBadge = 'bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border-default)]'
                   let TargetIcon = Layers
 
                   if (log.target === 'FIGMA') {
-                    targetBadge = 'bg-purple-100 text-purple-800'
+                    targetBadge = 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                     TargetIcon = Figma
                   } else if (log.target === 'MCP') {
-                    targetBadge = 'bg-blue-100 text-blue-800'
+                    targetBadge = 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
                     TargetIcon = Cpu
                   } else if (log.target === 'PLATFORM') {
-                    targetBadge = 'bg-emerald-100 text-emerald-800'
+                    targetBadge = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                     TargetIcon = Tag
                   }
 
@@ -602,7 +602,7 @@ export function VersionStudio({
       {/* PUBLISH RELEASE MODAL */}
       {isPublishModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-lg rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-6 shadow-xl space-y-4">
             <div>
               <h3 className="text-sm font-bold text-[var(--text-primary)]">Publish New Version Release</h3>
               <p className="text-xs text-[var(--text-secondary)] mt-1">
@@ -625,7 +625,7 @@ export function VersionStudio({
                     onClick={() => setPublishBump(b.type as any)}
                     className={`rounded-[var(--radius-md)] p-2.5 text-left border transition-all ${
                       publishBump === b.type
-                        ? 'border-[#121212] bg-[var(--surface-secondary)] font-semibold'
+                        ? 'border-[var(--action-primary)] bg-[var(--surface-secondary)] ring-1 ring-[var(--action-primary)] font-semibold'
                         : 'border-[var(--border-default)] hover:bg-[var(--surface-secondary)]'
                     }`}
                   >
@@ -644,7 +644,7 @@ export function VersionStudio({
                 onChange={(e) => setPublishNotes(e.target.value)}
                 placeholder="Describe key design token changes and component updates..."
                 rows={3}
-                className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#121212]"
+                className="w-full rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--action-primary)]"
               />
             </div>
 
@@ -661,7 +661,7 @@ export function VersionStudio({
                 type="button"
                 onClick={handlePublishRelease}
                 disabled={isSubmitting}
-                className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[#121212] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#262626] disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--action-primary)] px-4 py-1.5 text-xs font-semibold text-[var(--action-primary-foreground)] hover:bg-[var(--action-primary-hover)] active:bg-[var(--action-primary-active)] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {isSubmitting ? 'Publishing...' : 'Confirm Release'}
               </button>
@@ -673,7 +673,7 @@ export function VersionStudio({
       {/* ROLLBACK MODAL */}
       {isRollbackModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-lg rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-primary)] p-6 shadow-xl space-y-4">
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-amber-800 shrink-0">
                 <AlertTriangle size={18} />

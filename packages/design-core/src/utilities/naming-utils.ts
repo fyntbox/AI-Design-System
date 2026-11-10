@@ -4,6 +4,18 @@
  */
 
 /**
+ * Converts camelCase, PascalCase, or snake_case string to kebab-case.
+ * e.g. "SearchInput" -> "search-input", "button_primary" -> "button-primary"
+ */
+export function toKebabCase(str: string): string {
+  return str
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[_\s]+/g, '-')
+    .toLowerCase()
+    .replace(/^-+|-+$/g, '')
+}
+
+/**
  * Validates whether a token path follows predictable slash-separated format:
  * e.g. "color/text/primary", "spacing/4", "radius/md"
  */

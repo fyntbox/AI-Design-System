@@ -17,8 +17,22 @@ export * from './utilities/naming-utils'
 export * from './utilities/token-resolver'
 export * from './utilities/canonical-components'
 export * from './utilities/version-diff'
+export * from './utilities/stable-ids'
+
+// Canonical Phase 4 Additions & Showcase Registry
 export {
-  CANONICAL_COMPONENTS,
-  findCanonicalComponent,
-  getCanonicalComponents,
-} from './utilities/canonical-components'
+  createCanonicalSpecification,
+  createCanonicalDesignSystemSpec,
+  validateSpecification,
+  COMPONENT_SHOWCASES,
+  HELPER_PRIMITIVE_MAPPINGS,
+  getComponentShowcase,
+  getAllComponentShowcases,
+  isMatrixSupported,
+  getHelperPrimitiveMapping,
+  type ComponentShowcase,
+  type ShowcaseVariant,
+  type ShowcaseState,
+  type InteractionType,
+  type HelperPrimitiveMapping,
+} from '@dso/design-system-core'

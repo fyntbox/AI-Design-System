@@ -14,7 +14,7 @@ export async function GET(
     const sanitizedName = spec.name.toLowerCase().replace(/[^a-z0-9]/g, '-')
     const filename = `${sanitizedName}-v${spec.version || '1.0.0'}.zip`
 
-    return new Response(zipBuffer, {
+    return new Response(zipBuffer as unknown as BodyInit, {
       status: 200,
       headers: {
         'Content-Type': 'application/zip',

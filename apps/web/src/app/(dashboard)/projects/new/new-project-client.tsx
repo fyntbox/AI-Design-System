@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   Sparkles,
@@ -127,13 +127,13 @@ export function NewProjectClient() {
   // Polling ref to clean up on unmount or completion
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null)
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (typeof window !== 'undefined' && window.history.length > 1) {
       router.back()
     } else {
       router.push('/projects')
     }
-  }
+  }, [router])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -143,7 +143,7 @@ export function NewProjectClient() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isSubmitting, isAnalyzingIntent])
+  }, [isSubmitting, isAnalyzingIntent, handleClose])
 
   useEffect(() => {
     return () => {

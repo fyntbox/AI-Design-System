@@ -44,6 +44,22 @@ export interface MotionStudioProps {
   initialMotion: MotionFoundations
 }
 
+const FALLBACK_SPEC: MotionSpecification = {
+  name: 'button-hover-scale',
+  componentName: 'Button',
+  trigger: 'hover',
+  initial: { scale: 1, opacity: 1 },
+  animate: { scale: 1.02, opacity: 1 },
+  exit: { scale: 1, opacity: 1 },
+  duration: '150ms',
+  easing: 'cubic-bezier(0, 0, 0.2, 1)',
+  spring: { stiffness: 240, damping: 26, mass: 0.8 },
+  reducedMotion: {
+    disabled: false,
+    fallbackAnimation: { opacity: 0.95 },
+  },
+}
+
 export function MotionStudio({ projectId, initialMotion }: MotionStudioProps) {
   const [motion, setMotion] = useState<MotionFoundations>(initialMotion)
   const [selectedSpecName, setSelectedSpecName] = useState<string>(
@@ -58,28 +74,12 @@ export function MotionStudio({ projectId, initialMotion }: MotionStudioProps) {
   const [isTriggered, setIsTriggered] = useState(false)
   const [simulateReducedMotion, setSimulateReducedMotion] = useState(false)
 
-  const fallbackSpec: MotionSpecification = {
-    name: 'button-hover-scale',
-    componentName: 'Button',
-    trigger: 'hover',
-    initial: { scale: 1, opacity: 1 },
-    animate: { scale: 1.02, opacity: 1 },
-    exit: { scale: 1, opacity: 1 },
-    duration: '150ms',
-    easing: 'cubic-bezier(0, 0, 0.2, 1)',
-    spring: { stiffness: 240, damping: 26, mass: 0.8 },
-    reducedMotion: {
-      disabled: false,
-      fallbackAnimation: { opacity: 0.95 },
-    },
-  }
-
   // Interactive slider controls for the active spec
   const activeSpec = useMemo(() => {
     return (
       motion.specifications?.find((s) => s.name === selectedSpecName) ||
       motion.specifications?.[0] ||
-      fallbackSpec
+      FALLBACK_SPEC
     )
   }, [motion, selectedSpecName])
 

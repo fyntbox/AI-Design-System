@@ -701,6 +701,9 @@ importers:
 
   packages/generation-engine:
     dependencies:
+      '@ds-os/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@dso/ai-guardrails':
         specifier: workspace:*
         version: link:../ai-guardrails
@@ -830,6 +833,12 @@ importers:
       '@ds-os/config-typescript':
         specifier: '*'
         version: link:../config-typescript
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
+  packages/tokens:
+    devDependencies:
       typescript:
         specifier: ^5.6.3
         version: 5.9.3

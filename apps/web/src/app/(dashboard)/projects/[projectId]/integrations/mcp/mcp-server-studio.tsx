@@ -549,7 +549,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                         </div>
                         <h4 className="text-xs font-bold text-[var(--text-primary)]">{item.title}</h4>
                         <div className="rounded bg-[#18181b] p-2.5 font-mono text-[11px] text-[#e4e4e7] leading-relaxed relative group">
-                          "{item.prompt}"
+                          &quot;{item.prompt}&quot;
                         </div>
                         <p className="text-[10.5px] text-[var(--text-secondary)] leading-relaxed">
                           {item.description}
@@ -594,7 +594,7 @@ export function McpServerStudio({ projectId, tools, configs }: McpServerStudioPr
                     <strong className="text-[var(--text-primary)]">2. Request Modes:</strong> Mention light or dark themes to verify contrast and border visibility automatically.
                   </div>
                   <div>
-                    <strong className="text-[var(--text-primary)]">3. Audit Code:</strong> Paste JSX or Tailwind markup into chat and ask: <em className="text-[var(--text-primary)]">"Audit this code for design system drift."</em>
+                    <strong className="text-[var(--text-primary)]">3. Audit Code:</strong> Paste JSX or Tailwind markup into chat and ask: <em className="text-[var(--text-primary)]">&quot;Audit this code for design system drift.&quot;</em>
                   </div>
                 </div>
               </div>

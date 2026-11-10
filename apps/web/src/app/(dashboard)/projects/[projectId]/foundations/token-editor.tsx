@@ -550,8 +550,8 @@ export function TokenEditor({
   const [isRegenerating, setIsRegenerating] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
 
-  const light = initialSpec?.themes?.light || {}
-  const dark = initialSpec?.themes?.dark || {}
+  const light = useMemo(() => initialSpec?.themes?.light || {}, [initialSpec?.themes?.light])
+  const dark = useMemo(() => initialSpec?.themes?.dark || {}, [initialSpec?.themes?.dark])
 
   const themeMappings = useMemo(() => [
     {

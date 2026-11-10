@@ -188,28 +188,29 @@ export interface ComponentStudioProps {
   secondaryColor?: string
 }
 
+// Canonical production components
+const CANONICAL_NAMES = [
+  'Button',
+  'IconButton',
+  'Input',
+  'SearchInput',
+  'Textarea',
+  'Alert',
+  'SegmentedControl',
+  'Card',
+  'Checkbox',
+  'Switch',
+  'RadioGroup',
+  'Chip',
+  'Progress',
+]
+
 export function ComponentStudio({
   projectId,
   initialComponents,
   primaryColor = '#635bff',
   secondaryColor = '#06b6d4',
 }: ComponentStudioProps) {
-  // Canonical production components
-  const CANONICAL_NAMES = [
-    'Button',
-    'IconButton',
-    'Input',
-    'SearchInput',
-    'Textarea',
-    'Alert',
-    'SegmentedControl',
-    'Card',
-    'Checkbox',
-    'Switch',
-    'RadioGroup',
-    'Chip',
-    'Progress',
-  ]
 
   const productionComponents = useMemo(() => {
     const canonicalMap = new Map<string, ComponentSpecification>()
@@ -1775,6 +1776,7 @@ function RenderLiveComponent({
       if (v.includes('image')) {
         return (
           <div className="relative inline-flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=face"
               alt="User Avatar"
@@ -3282,7 +3284,7 @@ function RenderLiveComponent({
           </div>
           <div className="p-3 space-y-0.5">
             <div><span className="text-purple-400">export</span> <span className="text-blue-400">function</span> <span className="text-yellow-300">Button</span>() &#123;</div>
-            <div className="pl-3 text-neutral-400">// Token-bound component</div>
+            <div className="pl-3 text-neutral-400">{'// Token-bound component'}</div>
             <div>&#125;</div>
           </div>
         </div>

@@ -332,7 +332,10 @@ select:focus-visible {
 }
 
 /* Pure mouse clicks: remove distracting focus or active border flashes across all pages */
-*:focus:not(:focus-visible),
+*:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
 *:active:not(:focus-visible),
 button:focus:not(:focus-visible),
 button:active,

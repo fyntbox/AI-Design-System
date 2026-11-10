@@ -1151,12 +1151,14 @@ export function renderPreviewComponent(ctx: ComponentPreviewContext): React.Reac
           <label className="inline-flex items-center gap-3 cursor-pointer select-none">
             <div
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                isEnabled ? 'bg-[var(--action-primary,#6750a4)]' : 'bg-[var(--border-strong,#79747e)]'
+                isEnabled
+                  ? 'bg-[var(--action-primary,#6750a4)]'
+                  : 'bg-neutral-200 dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600'
               } ${isDisabled ? 'opacity-50' : ''}`}
             >
               <span
-                className={`inline-block size-4 transform rounded-full bg-white transition-transform ${
-                  isEnabled ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block size-4 transform rounded-full transition-all duration-200 ease-in-out ${
+                  isEnabled ? 'translate-x-6 bg-white shadow-md' : 'translate-x-1 bg-neutral-400 dark:bg-neutral-400'
                 }`}
               />
             </div>

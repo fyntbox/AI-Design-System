@@ -83,9 +83,7 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
     // Initialize with deep copy of canonical components
     list = JSON.parse(JSON.stringify(CANONICAL_COMPONENTS))
     projectComponentsStore.set(projectId, list!)
-    saveComponentsToDisk(projectId, list!)
   } else {
-    let hasUpdates = false
     // Reconcile/sync with canonical specifications to ensure all latest canonical components and variants exist
     for (const canonical of CANONICAL_COMPONENTS) {
       const existing = list.find(
@@ -93,7 +91,6 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
       )
       if (!existing) {
         list.push(JSON.parse(JSON.stringify(canonical)))
-        hasUpdates = true
       } else {
         // Enforce canonical variants as single source of truth for canonical components
         existing.variants = [...canonical.variants]
@@ -101,10 +98,6 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
         if (canonical.codeOutput) existing.codeOutput = canonical.codeOutput
         if (canonical.states) existing.states = canonical.states
       }
-    }
-    if (hasUpdates) {
-      projectComponentsStore.set(projectId, list!)
-      saveComponentsToDisk(projectId, list!)
     }
   }
   return list!

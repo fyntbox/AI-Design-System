@@ -86,7 +86,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             trackDimensions[size] || trackDimensions.md,
             isChecked
               ? 'bg-[var(--action-primary)]'
-              : 'bg-[var(--border-strong)] dark:bg-[var(--surface-tertiary)]',
+              : 'bg-neutral-200 dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600',
             disabled && 'opacity-50 pointer-events-none cursor-not-allowed',
             className
           )}
@@ -95,8 +95,11 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
           <span
             data-state={isChecked ? 'checked' : 'unchecked'}
             className={cn(
-              'pointer-events-none block rounded-full bg-white shadow-sm ring-0 transition-transform duration-200 ease-in-out',
-              thumbDimensions[size] || thumbDimensions.md
+              'pointer-events-none block rounded-full shadow-sm ring-0 transition-all duration-200 ease-in-out',
+              thumbDimensions[size] || thumbDimensions.md,
+              isChecked
+                ? 'bg-white shadow-md'
+                : 'bg-neutral-400 dark:bg-neutral-400'
             )}
           />
         </button>

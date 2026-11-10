@@ -265,6 +265,11 @@ const LUCIDE_SVGS: Record<string, string> = {
   info: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
   'check-circle': `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
   check: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  'check-square': `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="4"/><polyline points="8 12 11 15 16 9"/></svg>`,
+  'switch-on': `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="20" viewBox="0 0 36 20" fill="none"><rect width="36" height="20" rx="10" fill="currentColor"/><circle cx="26" cy="10" r="7" fill="#ffffff"/></svg>`,
+  'switch-off': `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="20" viewBox="0 0 36 20" fill="none"><rect width="36" height="20" rx="10" fill="#e4e4e7" stroke="#d4d4d8" stroke-width="1.5"/><circle cx="10" cy="10" r="6" fill="#71717a"/></svg>`,
+  'progress-linear': `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="10" viewBox="0 0 240 10" fill="none"><rect width="240" height="10" rx="5" fill="#e4e4e7"/><rect width="144" height="10" rx="5" fill="currentColor"/></svg>`,
+  'progress-circular': `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#e4e4e7" stroke-width="4"/><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="4" stroke-dasharray="100.5" stroke-dashoffset="35" stroke-linecap="round"/></svg>`,
   minus: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
   x: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
   calendar: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
@@ -272,7 +277,7 @@ const LUCIDE_SVGS: Record<string, string> = {
   'layout-grid': `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`,
   list: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
   loader: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>`,
-  square: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>`,
+  square: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="4"/></svg>`,
   'alert-triangle': `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
   'alert-circle': `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
   trash: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`,
@@ -386,11 +391,16 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
               let iconKey: string | null = null
               if ((child as any).iconName && LUCIDE_SVGS[(child as any).iconName]) {
                 iconKey = (child as any).iconName
-              } else if (childName.toLowerCase().includes('icon') || childName.toLowerCase().includes('menu') || childName.toLowerCase().includes('dismiss') || childName.toLowerCase().includes('spinner') || childName.toLowerCase().includes('box')) {
+              } else if (childName.toLowerCase().includes('icon') || childName.toLowerCase().includes('menu') || childName.toLowerCase().includes('dismiss') || childName.toLowerCase().includes('spinner') || childName.toLowerCase().includes('box') || childName.toLowerCase().includes('toggle') || childName.toLowerCase().includes('bar')) {
                 if (char.includes('✦')) iconKey = 'sparkles'
                 else if (char.includes('🔍')) iconKey = 'search'
                 else if (char.includes('ℹ')) iconKey = 'info'
                 else if (char.includes('✓')) iconKey = 'check'
+                else if (char.includes('☑')) iconKey = 'check-square'
+                else if (char.includes('toggle-right')) iconKey = 'switch-on'
+                else if (char.includes('toggle-left')) iconKey = 'switch-off'
+                else if (char.includes('linear-progress')) iconKey = 'progress-linear'
+                else if (char.includes('circular-progress')) iconKey = 'progress-circular'
                 else if (char.includes('⚠')) iconKey = 'alert-triangle'
                 else if (char.includes('ⓧ')) iconKey = 'alert-circle'
                 else if (char.includes('🗑')) iconKey = 'trash'
@@ -408,8 +418,6 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
                 try {
                   const svgNode = figma.createNodeFromSvg(LUCIDE_SVGS[iconKey]!)
                   svgNode.name = childName
-                  const targetSize = child.fontSize ? Math.max(14, Math.min(20, child.fontSize + 2)) : 16
-                  svgNode.resize(targetSize, targetSize)
 
                   let strokeColor = { r: 0.1, g: 0.1, b: 0.1 }
                   if (child.fills && child.fills.length > 0 && child.fills[0]) {
@@ -417,6 +425,101 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
                   }
 
                   const vectorChildren = svgNode.findAllWithCriteria({ types: ['VECTOR'] })
+
+                  if (iconKey === 'check-square') {
+                    // Checkbox checked: Box with border & primary fill, white checkmark
+                    if (vectorChildren[0]) {
+                      vectorChildren[0].fills = [{ type: 'SOLID', color: strokeColor }]
+                      vectorChildren[0].strokes = [{ type: 'SOLID', color: strokeColor }]
+                      vectorChildren[0].strokeWeight = 1.5
+                      vectorChildren[0].cornerRadius = 4
+                    }
+                    if (vectorChildren[1]) {
+                      vectorChildren[1].fills = []
+                      vectorChildren[1].strokes = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+                      vectorChildren[1].strokeWeight = 2.2
+                    }
+                    svgNode.resize(18, 18)
+                    compNode.appendChild(svgNode)
+                    continue
+                  }
+
+                  if (iconKey === 'switch-on') {
+                    // Switch Enabled: primary track, white circle
+                    if (vectorChildren[0]) {
+                      vectorChildren[0].fills = [{ type: 'SOLID', color: strokeColor }]
+                      vectorChildren[0].strokes = []
+                    }
+                    if (vectorChildren[1]) {
+                      vectorChildren[1].fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+                      vectorChildren[1].strokes = []
+                    }
+                    svgNode.resize(36, 20)
+                    compNode.appendChild(svgNode)
+                    continue
+                  }
+
+                  if (iconKey === 'switch-off') {
+                    // Switch Disabled: neutral track, gray circle on left
+                    if (vectorChildren[0]) {
+                      vectorChildren[0].fills = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+                      vectorChildren[0].strokes = [{ type: 'SOLID', color: parseFigmaColor('#d4d4d8') }]
+                      vectorChildren[0].strokeWeight = 1
+                    }
+                    if (vectorChildren[1]) {
+                      vectorChildren[1].fills = [{ type: 'SOLID', color: parseFigmaColor('#71717a') }]
+                      vectorChildren[1].strokes = []
+                    }
+                    svgNode.resize(36, 20)
+                    compNode.appendChild(svgNode)
+                    continue
+                  }
+
+                  if (iconKey === 'progress-linear') {
+                    // Progress Linear: neutral track with primary fill bar (60%)
+                    if (vectorChildren[0]) {
+                      vectorChildren[0].fills = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+                      vectorChildren[0].strokes = []
+                    }
+                    if (vectorChildren[1]) {
+                      vectorChildren[1].fills = [{ type: 'SOLID', color: strokeColor }]
+                      vectorChildren[1].strokes = []
+                    }
+                    svgNode.resize(240, 10)
+                    compNode.paddingLeft = 0
+                    compNode.paddingRight = 0
+                    compNode.paddingTop = 0
+                    compNode.paddingBottom = 0
+                    compNode.resize(240, 10)
+                    compNode.appendChild(svgNode)
+                    continue
+                  }
+
+                  if (iconKey === 'progress-circular') {
+                    // Progress Circular: track arc in gray, progress arc in primary
+                    if (vectorChildren[0]) {
+                      vectorChildren[0].strokes = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+                      vectorChildren[0].strokeWeight = 4
+                      vectorChildren[0].fills = []
+                    }
+                    if (vectorChildren[1]) {
+                      vectorChildren[1].strokes = [{ type: 'SOLID', color: strokeColor }]
+                      vectorChildren[1].strokeWeight = 4
+                      vectorChildren[1].fills = []
+                    }
+                    svgNode.resize(40, 40)
+                    compNode.paddingLeft = 0
+                    compNode.paddingRight = 0
+                    compNode.paddingTop = 0
+                    compNode.paddingBottom = 0
+                    compNode.resize(40, 40)
+                    compNode.appendChild(svgNode)
+                    continue
+                  }
+
+                  const targetSize = child.fontSize ? Math.max(14, Math.min(20, child.fontSize + 2)) : 16
+                  svgNode.resize(targetSize, targetSize)
+
                   for (const v of vectorChildren) {
                     v.strokes = [{ type: 'SOLID', color: strokeColor }]
                     v.strokeWeight = 1.5

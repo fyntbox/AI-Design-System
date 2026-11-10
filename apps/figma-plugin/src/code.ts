@@ -295,10 +295,12 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
 
   let canvasX = 100
   let canvasY = 100
+  let maxRowHeight = 0
 
   for (const setSpec of componentSets) {
     try {
       const createdVariantNodes: ComponentNode[] = []
+      const usedVariantNames = new Set<string>()
 
       for (let vIndex = 0; vIndex < setSpec.variants.length; vIndex++) {
         try {
@@ -306,10 +308,14 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
           const compNode = figma.createComponent()
 
           // Clean variant name for Figma property detection: e.g. "Variant=Primary, Size=md, State=Default"
-          let rawName = vSpec.name.replace(/^[^=]+\//, '').trim()
+          let rawName = (vSpec.name || '').replace(/^[^=]+\//, '').trim()
           if (!rawName.includes('=')) {
-            rawName = `Variant=${rawName || 'Default'}`
+            rawName = `Variant=${rawName || (vIndex === 0 ? 'Default' : `Option ${vIndex + 1}`)}`
           }
+          if (usedVariantNames.has(rawName)) {
+            rawName = `${rawName}, Option=${vIndex + 1}`
+          }
+          usedVariantNames.add(rawName)
           compNode.name = rawName
 
           // Auto Layout settings
@@ -589,66 +595,54 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
         }
       }
 
-      // Arrange variants in a grid with STRICTLY 32px horizontal and 32px vertical gaps
-      const COLS = Math.min(3, Math.max(1, createdVariantNodes.length))
-      const colWidths: number[] = new Array(COLS).fill(0)
-      const numRows = Math.ceil(createdVariantNodes.length / COLS)
-      const rowHeights: number[] = new Array(numRows).fill(0)
+      // Arrange variants ONE BY ONE VERTICALLY in a single column
+      const VERTICAL_GAP = 32
+      let currentY = 0
 
       for (let i = 0; i < createdVariantNodes.length; i++) {
         const node = createdVariantNodes[i]!
-        const col = i % COLS
-        const row = Math.floor(i / COLS)
-        colWidths[col] = Math.max(colWidths[col] || 0, node.width)
-        rowHeights[row] = Math.max(rowHeights[row] || 0, node.height)
+        node.x = 0
+        node.y = currentY
+        currentY += node.height + VERTICAL_GAP
       }
 
-      const colPositions: number[] = [0]
-      for (let c = 1; c < COLS; c++) {
-        colPositions[c] = colPositions[c - 1]! + colWidths[c - 1]! + 32
-      }
-
-      const rowPositions: number[] = [0]
-      for (let r = 1; r < numRows; r++) {
-        rowPositions[r] = rowPositions[r - 1]! + rowHeights[r - 1]! + 32
-      }
-
-      for (let i = 0; i < createdVariantNodes.length; i++) {
-        const node = createdVariantNodes[i]!
-        const col = i % COLS
-        const row = Math.floor(i / COLS)
-        node.x = colPositions[col]!
-        node.y = rowPositions[row]!
-      }
-
-      if (createdVariantNodes.length > 1) {
-        // Group variants into a Figma Component Set
+      if (createdVariantNodes.length > 0) {
+        let combined = false
+        // Group variants into a Figma Component Set (purple dashed box)
         try {
           const componentSet = figma.combineAsVariants(createdVariantNodes, figma.currentPage)
           componentSet.name = setSpec.name
           componentSet.description = setSpec.description || `${setSpec.name} Component Set`
-          // Add padding and spacing between variants within the set
+
+          // Apply vertical Auto Layout to Component Set container
           try {
+            componentSet.layoutMode = 'VERTICAL'
+            componentSet.primaryAxisSizingMode = 'AUTO'
+            componentSet.counterAxisSizingMode = 'AUTO'
             componentSet.paddingLeft = 32
             componentSet.paddingRight = 32
             componentSet.paddingTop = 32
             componentSet.paddingBottom = 32
             componentSet.itemSpacing = 32
           } catch {
-            // itemSpacing/padding not always writable on ComponentSetNode
+            // Layout mode fallback: manual coordinates node.x = 0, node.y = currentY above already stacked them vertically
           }
+
           componentSet.x = canvasX
           componentSet.y = canvasY
-          const setWidth = componentSet.width + 100
           createdSets.push(componentSet)
-          // Advance by actual component set width + 100px gap
-          canvasX += setWidth
+          canvasX += componentSet.width + 120
+          maxRowHeight = Math.max(maxRowHeight, componentSet.height)
+          combined = true
         } catch (combineErr) {
           console.warn(`[DS-OS] Could not combine variants for ${setSpec.name}, grouping as Frame:`, combineErr)
-          // Fallback: Group inside an Auto Layout Frame on canvas
+        }
+
+        if (!combined) {
+          // Fallback: Group inside a vertical Auto Layout Frame on canvas with dashed purple border
           const groupFrame = figma.createFrame()
-          groupFrame.name = `${setSpec.name} Set`
-          groupFrame.layoutMode = 'HORIZONTAL'
+          groupFrame.name = `${setSpec.name}`
+          groupFrame.layoutMode = 'VERTICAL'
           groupFrame.itemSpacing = 32
           groupFrame.paddingLeft = 32
           groupFrame.paddingRight = 32
@@ -657,28 +651,27 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
           groupFrame.primaryAxisSizingMode = 'AUTO'
           groupFrame.counterAxisSizingMode = 'AUTO'
           groupFrame.fills = []
+          groupFrame.strokes = [{ type: 'SOLID', color: { r: 0.48, g: 0.38, b: 0.94 } }]
+          groupFrame.dashPattern = [6, 6]
+          groupFrame.cornerRadius = 8
           groupFrame.x = canvasX
           groupFrame.y = canvasY
           for (const vNode of createdVariantNodes) {
             groupFrame.appendChild(vNode)
           }
-          canvasX += groupFrame.width + 100
+          canvasX += groupFrame.width + 120
+          maxRowHeight = Math.max(maxRowHeight, groupFrame.height)
           createdSets.push(groupFrame)
         }
-      } else if (createdVariantNodes[0]) {
-        const node = createdVariantNodes[0]
-        node.x = canvasX
-        node.y = canvasY
-        canvasX += node.width + 100
-        createdSets.push(node)
       }
 
       generatedSetsCount++
 
-      // Wrap to new row if canvas is too wide (wrap at 2600px)
-      if (canvasX > 2600) {
+      // Wrap to new row if canvas is too wide (wrap at 3200px)
+      if (canvasX > 3200) {
         canvasX = 100
-        canvasY += 500
+        canvasY += (maxRowHeight > 0 ? maxRowHeight : 600) + 120
+        maxRowHeight = 0
       }
     } catch (setErr) {
       console.warn(`[DS-OS] Error generating component set ${setSpec.name}:`, setErr)

@@ -387,6 +387,140 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
             compNode.strokes = []
           }
 
+          // ── Dedicated High-Fidelity Generator: SegmentedControl ──
+          if (setSpec.name.toLowerCase() === 'segmentedcontrol' || setSpec.name.toLowerCase() === 'segmentedbutton') {
+            compNode.layoutMode = 'HORIZONTAL'
+            compNode.primaryAxisAlignItems = 'CENTER'
+            compNode.counterAxisAlignItems = 'CENTER'
+            compNode.primaryAxisSizingMode = 'AUTO'
+            compNode.counterAxisSizingMode = 'AUTO'
+            compNode.paddingLeft = 4
+            compNode.paddingRight = 4
+            compNode.paddingTop = 4
+            compNode.paddingBottom = 4
+            compNode.itemSpacing = 4
+            compNode.cornerRadius = 20
+            compNode.fills = [{ type: 'SOLID', color: parseFigmaColor('#f4f4f5') }]
+            compNode.strokes = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+            compNode.strokeWeight = 1
+
+            const variantKey = (vSpec.variantProperties?.['Variant'] || (vSpec.name || '')).toLowerCase()
+            const isIcons = variantKey.includes('icon')
+            const isLabel = variantKey.includes('label')
+
+            interface SegmentDef {
+              name: string
+              label?: string
+              iconKey?: string
+              selected: boolean
+            }
+
+            let segments: SegmentDef[] = []
+            if (isIcons) {
+              segments = [
+                { name: 'Segment — Selected', iconKey: 'check', selected: true },
+                { name: 'Segment — Option 2', iconKey: 'layout-grid', selected: false },
+                { name: 'Segment — Option 3', iconKey: 'list', selected: false },
+              ]
+            } else if (isLabel) {
+              segments = [
+                { name: 'Segment — Selected', label: 'Selected', selected: true },
+                { name: 'Segment — Option 2', label: 'Enabled', selected: false },
+                { name: 'Segment — Option 3', label: 'Enabled', selected: false },
+              ]
+            } else {
+              // 'both'
+              segments = [
+                { name: 'Segment — Selected', label: 'Selected', iconKey: 'check', selected: true },
+                { name: 'Segment — Option 2', label: 'Enabled', selected: false },
+                { name: 'Segment — Option 3', label: 'Enabled', selected: false },
+              ]
+            }
+
+            for (const seg of segments) {
+              const segFrame = figma.createFrame()
+              segFrame.name = seg.name
+              segFrame.layoutMode = 'HORIZONTAL'
+              segFrame.primaryAxisAlignItems = 'CENTER'
+              segFrame.counterAxisAlignItems = 'CENTER'
+              segFrame.primaryAxisSizingMode = 'AUTO'
+              segFrame.counterAxisSizingMode = 'AUTO'
+              segFrame.cornerRadius = 16
+              segFrame.itemSpacing = 6
+
+              if (isIcons) {
+                segFrame.paddingLeft = 14
+                segFrame.paddingRight = 14
+                segFrame.paddingTop = 8
+                segFrame.paddingBottom = 8
+              } else {
+                segFrame.paddingLeft = 16
+                segFrame.paddingRight = 16
+                segFrame.paddingTop = 8
+                segFrame.paddingBottom = 8
+              }
+
+              if (seg.selected) {
+                segFrame.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+                segFrame.strokes = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+                segFrame.strokeWeight = 1
+                segFrame.effects = [
+                  {
+                    type: 'DROP_SHADOW',
+                    color: { r: 0, g: 0, b: 0, a: 0.08 },
+                    offset: { x: 0, y: 1 },
+                    radius: 2,
+                    spread: 0,
+                    visible: true,
+                    blendMode: 'NORMAL',
+                  },
+                ]
+              } else {
+                segFrame.fills = []
+                segFrame.strokes = []
+                segFrame.effects = []
+              }
+
+              // Add icon if present
+              if (seg.iconKey && LUCIDE_SVGS[seg.iconKey] && typeof figma.createNodeFromSvg === 'function') {
+                try {
+                  const iconSvg = figma.createNodeFromSvg(LUCIDE_SVGS[seg.iconKey]!)
+                  iconSvg.name = 'Icon'
+                  const strokeColor = seg.selected ? { r: 0.1, g: 0.1, b: 0.1 } : parseFigmaColor('#71717a')
+                  const vChildren = iconSvg.findAllWithCriteria({ types: ['VECTOR'] })
+                  for (const vc of vChildren) {
+                    vc.strokes = [{ type: 'SOLID', color: strokeColor }]
+                    vc.strokeWeight = 1.8
+                  }
+                  iconSvg.resize(14, 14)
+                  segFrame.appendChild(iconSvg)
+                } catch {}
+              }
+
+              // Add text label if present
+              if (seg.label) {
+                const textNode = figma.createText()
+                textNode.name = 'Label'
+                textNode.characters = seg.label
+                textNode.fontSize = 13
+                textNode.fontName = { family: 'Inter', style: seg.selected ? 'Semi Bold' : 'Regular' }
+                textNode.fills = [
+                  {
+                    type: 'SOLID',
+                    color: seg.selected ? { r: 0.1, g: 0.1, b: 0.1 } : parseFigmaColor('#71717a'),
+                  },
+                ]
+                segFrame.appendChild(textNode)
+              }
+
+              compNode.appendChild(segFrame)
+            }
+
+            createdVariantNodes.push(compNode)
+            generatedComponentsCount++
+            continue
+          }
+
           // Render children: native Lucide SVG vectors or text nodes
           if (vSpec.children && vSpec.children.length > 0) {
             for (const child of vSpec.children) {

@@ -421,7 +421,7 @@ export function generateComponentFrames(
         py = 4
         fontSize = 13
         cornerRadius = 20
-        itemSpacing = 2
+        itemSpacing = 4
         alignPrimary = 'CENTER'
         alignCounter = 'CENTER'
         fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]

@@ -27,6 +27,7 @@
     "db:studio": "cd packages/database && npx prisma studio",
     "mcp:stdio": "node scripts/mcp-stdio.js",
     "clean": "turbo clean",
+    "postinstall": "prisma generate --schema=prisma/schema.prisma",
     "check": "pnpm typecheck && pnpm test"
   },
   "devDependencies": {

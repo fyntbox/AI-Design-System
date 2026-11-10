@@ -63,6 +63,7 @@ import {
   ComponentRenderer,
   isComponentRegistered,
 } from '@ds-os/ui'
+import { useTheme } from '@/providers/theme-provider'
 import {
   getComponentShowcase,
   isMatrixSupported,
@@ -254,8 +255,9 @@ export function ComponentStudio({
       'Button'
   )
 
-  // Playground state (Canvas defaults to clean white background)
-  const previewTheme: 'light' | 'dark' = 'dark'
+  // Playground state (Inverted contrast: canvas is black when product theme is light, white when product theme is black)
+  const { resolvedTheme } = useTheme()
+  const previewTheme: 'light' | 'dark' = resolvedTheme === 'dark' ? 'light' : 'dark'
   const [activeVariant, setActiveVariant] = useState<string>(
     productionComponents.find((c) => c.name === 'Button')?.variants[0] || 'primary'
   )
@@ -786,10 +788,14 @@ function toCssUnit(val: string | number | undefined, fallback: string): string {
                       </div>
                     </div>
 
-                    {/* Preview Viewport Canvas (Default: White canvas with high-contrast text) */}
+                    {/* Preview Viewport Canvas (Inverted contrast per requirement) */}
                     <div
-                      data-preview-theme="dark"
-                      className="preview-viewport-isolated flex items-center justify-center p-6 sm:p-10 min-h-[190px] !bg-white !text-neutral-900 border-neutral-200 rounded-b-xl max-w-full overflow-x-auto"
+                      data-preview-theme={previewTheme}
+                      className={`preview-viewport-isolated flex items-center justify-center p-6 sm:p-10 min-h-[190px] rounded-b-xl max-w-full overflow-x-auto transition-colors border-t border-[var(--border-default)] ${
+                        previewTheme === 'light'
+                          ? '!bg-white !text-neutral-900 border-neutral-200'
+                          : '!bg-[#09090b] !text-[#fafafa] border-neutral-800'
+                      }`}
                     >
                       <RenderLiveComponent
                         name={currentComponent.name}

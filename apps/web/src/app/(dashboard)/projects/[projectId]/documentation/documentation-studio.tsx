@@ -3,30 +3,20 @@
 import * as React from 'react'
 import Link from 'next/link'
 import {
-  BookOpenText,
   Search,
   Download,
   Copy,
   Check,
   ChevronRight,
   ChevronDown,
-  Layers,
   Palette,
   Component,
-  Figma,
-  Cpu,
   ShieldCheck,
-  ExternalLink,
-  Code2,
-  Sliders,
   Sparkles,
-  CheckCircle2,
-  AlertCircle,
-  FileText,
-  Eye,
   RefreshCw,
 } from 'lucide-react'
 import { Button, Card, Badge, Input, ComponentRenderer } from '@ds-os/ui'
+import { useTheme } from '@/providers/theme-provider'
 import { ExportDialog } from './export-dialog'
 import { MarkdownDocViewer } from './markdown-doc-viewer'
 import { type DocumentationValidationReport } from '@dso/documentation-engine'
@@ -203,20 +193,18 @@ export function DocumentationStudio({
     return map
   }, [filteredComponents])
 
-  // Component Playground State
+  // Component Playground State & Theme Contrast
+  const { resolvedTheme } = useTheme()
+  const previewTheme: 'light' | 'dark' = resolvedTheme === 'dark' ? 'light' : 'dark'
   const [previewVariant, setPreviewVariant] = React.useState<string>('default')
   const [copiedCode, setCopiedCode] = React.useState(false)
   const [exportModalOpen, setExportModalOpen] = React.useState(false)
   const [isRegenerating, setIsRegenerating] = React.useState(false)
-  const [lastSyncedText, setLastSyncedText] = React.useState('Just now')
 
   const handleRegenerate = async () => {
     setIsRegenerating(true)
     try {
-      const res = await fetch(`/api/v1/projects/${projectId}/documentation`, { method: 'POST' })
-      if (res.ok) {
-        setLastSyncedText('Just now')
-      }
+      await fetch(`/api/v1/projects/${projectId}/documentation`, { method: 'POST' })
     } catch (err) {
       console.error('[Regenerate Docs] Error:', err)
     } finally {
@@ -254,9 +242,6 @@ export function DocumentationStudio({
     setTimeout(() => setCopiedCode(false), 2000)
   }
 
-  // Active Figma deep link
-  const activeFigmaData = activeComp ? figmaRegistry[activeComp.name] : null
-  const figmaDeepLink = activeFigmaData?.deepLink || buildFigmaDeepLink('canonical_file', '0:1')
 
   return (
     <div className="w-full pb-16 space-y-6">
@@ -351,14 +336,8 @@ export function DocumentationStudio({
                     { id: '03-themes', label: '03. Light & Dark Themes' },
                     { id: '04-layout', label: '04. Layout & 12-Col Grid' },
                     { id: '05-component-library', label: '05. Component Library' },
-                    { id: '06-component-specifications', label: '06. Component Specs' },
-                    { id: '07-interaction-guidelines', label: '07. Interaction States' },
-                    { id: '08-motion-guidelines', label: '08. Motion Physics' },
-                    { id: '09-usage-guidelines', label: '09. Usage & Do/Don’t' },
-                    { id: '10-developer-reference', label: '10. Developer Guide' },
                     { id: '11-figma-integration', label: '11. Figma Native Sync' },
                     { id: '12-mcp-integration', label: '12. MCP Server Guide' },
-                    { id: 'quality-validation', label: '13. Quality & Numerical Audit' },
                   ].map((sec) => {
                     const isSelected = selectedSection === sec.id && !selectedComponent
                     return (
@@ -375,9 +354,6 @@ export function DocumentationStudio({
                           }`}
                       >
                         <span className="truncate">{sec.label}</span>
-                        {sec.id === 'quality-validation' && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        )}
                       </button>
                     )
                   })}
@@ -399,43 +375,6 @@ export function DocumentationStudio({
 
               {expandedCategories.components && (
                 <div className="mt-2 space-y-3">
-                  {/* Scope filter pills */}
-                  <div className="flex items-center gap-1 p-1 bg-[var(--surface-secondary)] rounded-md border border-[var(--border-default)]">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedScope('all')}
-                      className={`flex-1 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
-                        selectedScope === 'all'
-                          ? 'bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      All ({components.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedScope('core')}
-                      className={`flex-1 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
-                        selectedScope === 'core'
-                          ? 'bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      Core ({coreComponentsCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedScope('extended')}
-                      className={`flex-1 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
-                        selectedScope === 'extended'
-                          ? 'bg-[var(--action-primary)] text-[var(--action-primary-foreground)]'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      Ext ({extendedComponentsCount})
-                    </button>
-                  </div>
-
                   {Object.entries(componentsByCategory).map(([cat, compList]) => {
                     const filteredList = compList.filter((c) =>
                       filteredComponents.some((fc) => fc.name === c.name)
@@ -518,9 +457,9 @@ export function DocumentationStudio({
         </div>
 
         {/* ============================================================
-            COLUMN 2: Center Canvas & Interactive Preview (6 Cols)
+            COLUMN 2: Center Canvas & Interactive Preview (9 Cols)
             ============================================================ */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-9 space-y-6">
           {selectedSection === 'quality-validation' && !selectedComponent ? (
             /* Phase 6 Zero-Tolerance Numerical Validation Audit View */
             <Card className="rounded-[var(--radius-lg)] p-6 space-y-6">
@@ -682,13 +621,20 @@ export function DocumentationStudio({
 
                 {/* Canvas Render Box with Unified ComponentRenderer */}
                 <div
-                  className="preview-viewport-isolated min-h-[180px] rounded-[var(--radius-md)] flex items-center justify-center p-8 transition-colors border !bg-white !text-neutral-900 border-neutral-200"
+                  data-preview-theme={previewTheme}
+                  className={`preview-viewport-isolated min-h-[180px] rounded-[var(--radius-md)] flex items-center justify-center p-8 transition-colors border ${
+                    previewTheme === 'light'
+                      ? '!bg-white !text-neutral-900 border-neutral-200'
+                      : '!bg-[#09090b] !text-[#fafafa] border-neutral-800'
+                  }`}
                 >
                   <ComponentRenderer
                     name={activeComp.name}
                     variant={activeVariantToRender}
                     size="md"
                     state="default"
+                    theme={previewTheme}
+                    className="!bg-transparent"
                     specDimensions={activeComp.dimensions?.md}
                   />
                 </div>
@@ -858,118 +804,6 @@ export function DocumentationStudio({
               <MarkdownDocViewer content={activeContentMarkdown} />
             </Card>
           )}
-        </div>
-
-        {/* ============================================================
-            COLUMN 3: Right Inspector Panel (3 Cols)
-            ============================================================ */}
-        <div className="lg:col-span-3 space-y-4">
-          <Card className="rounded-[var(--radius-lg)] p-5 space-y-4">
-            <h2 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider pb-1">
-              {activeComp ? 'Component Metadata' : 'Documentation Inspector'}
-            </h2>
-
-            {/* Stable ID */}
-            <div className="space-y-1">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Stable Identifier</span>
-              <div className="font-mono text-xs font-semibold text-[var(--text-primary)] bg-[var(--surface-secondary)] p-2 rounded border border-[var(--border-default)] break-all">
-                {activeComp ? `component.${activeComp.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : `doc.${selectedSection}`}
-              </div>
-            </div>
-
-            {/* Canonical Hash */}
-            <div className="space-y-1">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Canonical Specification Hash</span>
-              <div className="font-mono text-xs text-[var(--text-secondary)] bg-[var(--surface-secondary)] p-2 rounded border border-[var(--border-default)] truncate">
-                #{validationReport.sourceHash}
-              </div>
-            </div>
-
-            {/* Figma Link */}
-            <div className="space-y-1.5 pt-2">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Figma Native Component</span>
-              <a
-                href={figmaDeepLink}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-[var(--radius-md)] border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-[var(--surface-secondary)] text-xs text-[var(--text-primary)] font-medium transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <Figma size={14} className="text-purple-600" />
-                  <span>Open in Figma</span>
-                </div>
-                <ExternalLink size={12} className="text-[var(--text-tertiary)]" />
-              </a>
-            </div>
-
-            {/* Code Connect Reference */}
-            <div className="space-y-1.5">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Figma Code Connect</span>
-              <div className="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--surface-secondary)] p-2 rounded border border-[var(--border-default)]">
-                {activeFigmaData?.codeConnectFile || `src/components/ui/component.figma.tsx`}
-              </div>
-            </div>
-
-            {/* Numerical Validation Status */}
-            <div className="space-y-1.5 pt-2">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Numerical Quality Gate</span>
-              <div className="flex items-center gap-2 p-2 rounded bg-emerald-50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 text-xs font-medium border border-emerald-200 dark:border-emerald-900">
-                <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
-                <span>Deterministic 0px Drift Pass</span>
-              </div>
-            </div>
-
-            {/* Release & Freshness Lifecycle */}
-            <div className="space-y-1.5 pt-2">
-              <span className="text-[11px] text-[var(--text-tertiary)]">Release & Freshness Lifecycle</span>
-              <div className="p-2.5 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-secondary)] space-y-2 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-secondary)]">SemVer Version</span>
-                  <Badge variant="outline" className="font-mono text-[10px]">
-                    v{spec.version || '1.0.0'}
-                  </Badge>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-secondary)]">Sync Status</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium text-[11px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Live Synced (0px drift)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-secondary)]">Last Check</span>
-                  <span className="text-[var(--text-tertiary)] text-[11px]">{lastSyncedText}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Export Single Component Button */}
-            {activeComp && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  handleCopyCode(
-                    JSON.stringify(
-                      {
-                        name: activeComp.name,
-                        stableId: `component.${activeComp.name.toLowerCase()}`,
-                        dimensions: activeComp.dimensions,
-                        variants: activeComp.variants,
-                        states: activeComp.states,
-                      },
-                      null,
-                      2
-                    )
-                  )
-                }
-                className="w-full gap-2 text-xs"
-              >
-                <Code2 size={13} />
-                <span>Copy Canonical JSON</span>
-              </Button>
-            )}
-          </Card>
         </div>
       </div>
 

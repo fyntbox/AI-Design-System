@@ -84,7 +84,7 @@ export function ComponentRenderer({
     <div
       data-preview-theme={theme}
       className={cn(
-        'preview-viewport-isolated relative w-full flex items-center justify-center p-2 select-none transition-colors',
+        'preview-viewport-isolated relative w-full flex items-center justify-center p-2 select-none transition-colors !bg-transparent',
         theme === 'dark' && 'dark',
         theme === 'light' && 'light',
         className

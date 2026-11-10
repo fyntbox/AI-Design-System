@@ -361,6 +361,178 @@
       .footer-close:hover {
         color: #ffffff;
       }
+    
+      /* ==============================================================================
+         CUSTOM MODERN SCROLLBAR
+         ============================================================================== */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 9999px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.38);
+      }
+
+      ::-webkit-scrollbar-thumb:active {
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      ::-webkit-scrollbar-button {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+
+      ::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      /* Specific scroll containers */
+      .tab-content,
+      #componentsList,
+      .log-box,
+      .dropdown-menu {
+        scrollbar-gutter: stable;
+      }
+
+      /* ==============================================================================
+         CUSTOM MODERN DROPDOWN
+         ============================================================================== */
+      .custom-dropdown {
+        position: relative;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .dropdown-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        color: #ffffff;
+        font-size: 11.5px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        outline: none;
+        font-family: inherit;
+      }
+
+      .dropdown-trigger:hover {
+        border-color: var(--border-strong);
+        background: #11131a;
+      }
+
+      .dropdown-trigger.open,
+      .dropdown-trigger:focus-visible {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(156, 27, 27, 0.25);
+      }
+
+      .dropdown-trigger-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 500;
+        text-align: left;
+        color: #f4f4f6;
+      }
+
+      .dropdown-chevron {
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        color: var(--text-secondary);
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+
+      .dropdown-trigger.open .dropdown-chevron {
+        transform: rotate(180deg);
+        color: #ffffff;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 5px);
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: #14161f;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-md);
+        box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.65), 0 8px 10px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        max-height: 220px;
+        overflow-y: auto;
+        padding: 5px;
+        display: none;
+      }
+
+      .dropdown-menu.open {
+        display: block;
+      }
+
+      .dropdown-item {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.12s ease;
+        margin-bottom: 2px;
+        border: 1px solid transparent;
+      }
+
+      .dropdown-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .dropdown-item.selected {
+        background: rgba(156, 27, 27, 0.2);
+        border-color: rgba(156, 27, 27, 0.4);
+      }
+
+      .dropdown-item-title {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #f4f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dropdown-item.selected .dropdown-item-title {
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .dropdown-item-meta {
+        font-size: 10px;
+        color: #71717a;
+        margin-top: 2px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+      }
+
+      .dropdown-item.selected .dropdown-item-meta {
+        color: #fca5a5;
+      }
+
     </style>
   </head>
   <body>
@@ -456,7 +628,20 @@
             <span>Refresh Projects</span>
           </button>
         </div>
-        <select id="selectProjectId" class="input-text">
+        <!-- Custom Styled Dropdown -->
+        <div class="custom-dropdown" id="projectDropdown">
+          <button type="button" class="dropdown-trigger" id="dropdownTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <div style="display: flex; align-items: center; gap: 7px; overflow: hidden;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" style="flex-shrink: 0;"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span class="dropdown-trigger-text" id="dropdownSelectedText">Hightech Design system (hightech-design-system)</span>
+            </div>
+            <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu" role="listbox">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+        <select id="selectProjectId" style="display: none;">
           <option value="hightech-design-system">Hightech Design system (hightech-design-system • 97 tokens • 13 components)</option>
           <option value="nexora-design-system">Nexora Design system (nexora-design-system • 99 tokens • 13 components)</option>
           <option value="project-current">Default Design System (project-current • 99 tokens • 13 components)</option>
@@ -732,30 +917,142 @@
         return { success: false, error: lastError };
       }
 
+      // Default Fallback Projects for Custom Dropdown
+      const INITIAL_PROJECTS = [
+        { id: 'hightech-design-system', name: 'Hightech Design system', tokensCount: 97, componentsCount: 13 },
+        { id: 'banking-design-system', name: 'Banking Design System', tokensCount: 97, componentsCount: 13 },
+        { id: 'banking-sector', name: 'Banking Sector', tokensCount: 97, componentsCount: 32 },
+        { id: 'nexora-design-system', name: 'Nexora Design system', tokensCount: 99, componentsCount: 13 },
+        { id: 'healthcare-design-system', name: 'Healthcare Design System', tokensCount: 97, componentsCount: 13 },
+        { id: 'modern-design-system', name: 'Modern Design System', tokensCount: 97, componentsCount: 13 },
+        { id: 'fintech-design-system', name: 'Fintech Design System', tokensCount: 97, componentsCount: 13 },
+        { id: 'project-current', name: 'Default Design System', tokensCount: 99, componentsCount: 13 },
+      ];
+
+      function renderCustomDropdown(projects, activeId) {
+        const triggerText = document.getElementById('dropdownSelectedText');
+        const menu = document.getElementById('dropdownMenu');
+        const hiddenSelect = document.getElementById('selectProjectId');
+        if (!menu) return;
+
+        menu.innerHTML = '';
+        if (hiddenSelect) hiddenSelect.innerHTML = '';
+
+        projects.forEach((p) => {
+          const isSelected = p.id === activeId;
+          const tokenCount = p.tokensCount ? ` • ${p.tokensCount} tokens` : '';
+          const compCount = p.componentsCount ? ` • ${p.componentsCount} components` : '';
+
+          // Add to hidden select for compatibility
+          if (hiddenSelect) {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = `${p.name || p.id} (${p.id}${tokenCount}${compCount})`;
+            if (isSelected) opt.selected = true;
+            hiddenSelect.appendChild(opt);
+          }
+
+          // Add custom dropdown item
+          const item = document.createElement('div');
+          item.className = 'dropdown-item' + (isSelected ? ' selected' : '');
+          item.setAttribute('data-project-id', p.id);
+          item.setAttribute('role', 'option');
+          item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+
+          item.innerHTML = `
+            <div class="dropdown-item-title">
+              <span>${p.name || p.id}</span>
+              ${isSelected ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </div>
+            <div class="dropdown-item-meta">${p.id}${tokenCount}${compCount}</div>
+          `;
+
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectProject(p.id, p.name || p.id, projects);
+          });
+
+          menu.appendChild(item);
+        });
+
+        const activeProj = projects.find(p => p.id === activeId) || projects[0];
+        if (activeProj && triggerText) {
+          triggerText.textContent = `${activeProj.name || activeProj.id} (${activeProj.id})`;
+        }
+      }
+
+      function selectProject(projectId, projectName, projectsList) {
+        const triggerText = document.getElementById('dropdownSelectedText');
+        const menu = document.getElementById('dropdownMenu');
+        const trigger = document.getElementById('dropdownTrigger');
+        const hiddenSelect = document.getElementById('selectProjectId');
+
+        if (hiddenSelect) {
+          hiddenSelect.value = projectId;
+        }
+        if (triggerText) {
+          triggerText.textContent = `${projectName} (${projectId})`;
+        }
+        if (menu) {
+          menu.classList.remove('open');
+          menu.querySelectorAll('.dropdown-item').forEach(el => {
+            const isMatch = el.getAttribute('data-project-id') === projectId;
+            el.classList.toggle('selected', isMatch);
+            el.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            const titleEl = el.querySelector('.dropdown-item-title');
+            if (titleEl) {
+              const label = el.querySelector('.dropdown-item-title span')?.textContent || '';
+              titleEl.innerHTML = `<span>${label}</span>${isMatch ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}`;
+            }
+          });
+        }
+        if (trigger) {
+          trigger.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        const ep = document.getElementById('inputEndpoint')?.value.trim() || 'http://localhost:3000';
+        logMessage('connectLog', `Switching to project: ${projectId}...`);
+        fetchCanonicalSpec(ep, projectId);
+      }
+
+      // Dropdown toggle & click-outside listeners
+      document.getElementById('dropdownTrigger')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const trigger = document.getElementById('dropdownTrigger');
+        const menu = document.getElementById('dropdownMenu');
+        if (menu && trigger) {
+          const isOpen = menu.classList.toggle('open');
+          trigger.classList.toggle('open', isOpen);
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+      });
+
+      document.addEventListener('click', () => {
+        const trigger = document.getElementById('dropdownTrigger');
+        const menu = document.getElementById('dropdownMenu');
+        if (menu) menu.classList.remove('open');
+        if (trigger) {
+          trigger.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
       // Discover and populate projects from server
       async function loadProjectsList() {
-        const select = document.getElementById('selectProjectId');
         logMessage('connectLog', 'Discovering created design system projects from server...');
 
         const result = await tryFetchJson('/api/v1/projects', 6000);
         if (result.success && result.data?.projects && result.data.projects.length > 0) {
           const projects = result.data.projects;
-          select.innerHTML = '';
-          projects.forEach((p) => {
-            const opt = document.createElement('option');
-            opt.value = p.id;
-            const tokenCount = p.tokensCount ? ` • ${p.tokensCount} tokens` : '';
-            const compCount = p.componentsCount ? ` • ${p.componentsCount} components` : '';
-            opt.textContent = `${p.name || p.id} (${p.id}${tokenCount}${compCount})`;
-            select.appendChild(opt);
-          });
-
           const activeId = result.data.latestProjectId || projects[0].id;
-          select.value = activeId;
+          renderCustomDropdown(projects, activeId);
           logMessage('connectLog', `Discovered ${projects.length} project(s) on ${result.endpoint}. Selected: ${activeId}`);
           await fetchCanonicalSpec(result.endpoint, activeId);
           return true;
         } else {
+          // Render initial fallback projects in custom dropdown
+          renderCustomDropdown(INITIAL_PROJECTS, 'hightech-design-system');
           logMessage('connectLog', `Notice: Server unreachable (${result.error?.message || 'Offline'}). Using embedded spec.`);
           updateStatus('Ready (Offline Spec)', false);
           return false;

@@ -139,13 +139,14 @@ export function Sidebar() {
       <div className="px-3 pt-4 pb-2">
         <Link
           href="/projects/new"
-          className={`flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-semibold transition-all ${pathname === '/projects/new'
-              ? 'bg-[var(--action-primary)] text-[var(--text-inverse)] [&_*]:text-[var(--text-inverse)]'
-              : 'border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-tertiary)]'
-            }`}
+          className={`flex items-center justify-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-150 ${
+            pathname === '/projects/new'
+              ? 'bg-[#821515] ring-2 ring-[#9c1b1b]/40 [&_*]:text-white'
+              : 'bg-[#9c1b1b] hover:bg-[#851717] active:bg-[#721313] [&_*]:text-white'
+          }`}
         >
-          <PlusCircle size={14} />
-          <span>New Design System</span>
+          <PlusCircle size={14} className="text-white" />
+          <span className="text-white">New Design System</span>
         </Link>
       </div>
 

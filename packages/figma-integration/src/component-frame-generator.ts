@@ -498,13 +498,13 @@ export function generateComponentFrames(
 
         if (variant === 'checked') {
           children = [
-            createIconText('Box', '✓', 14, primaryHex, primaryFont, 600, 'check'),
+            createIconText('Box', '☑', 18, primaryHex, primaryFont, 600, 'check-square'),
             createText('Label', 'Option', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         } else {
           // default
           children = [
-            createIconText('Box', '▢', 14, textMutedHex, primaryFont, 400, 'square'),
+            createIconText('Box', '▢', 18, textMutedHex, primaryFont, 400, 'square'),
             createText('Label', 'Option', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         }
@@ -516,19 +516,19 @@ export function generateComponentFrames(
         py = 8
         fontSize = 14
         cornerRadius = 4
-        itemSpacing = 10
+        itemSpacing = 12
         alignPrimary = 'MIN'
         alignCounter = 'CENTER'
 
         if (variant === 'enabled' || variant === 'checked') {
           children = [
-            createText('Track', '●══', 16, primaryHex, primaryFont, 600),
+            createIconText('Toggle', 'toggle-right', 20, primaryHex, primaryFont, 600, 'switch-on'),
             createText('Label', 'Enabled', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         } else {
           // disabled
           children = [
-            createText('Track', '══○', 16, textMutedHex, primaryFont, 400),
+            createIconText('Toggle', 'toggle-left', 20, textMutedHex, primaryFont, 400, 'switch-off'),
             createText('Label', 'Disabled', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         }
@@ -601,30 +601,31 @@ export function generateComponentFrames(
 
       // 13. Progress (variants: linear, circular)
       else if (compNameLower === 'progress') {
-        px = 12
-        py = 8
+        px = 0
+        py = 0
         fontSize = 13
-        cornerRadius = 4
+        cornerRadius = 5
 
         if (variant === 'circular') {
-          fixedWidth = 48
-          fixedHeight = 48
+          fixedWidth = 40
+          fixedHeight = 40
           alignPrimary = 'CENTER'
           alignCounter = 'CENTER'
           fills = []
           strokes = []
           children = [
-            createIconText('Spinner', '◌', 24, primaryHex, primaryFont, 500, 'loader'),
+            createIconText('Spinner', 'circular-progress', 40, primaryHex, primaryFont, 500, 'progress-circular'),
           ]
         } else {
           // linear
           fixedWidth = 240
-          fixedHeight = 8
-          cornerRadius = 4
-          fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]
+          fixedHeight = 10
+          alignPrimary = 'MIN'
+          alignCounter = 'CENTER'
+          fills = [{ type: 'SOLID', color: hexToFigmaColor('#e4e4e7'), opacity: 1 }]
           strokes = []
           children = [
-            createText('Indicator', '━━━━━━━', 10, primaryHex, primaryFont, 700),
+            createIconText('Bar', 'linear-progress', 240, primaryHex, primaryFont, 700, 'progress-linear'),
           ]
         }
       }

@@ -9,11 +9,16 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [
-      "http://localhost:3000"
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://*.vercel.app",
+      "https://*"
     ],
     "devAllowedDomains": [
-      "http://localhost:3000"
-     
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://*.vercel.app",
+      "https://*"
     ],
     "reasoning": "Synchronize design tokens and components with ADS live and local servers"
   }

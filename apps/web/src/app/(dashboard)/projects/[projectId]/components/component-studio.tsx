@@ -1660,10 +1660,15 @@ function RenderLiveComponent({
       return (
         <label className="flex items-center gap-3 cursor-pointer select-none">
           <div
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${disabled ? 'opacity-50' : ''}`}
-            style={{ backgroundColor: isEnabled ? brandPrimary : (isDark ? '#d4d4d8' : '#3f3f46') }}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out ${disabled ? 'opacity-50' : ''}`}
+            style={{
+              backgroundColor: isEnabled ? brandPrimary : '#e4e4e7',
+              borderColor: isEnabled ? brandPrimary : '#d4d4d8',
+            }}
           >
-            <span className={`${isEnabled ? 'translate-x-5' : 'translate-x-0'} pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out`} />
+            <span
+              className={`${isEnabled ? 'translate-x-5 bg-white shadow-md' : 'translate-x-0.5 bg-[#71717a]'} pointer-events-none my-auto inline-block h-5 w-5 transform rounded-full ring-0 transition duration-200 ease-in-out`}
+            />
           </div>
           <span className={`text-sm font-medium leading-tight ${isDark ? 'text-neutral-900' : 'text-white'}`}>
             {switchLabel}

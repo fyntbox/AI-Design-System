@@ -498,13 +498,13 @@ export function generateComponentFrames(
 
         if (variant === 'checked') {
           children = [
-            createIconText('Box', '☑', 16, primaryHex, primaryFont, 600, 'check-square'),
+            createIconText('Box', '☑', 18, primaryHex, primaryFont, 600, 'check-square'),
             createText('Label', 'Option', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         } else {
           // default
           children = [
-            createIconText('Box', '▢', 16, textMutedHex, primaryFont, 400, 'square'),
+            createIconText('Box', '▢', 18, textMutedHex, primaryFont, 400, 'square'),
             createText('Label', 'Option', fontSize, textPrimaryHex, primaryFont, 500),
           ]
         }
@@ -622,7 +622,7 @@ export function generateComponentFrames(
           fixedHeight = 10
           alignPrimary = 'MIN'
           alignCounter = 'CENTER'
-          fills = []
+          fills = [{ type: 'SOLID', color: hexToFigmaColor('#e4e4e7'), opacity: 1 }]
           strokes = []
           children = [
             createIconText('Bar', 'linear-progress', 240, primaryHex, primaryFont, 700, 'progress-linear'),

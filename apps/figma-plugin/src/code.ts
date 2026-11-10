@@ -89,6 +89,13 @@ function parseFigmaColor(color: any): FigmaColorValue {
   return { r: 0, g: 0, b: 0 }
 }
 
+function figmaColorToHex(c: FigmaColorValue): string {
+  const r = Math.round(c.r * 255).toString(16).padStart(2, '0')
+  const g = Math.round(c.g * 255).toString(16).padStart(2, '0')
+  const b = Math.round(c.b * 255).toString(16).padStart(2, '0')
+  return `#${r}${g}${b}`
+}
+
 function normalizeVariableValue(resolvedType: string, val: any): any {
   if (val === undefined || val === null) return val
   if (resolvedType === 'COLOR') {
@@ -514,6 +521,230 @@ async function generateComponentsInFigma(componentSets: ComponentSetSpec[]) {
               }
 
               compNode.appendChild(segFrame)
+            }
+
+            createdVariantNodes.push(compNode)
+            generatedComponentsCount++
+            continue
+          }
+
+          // ── Dedicated High-Fidelity Generator: Checkbox ──
+          if (setSpec.name.toLowerCase() === 'checkbox') {
+            compNode.layoutMode = 'HORIZONTAL'
+            compNode.primaryAxisAlignItems = 'MIN'
+            compNode.counterAxisAlignItems = 'CENTER'
+            compNode.primaryAxisSizingMode = 'AUTO'
+            compNode.counterAxisSizingMode = 'AUTO'
+            compNode.paddingLeft = 12
+            compNode.paddingRight = 12
+            compNode.paddingTop = 8
+            compNode.paddingBottom = 8
+            compNode.itemSpacing = 10
+            compNode.cornerRadius = 4
+            compNode.fills = []
+            compNode.strokes = []
+
+            const variantKey = (vSpec.variantProperties?.['Variant'] || (vSpec.name || '')).toLowerCase()
+            const isChecked = variantKey.includes('check') || variantKey.includes('true') || variantKey.includes('selected')
+
+            let strokeColor = { r: 0.388, g: 0.357, b: 1 } // default primary
+            if (vSpec.children && vSpec.children[0] && vSpec.children[0].fills && vSpec.children[0].fills[0]) {
+              strokeColor = parseFigmaColor(vSpec.children[0].fills[0].color)
+            }
+
+            // Box: 18x18px with cornerRadius 4 and strokeWeight 1.5
+            const boxFrame = figma.createFrame()
+            boxFrame.name = 'Box'
+            boxFrame.resize(18, 18)
+            boxFrame.cornerRadius = 4
+            boxFrame.layoutMode = 'HORIZONTAL'
+            boxFrame.primaryAxisAlignItems = 'CENTER'
+            boxFrame.counterAxisAlignItems = 'CENTER'
+            boxFrame.paddingLeft = 0
+            boxFrame.paddingRight = 0
+            boxFrame.paddingTop = 0
+            boxFrame.paddingBottom = 0
+
+            if (isChecked) {
+              // Checked: Box with border & primary fill, crisp white checkmark
+              boxFrame.fills = [{ type: 'SOLID', color: strokeColor }]
+              boxFrame.strokes = [{ type: 'SOLID', color: strokeColor }]
+              boxFrame.strokeWeight = 1.5
+
+              if (typeof figma.createNodeFromSvg === 'function') {
+                try {
+                  const checkSvg = figma.createNodeFromSvg(
+                    `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                  )
+                  checkSvg.name = 'Checkmark'
+                  checkSvg.resize(12, 12)
+                  boxFrame.appendChild(checkSvg)
+                } catch {}
+              }
+            } else {
+              // Unchecked: Empty square with 1.5px border
+              boxFrame.fills = []
+              boxFrame.strokes = [{ type: 'SOLID', color: parseFigmaColor('#71717a') }]
+              boxFrame.strokeWeight = 1.5
+            }
+
+            compNode.appendChild(boxFrame)
+
+            // Label
+            const textNode = figma.createText()
+            textNode.name = 'Label'
+            try {
+              textNode.fontName = { family: 'Inter', style: 'Medium' }
+            } catch {
+              try { textNode.fontName = { family: 'Roboto', style: 'Medium' } } catch {}
+            }
+            textNode.characters = 'Option'
+            textNode.fontSize = 14
+            textNode.fills = [{ type: 'SOLID', color: parseFigmaColor('#09090b') }]
+            compNode.appendChild(textNode)
+
+            createdVariantNodes.push(compNode)
+            generatedComponentsCount++
+            continue
+          }
+
+          // ── Dedicated High-Fidelity Generator: Switch ──
+          if (setSpec.name.toLowerCase() === 'switch' || setSpec.name.toLowerCase() === 'toggle') {
+            compNode.layoutMode = 'HORIZONTAL'
+            compNode.primaryAxisAlignItems = 'MIN'
+            compNode.counterAxisAlignItems = 'CENTER'
+            compNode.primaryAxisSizingMode = 'AUTO'
+            compNode.counterAxisSizingMode = 'AUTO'
+            compNode.paddingLeft = 12
+            compNode.paddingRight = 12
+            compNode.paddingTop = 8
+            compNode.paddingBottom = 8
+            compNode.itemSpacing = 12
+            compNode.cornerRadius = 4
+            compNode.fills = []
+            compNode.strokes = []
+
+            const variantKey = (vSpec.variantProperties?.['Variant'] || (vSpec.name || '')).toLowerCase()
+            const isEnabled = variantKey.includes('enable') || variantKey.includes('check') || variantKey.includes('true') || variantKey.includes('on')
+
+            let strokeColor = { r: 0.388, g: 0.357, b: 1 } // default primary
+            if (vSpec.children && vSpec.children[0] && vSpec.children[0].fills && vSpec.children[0].fills[0]) {
+              strokeColor = parseFigmaColor(vSpec.children[0].fills[0].color)
+            }
+
+            // Track: 36x20px pill (rx: 10)
+            const switchTrack = figma.createFrame()
+            switchTrack.name = 'Switch'
+            switchTrack.resize(36, 20)
+            switchTrack.cornerRadius = 10
+            switchTrack.layoutMode = 'HORIZONTAL'
+            switchTrack.counterAxisAlignItems = 'CENTER'
+            switchTrack.paddingTop = 3
+            switchTrack.paddingBottom = 3
+            switchTrack.paddingLeft = 3
+            switchTrack.paddingRight = 3
+
+            // Thumb: 14x14px circular circle
+            const thumb = figma.createEllipse()
+            thumb.name = 'Thumb'
+            thumb.resize(14, 14)
+            thumb.strokes = []
+
+            if (isEnabled) {
+              // Enabled: primary track, white circle on right
+              switchTrack.primaryAxisAlignItems = 'MAX'
+              switchTrack.fills = [{ type: 'SOLID', color: strokeColor }]
+              switchTrack.strokes = []
+              thumb.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }]
+            } else {
+              // Disabled: neutral track (#e4e4e7, border #d4d4d8), gray circle on left (#71717a)
+              switchTrack.primaryAxisAlignItems = 'MIN'
+              switchTrack.fills = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+              switchTrack.strokes = [{ type: 'SOLID', color: parseFigmaColor('#d4d4d8') }]
+              switchTrack.strokeWeight = 1
+              thumb.fills = [{ type: 'SOLID', color: parseFigmaColor('#71717a') }]
+            }
+            switchTrack.appendChild(thumb)
+            compNode.appendChild(switchTrack)
+
+            // Label
+            const textNode = figma.createText()
+            textNode.name = 'Label'
+            try {
+              textNode.fontName = { family: 'Inter', style: 'Medium' }
+            } catch {
+              try { textNode.fontName = { family: 'Roboto', style: 'Medium' } } catch {}
+            }
+            textNode.characters = isEnabled ? 'Enabled' : 'Disabled'
+            textNode.fontSize = 14
+            textNode.fills = [{ type: 'SOLID', color: parseFigmaColor('#09090b') }]
+            compNode.appendChild(textNode)
+
+            createdVariantNodes.push(compNode)
+            generatedComponentsCount++
+            continue
+          }
+
+          // ── Dedicated High-Fidelity Generator: Progress ──
+          if (setSpec.name.toLowerCase() === 'progress') {
+            const variantKey = (vSpec.variantProperties?.['Variant'] || (vSpec.name || '')).toLowerCase()
+            const isCircular = variantKey.includes('circ')
+
+            let strokeColor = { r: 0.388, g: 0.357, b: 1 } // default primary
+            if (vSpec.children && vSpec.children[0] && vSpec.children[0].fills && vSpec.children[0].fills[0]) {
+              strokeColor = parseFigmaColor(vSpec.children[0].fills[0].color)
+            }
+            const strokeColorHex = figmaColorToHex(strokeColor)
+
+            if (isCircular) {
+              compNode.layoutMode = 'HORIZONTAL'
+              compNode.primaryAxisAlignItems = 'CENTER'
+              compNode.counterAxisAlignItems = 'CENTER'
+              compNode.primaryAxisSizingMode = 'FIXED'
+              compNode.counterAxisSizingMode = 'FIXED'
+              compNode.paddingLeft = 0
+              compNode.paddingRight = 0
+              compNode.paddingTop = 0
+              compNode.paddingBottom = 0
+              compNode.resize(40, 40)
+              compNode.cornerRadius = 20
+              compNode.fills = []
+              compNode.strokes = []
+
+              if (typeof figma.createNodeFromSvg === 'function') {
+                try {
+                  const circularSvg = figma.createNodeFromSvg(
+                    `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#e4e4e7" stroke-width="4"/><circle cx="20" cy="20" r="16" stroke="${strokeColorHex}" stroke-width="4" stroke-dasharray="100.5" stroke-dashoffset="35" stroke-linecap="round"/></svg>`
+                  )
+                  circularSvg.name = 'CircularProgress'
+                  circularSvg.resize(40, 40)
+                  compNode.appendChild(circularSvg)
+                } catch {}
+              }
+            } else {
+              // Linear: 240x10px (rx: 5) neutral track with 60% completion bar (144x10px, rx: 5)
+              compNode.layoutMode = 'HORIZONTAL'
+              compNode.primaryAxisAlignItems = 'MIN'
+              compNode.counterAxisAlignItems = 'CENTER'
+              compNode.primaryAxisSizingMode = 'FIXED'
+              compNode.counterAxisSizingMode = 'FIXED'
+              compNode.paddingLeft = 0
+              compNode.paddingRight = 0
+              compNode.paddingTop = 0
+              compNode.paddingBottom = 0
+              compNode.resize(240, 10)
+              compNode.cornerRadius = 5
+              compNode.fills = [{ type: 'SOLID', color: parseFigmaColor('#e4e4e7') }]
+              compNode.strokes = []
+              compNode.clipsContent = true
+
+              const bar = figma.createRectangle()
+              bar.name = 'ProgressBar'
+              bar.resize(144, 10)
+              bar.cornerRadius = 5
+              bar.fills = [{ type: 'SOLID', color: strokeColor }]
+              bar.strokes = []
+              compNode.appendChild(bar)
             }
 
             createdVariantNodes.push(compNode)

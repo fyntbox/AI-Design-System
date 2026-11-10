@@ -3,19 +3,18 @@
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/index.html",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma"
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [
-      "https://*.vercel.app",
-      "https://*"
+      "http://localhost:3000"
     ],
     "devAllowedDomains": [
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "https://*.vercel.app",
-      "https://*"
+      "http://localhost:3000"
     ],
     "reasoning": "Synchronize design tokens and components with Design System OS live and local servers"
   }
 }
+

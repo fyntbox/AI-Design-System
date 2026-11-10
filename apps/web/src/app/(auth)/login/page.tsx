@@ -1,4 +1,5 @@
-import type { Metadata } from 'next'
+'use client'
+
 import Link from 'next/link'
 import { Layers, ArrowRight, ShieldCheck } from 'lucide-react'
 import {
@@ -11,10 +12,6 @@ import {
   CardDescription,
   CardContent,
 } from '@ds-os/ui'
-
-export const metadata: Metadata = {
-  title: 'Sign In',
-}
 
 /**
  * Empty login page — placeholder only.

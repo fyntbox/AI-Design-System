@@ -15,6 +15,7 @@
     "lint:tokens": "node --import tsx scripts/lint-tokens.ts",
     "dev": "turbo dev",
     "build": "turbo build",
+    "build:deploy": "pnpm --filter @ds-os/figma-plugin build && node scripts/copy-figma-plugin-to-web.mjs && pnpm --filter @ds-os/web build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "test": "node --import tsx --test tests/unit/*.test.ts",

@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import { cn } from './utils'
 
@@ -42,7 +44,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const { onChange, readOnly, value, ...restProps } = props
     const isControlledWithoutOnChange = value !== undefined && !onChange
     const effectiveReadOnly = isControlledWithoutOnChange ? true : readOnly
-    const effectiveOnChange = onChange || (isControlledWithoutOnChange ? (() => {}) : undefined)
+    const effectiveOnChange = onChange
     const controlledValue = value !== undefined ? (value ?? '') : undefined
 
     const inputNode = (

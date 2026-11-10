@@ -1582,13 +1582,14 @@ ${comp.description || `The ${comp.name} component provides interactive controls 
  */
 async function run() {
   const isHttp =
+    Boolean(process.env.PORT) ||
     process.argv.includes('--http') ||
     process.argv.includes('--sse') ||
     process.env.MCP_TRANSPORT === 'http' ||
     process.env.MCP_TRANSPORT === 'sse'
 
   if (isHttp) {
-    const port = parseInt(process.env.MCP_PORT || '3001', 10)
+    const port = parseInt(process.env.PORT || process.env.MCP_PORT || '3001', 10)
     let sseTransport: SSEServerTransport | null = null
 
     const httpServer = http.createServer(async (req, res) => {
@@ -1603,14 +1604,17 @@ async function run() {
         return
       }
 
-      if (req.url === '/sse' && req.method === 'GET') {
+      const normalizedUrl = req.url?.replace(/^\/mcp(-server)?/, '') || req.url || '/'
+      const messagesEndpoint = req.url?.startsWith('/mcp') ? (req.url.startsWith('/mcp-server') ? '/mcp-server/messages' : '/mcp/messages') : '/messages'
+
+      if (normalizedUrl === '/sse' && req.method === 'GET') {
         const server = createMcpServer()
-        sseTransport = new SSEServerTransport('/messages', res)
+        sseTransport = new SSEServerTransport(messagesEndpoint, res)
         await server.connect(sseTransport)
         return
       }
 
-      if (req.url?.startsWith('/messages') && req.method === 'POST') {
+      if (normalizedUrl.startsWith('/messages') && req.method === 'POST') {
         if (sseTransport) {
           await sseTransport.handlePostMessage(req, res)
         } else {
@@ -1621,7 +1625,7 @@ async function run() {
       }
 
       res.writeHead(200, { 'Content-Type': 'application/json' })
-      res.end(JSON.stringify({ status: 'ok', server: 'Design System OS MCP Server', sse: '/sse' }))
+      res.end(JSON.stringify({ status: 'ok', server: 'Design System OS MCP Server', sse: `${req.url?.startsWith('/mcp') ? '/mcp' : ''}/sse` }))
     })
 
     httpServer.listen(port, () => {

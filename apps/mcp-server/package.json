@@ -2,6 +2,7 @@
   "name": "@ds-os/mcp-server",
   "version": "0.0.1",
   "private": true,
+  "packageManager": "pnpm@9.15.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",

@@ -24,10 +24,10 @@ export default async function ProjectsPage() {
           </p>
         </div>
 
-        <Button asChild size="md" className="gap-2 self-start sm:self-auto">
-          <Link href="/projects/new">
-            <PlusCircle size={15} />
-            <span>New Design System</span>
+        <Button asChild size="md" className="gap-2 self-start sm:self-auto !text-white bg-[var(--action-primary)]">
+          <Link href="/projects/new" className="!text-white flex items-center gap-2" style={{ color: '#ffffff' }}>
+            <PlusCircle size={15} className="!text-white shrink-0" stroke="#ffffff" style={{ color: '#ffffff', stroke: '#ffffff' }} />
+            <span className="!text-white font-medium" style={{ color: '#ffffff' }}>New Design System</span>
           </Link>
         </Button>
       </div>

@@ -59,10 +59,10 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        <Button asChild size="md" className="gap-2 self-start sm:self-auto shadow-xs text-white">
-          <Link href="/projects/new" className="text-white">
-            <PlusCircle size={15} />
-            <span>New Design System</span>
+        <Button asChild size="md" className="gap-2 self-start sm:self-auto shadow-xs !text-white bg-[var(--action-primary)]">
+          <Link href="/projects/new" className="!text-white flex items-center gap-2" style={{ color: '#ffffff' }}>
+            <PlusCircle size={15} className="!text-white shrink-0" stroke="#ffffff" style={{ color: '#ffffff', stroke: '#ffffff' }} />
+            <span className="!text-white font-medium" style={{ color: '#ffffff' }}>New Design System</span>
           </Link>
         </Button>
       </div>
@@ -113,10 +113,10 @@ export default async function DashboardPage() {
             <p className="mt-1 text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
               Start by creating your first design system. Generates tokens, themes, components, and code automatically.
             </p>
-            <Button asChild size="sm" className="mt-5 gap-2 text-white">
-              <Link href="/projects/new" className="text-white">
-                <PlusCircle size={14} />
-                <span>Create Design System</span>
+            <Button asChild size="sm" className="mt-5 gap-2 !text-white bg-[var(--action-primary)]">
+              <Link href="/projects/new" className="!text-white flex items-center gap-2" style={{ color: '#ffffff' }}>
+                <PlusCircle size={14} className="!text-white shrink-0" stroke="#ffffff" style={{ color: '#ffffff', stroke: '#ffffff' }} />
+                <span className="!text-white font-medium" style={{ color: '#ffffff' }}>Create Design System</span>
               </Link>
             </Button>
           </Card>

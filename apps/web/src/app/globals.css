@@ -238,6 +238,15 @@ h1, h2, h3, h4, h5, h6, button, nav {
 .rounded-\[var\(--radius-xl\)\] { border-radius: var(--radius-xl); }
 .rounded-\[var\(--radius-2xl\)\] { border-radius: var(--radius-2xl); }
 
+/* Sidebar 'New Design System' button - guarantee white text & icon across light and dark themes */
+.sidebar-new-project-btn,
+.sidebar-new-project-btn *,
+.sidebar-new-project-btn span,
+.sidebar-new-project-btn svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
 /* Interactive controls must have a minimum border-radius of 6px */
 button,
 input,

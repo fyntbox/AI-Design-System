@@ -314,7 +314,6 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="tab-sync">Sync Variables</button>
       <button class="tab-btn" data-tab="tab-components">Components</button>
-      <button class="tab-btn" data-tab="tab-drift">Drift Detector</button>
       <button class="tab-btn" data-tab="tab-connect">Connect / Export</button>
     </div>
 
@@ -370,59 +369,7 @@
       </div>
     </div>
 
-    <!-- Tab 3: Drift Detector -->
-    <div id="tab-drift" class="tab-content">
-      <div class="gauge-container">
-        <div class="gauge-circle" id="driftScoreBadge">100%</div>
-        <div class="gauge-info">
-          <div style="font-weight: 600; font-size: 13px;" id="driftTitle">Ready for Drift Analysis</div>
-          <div style="color: var(--text-secondary); font-size: 11px;" id="driftSummary">
-            Scan this Figma document to detect token discrepancies.
-          </div>
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <button id="btnScanDrift" class="btn btn-secondary" style="flex: 1;">Scan Document</button>
-        <button id="btnReconcile" class="btn btn-primary" style="flex: 1;">Reconcile to Figma</button>
-      </div>
-
-      <div class="section-card" style="padding: 0; overflow: hidden; max-height: 240px; overflow-y: auto;">
-        <table class="diff-table">
-          <thead>
-            <tr>
-              <th>Collection</th>
-              <th>Status</th>
-              <th>Variables</th>
-            </tr>
-          </thead>
-          <tbody id="driftTableBody">
-            <tr>
-              <td>Primitives</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
-              <td style="color: #6b7280;">38 tokens</td>
-            </tr>
-            <tr>
-              <td>Semantic Colors</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
-              <td style="color: #6b7280;">19 tokens (Light/Dark)</td>
-            </tr>
-            <tr>
-              <td>Spacing & Radius</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
-              <td style="color: #6b7280;">16 tokens</td>
-            </tr>
-            <tr>
-              <td>Typography</td>
-              <td><span class="badge" style="background: #ecfdf5; color: #065f46;">READY</span></td>
-              <td style="color: #6b7280;">26 tokens</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Tab 4: Connect / Export -->
+    <!-- Tab 3: Connect / Export -->
     <div id="tab-connect" class="tab-content">
       <div class="section-card">
         <div class="card-title">DS-OS Server Connection</div>
@@ -660,25 +607,6 @@
           pluginMessage: {
             type: 'GENERATE_COMPONENTS',
             payload: { componentSets: selectedSets }
-          }
-        }, '*');
-      });
-
-      // Scan Drift
-      document.getElementById('btnScanDrift').addEventListener('click', () => {
-        logMessage('syncLog', 'Scanning local variables against canonical spec...');
-        parent.postMessage({
-          pluginMessage: { type: 'EXPORT_FIGMA_VARIABLES' }
-        }, '*');
-      });
-
-      // Reconcile
-      document.getElementById('btnReconcile').addEventListener('click', () => {
-        logMessage('syncLog', 'Reconciling all collections to Figma...');
-        parent.postMessage({
-          pluginMessage: {
-            type: 'SYNC_VARIABLES',
-            payload: { collections: currentPayload.collections }
           }
         }, '*');
       });

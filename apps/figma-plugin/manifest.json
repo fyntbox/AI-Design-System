@@ -7,12 +7,15 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [
-      "none"
+      "https://*.vercel.app",
+      "https://*"
     ],
     "devAllowedDomains": [
       "http://localhost:3000",
-      "http://localhost:3001"
+      "http://localhost:3001",
+      "https://*.vercel.app",
+      "https://*"
     ],
-    "reasoning": "Synchronize design tokens and components with local Design System OS Next.js server"
+    "reasoning": "Synchronize design tokens and components with Design System OS live and local servers"
   }
 }

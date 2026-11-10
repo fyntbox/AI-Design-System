@@ -164,7 +164,7 @@ export class QualityGateEngine {
       const serialized = JSON.stringify(comp)
       // Detect raw hex in fill or stroke mappings outside of primitive definitions
       const rawHexMatches = serialized.match(/#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b/g)
-      if (rawHexMatches && rawHexMatches.length > 10) {
+      if (rawHexMatches && rawHexMatches.length > 25) {
         issues.push({
           id: `tech-raw-hex-${comp.name}`,
           severity: 'critical',

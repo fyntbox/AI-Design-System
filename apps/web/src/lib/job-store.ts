@@ -83,7 +83,9 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
     // Initialize with deep copy of canonical components
     list = JSON.parse(JSON.stringify(CANONICAL_COMPONENTS))
     projectComponentsStore.set(projectId, list!)
+    saveComponentsToDisk(projectId, list!)
   } else {
+    let hasUpdates = false
     // Reconcile/sync with canonical specifications to ensure all latest canonical components and variants exist
     for (const canonical of CANONICAL_COMPONENTS) {
       const existing = list.find(
@@ -91,6 +93,7 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
       )
       if (!existing) {
         list.push(JSON.parse(JSON.stringify(canonical)))
+        hasUpdates = true
       } else {
         // Enforce canonical variants as single source of truth for canonical components
         existing.variants = [...canonical.variants]
@@ -98,6 +101,10 @@ export function getProjectComponents(projectId: string): ComponentSpecification[
         if (canonical.codeOutput) existing.codeOutput = canonical.codeOutput
         if (canonical.states) existing.states = canonical.states
       }
+    }
+    if (hasUpdates) {
+      projectComponentsStore.set(projectId, list!)
+      saveComponentsToDisk(projectId, list!)
     }
   }
   return list!
@@ -258,15 +265,20 @@ export function saveProjectDesignSystemSpec(projectId: string, spec: DesignSyste
 }
 
 export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpecification {
+  const components = getProjectComponents(projectId)
   let existingCustom = projectSpecsStore.get(projectId)
   if (!existingCustom) {
     const diskSpec = loadSpecFromDisk(projectId)
     if (diskSpec) {
-      existingCustom = diskSpec
-      projectSpecsStore.set(projectId, diskSpec)
-      return diskSpec
+      existingCustom = {
+        ...diskSpec,
+        components,
+      }
+      projectSpecsStore.set(projectId, existingCustom)
+      return existingCustom
     }
   } else {
+    existingCustom.components = components
     return existingCustom
   }
 
@@ -279,7 +291,6 @@ export function getProjectDesignSystemSpec(projectId: string): DesignSystemSpeci
     }
   }
 
-  const components = getProjectComponents(projectId)
   const motion = getProjectMotion(projectId)
 
   if (baseSpec && baseSpec.foundations && baseSpec.themes) {

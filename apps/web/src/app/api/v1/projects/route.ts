@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getAllProjectsFromDb, softDeleteProject } from '@/lib/project-store'
-import { activeJobs } from '@/lib/job-store'
+import { activeJobs, getProjectComponents } from '@/lib/job-store'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,9 +23,17 @@ export async function GET() {
     }
   }
 
-  const projects = [...storeProjects]
+  const projects = [...storeProjects].map((p) => {
+    const comps = getProjectComponents(p.id)
+    return {
+      ...p,
+      componentsCount: comps.length || p.componentsCount || 13,
+    }
+  })
+
   for (const pId of jobProjectIds) {
     if (!projects.some((p) => p.id === pId)) {
+      const comps = getProjectComponents(pId)
       projects.push({
         id: pId,
         name: `Design System (${pId})`,
@@ -36,7 +44,7 @@ export async function GET() {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         tokensCount: 99,
-        componentsCount: 29,
+        componentsCount: comps.length || 13,
       })
     }
   }

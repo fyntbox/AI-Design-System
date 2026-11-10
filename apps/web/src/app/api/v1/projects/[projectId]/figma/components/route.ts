@@ -25,7 +25,9 @@ export async function GET(
     // to eliminate discrepancies between Figma canvas and the front-end product inventory
     const prodComponents = (spec.components || []).filter(
       (c: any) =>
-        (c.lifecycle?.reactStatus === 'production-ready' || c.lifecycle?.reactStatus === 'implemented') &&
+        (c.lifecycle?.reactStatus === 'production-ready' ||
+          c.lifecycle?.reactStatus === 'implemented' ||
+          !c.lifecycle?.reactStatus) &&
         c.name !== 'Navbar' &&
         c.name !== 'Sidebar'
     )

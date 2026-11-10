@@ -8,6 +8,8 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [
+      "http://localhost:3000",
+      "http://localhost:3001",
       "https://*.vercel.app",
       "https://*"
     ],

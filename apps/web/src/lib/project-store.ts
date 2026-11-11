@@ -109,11 +109,19 @@ export async function getAllProjectsFromDb(): Promise<ProjectRecord[]> {
       orderBy: { updatedAt: 'desc' },
     })
 
-    if (dbProjects && dbProjects.length > 0) {
+    if (Array.isArray(dbProjects)) {
+      if (dbProjects.length === 0) {
+        const disk = loadProjectsFromDisk()
+        if (disk.length === 0) {
+          projectsListStore.clear()
+          return []
+        }
+      }
+
       const records: ProjectRecord[] = dbProjects.map((p) => {
         const spec = getProjectDesignSystemSpec(p.id)
-        const tokensCount = spec ? calculateTokenCount(spec) : 99
-        const componentsCount = spec?.components?.length || 29
+        const tokensCount = spec ? calculateTokenCount(spec) : (p as any).tokensCount || 0
+        const componentsCount = spec?.components?.length || (p as any).componentsCount || 0
 
         return {
           id: p.id,
@@ -130,6 +138,7 @@ export async function getAllProjectsFromDb(): Promise<ProjectRecord[]> {
       })
 
       // Sync into in-memory store
+      projectsListStore.clear()
       for (const rec of records) {
         projectsListStore.set(rec.id, rec)
       }
@@ -148,6 +157,7 @@ export async function getAllProjectsFromDb(): Promise<ProjectRecord[]> {
 export function getAllProjects(): ProjectRecord[] {
   initializeStoreFromDisk()
   const disk = loadProjectsFromDisk()
+  projectsListStore.clear()
   for (const d of disk) {
     projectsListStore.set(d.id, d)
   }
@@ -187,8 +197,8 @@ export async function getProjectFromDb(projectId: string): Promise<ProjectRecord
         status: p.status as any,
         createdAt: p.createdAt.toISOString(),
         updatedAt: p.updatedAt.toISOString(),
-        tokensCount: spec ? calculateTokenCount(spec) : 99,
-        componentsCount: spec?.components?.length || 29,
+        tokensCount: spec ? calculateTokenCount(spec) : (p as any).tokensCount || 0,
+        componentsCount: spec?.components?.length || (p as any).componentsCount || 0,
       }
       projectsListStore.set(record.id, record)
       return record
@@ -330,7 +340,7 @@ export function deleteProject(projectId: string): boolean {
 /**
  * Get dynamic dashboard statistics computed across real active design systems
  */
-export function getDashboardStats(): {
+export function getDashboardStats(projectsList?: ProjectRecord[]): {
   activeSystems: number
   canonicalTokens: number
   componentsDefined: number
@@ -338,22 +348,23 @@ export function getDashboardStats(): {
   totalTokens: number
   totalComponents: number
 } {
-  initializeStoreFromDisk()
-  const projects = getAllProjects()
+  const projects = projectsList ?? getAllProjects()
   let totalTokens = 0
   let totalComponents = 0
 
   for (const proj of projects) {
-    totalTokens += proj.tokensCount || 99
-    totalComponents += proj.componentsCount || 29
+    totalTokens += typeof proj.tokensCount === 'number' ? proj.tokensCount : 0
+    totalComponents += typeof proj.componentsCount === 'number' ? proj.componentsCount : 0
   }
 
+  const activeSystems = projects.length
+
   return {
-    activeSystems: Math.max(projects.length, 1),
-    canonicalTokens: Math.max(totalTokens, 99),
-    componentsDefined: Math.max(totalComponents, 29),
-    connectedAgents: 3,
-    totalTokens: Math.max(totalTokens, 99),
-    totalComponents: Math.max(totalComponents, 29),
+    activeSystems,
+    canonicalTokens: totalTokens,
+    componentsDefined: totalComponents,
+    connectedAgents: activeSystems > 0 ? 3 : 0,
+    totalTokens,
+    totalComponents,
   }
 }

@@ -1,60 +1,62 @@
-import { prisma } from '../packages/database/src/index'
-import fs from 'node:fs'
-import path from 'node:path'
+import { prisma } from '../packages/database/src/index';
+import fs from 'fs';
+import path from 'path';
 
-async function clearDatabase() {
-  console.log('Connecting to database to clear data...')
-  
-  // Clear in order of foreign key dependencies
-  const deletes = [
-    prisma.syncJob.deleteMany().catch(() => ({ count: 0 })),
-    prisma.mcpConnection.deleteMany().catch(() => ({ count: 0 })),
-    prisma.export.deleteMany().catch(() => ({ count: 0 })),
-    prisma.integration.deleteMany().catch(() => ({ count: 0 })),
-    prisma.generationJob.deleteMany().catch(() => ({ count: 0 })),
-    prisma.motionSpecification.deleteMany().catch(() => ({ count: 0 })),
-    prisma.componentDefinition.deleteMany().catch(() => ({ count: 0 })),
-    prisma.designToken.deleteMany().catch(() => ({ count: 0 })),
-    prisma.designSystemVersion.deleteMany().catch(() => ({ count: 0 })),
-    prisma.designSystem.deleteMany().catch(() => ({ count: 0 })),
-    prisma.project.deleteMany().catch(() => ({ count: 0 })),
-    prisma.workspaceMember.deleteMany().catch(() => ({ count: 0 })),
-    prisma.workspace.deleteMany().catch(() => ({ count: 0 })),
-    prisma.user.deleteMany().catch(() => ({ count: 0 })),
-  ]
+async function clearDb() {
+  console.log('--- Clearing Database & Local Project Storage ---');
 
-  for (const del of deletes) {
-    const res = await del
-    console.log(`Deleted records:`, res)
-  }
-
-  // Clear local file stores in .data and apps/web/.data
-  const dataDirs = [
-    path.resolve(process.cwd(), '.data'),
-    path.resolve(process.cwd(), 'apps/web/.data'),
-  ]
-
-  for (const dir of dataDirs) {
-    if (fs.existsSync(dir)) {
-      try {
-        fs.rmSync(dir, { recursive: true, force: true })
-        fs.mkdirSync(dir, { recursive: true })
-        fs.writeFileSync(path.join(dir, 'projects.json'), '[]', 'utf8')
-        console.log(`Cleared local disk cache in ${dir}`)
-      } catch (err) {
-        console.warn(`Could not clear ${dir}:`, err)
-      }
+  // 1. Clear Prisma Database
+  try {
+    const projectCount = await prisma.project.count();
+    console.log(`Current DB projects count: ${projectCount}`);
+    if (projectCount > 0) {
+      // Delete child records first if foreign keys exist
+      try { await (prisma as any).designSystemVersion?.deleteMany({}); } catch {}
+      try { await (prisma as any).componentDefinition?.deleteMany({}); } catch {}
+      try { await (prisma as any).designToken?.deleteMany({}); } catch {}
+      try { await (prisma as any).designSystem?.deleteMany({}); } catch {}
+      try { await (prisma as any).generationJob?.deleteMany({}); } catch {}
+      const res = await prisma.project.deleteMany({});
+      console.log(`Deleted ${res.count} project(s) from Prisma database.`);
+    } else {
+      console.log('Prisma database is already empty.');
     }
+  } catch (err: any) {
+    console.warn('Prisma DB clear notice:', err.message);
+  } finally {
+    try {
+      await prisma.$disconnect();
+    } catch {}
   }
 
-  console.log('Database and disk caches cleared successfully and made completely fresh.')
+  // 2. Clear Local .data storage files
+  const root = path.resolve(__dirname, '..');
+  const rootProjectsJson = path.resolve(root, '.data/projects.json');
+  const webProjectsJson = path.resolve(root, 'apps/web/.data/projects.json');
+
+  if (fs.existsSync(rootProjectsJson)) {
+    fs.writeFileSync(rootProjectsJson, '[]\n', 'utf8');
+    console.log('Cleared .data/projects.json');
+  }
+
+  if (fs.existsSync(webProjectsJson)) {
+    fs.writeFileSync(webProjectsJson, '[]\n', 'utf8');
+    console.log('Cleared apps/web/.data/projects.json');
+  }
+
+  // Clear specs directory in .data if desired or keep folder
+  const specsDir = path.resolve(root, '.data/specs');
+  if (fs.existsSync(specsDir)) {
+    const files = fs.readdirSync(specsDir);
+    for (const f of files) {
+      try {
+        fs.unlinkSync(path.join(specsDir, f));
+      } catch {}
+    }
+    console.log(`Cleared ${files.length} spec file(s) from .data/specs/`);
+  }
+
+  console.log('--- Finished Clearing Database & Local Storage ---');
 }
 
-clearDatabase()
-  .catch((err) => {
-    console.error('Failed to clear database:', err)
-    process.exit(1)
-  })
-  .finally(async () => {
-    await prisma.$disconnect()
-  })
+clearDb().catch(console.error);

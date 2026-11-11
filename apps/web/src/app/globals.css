@@ -247,6 +247,24 @@ h1, h2, h3, h4, h5, h6, button, nav {
   stroke: #ffffff !important;
 }
 
+/* Primary Action Buttons - Dynamic contrast: Dark bg / White text in Light Mode, White bg / Black text in Dark Mode */
+.btn-primary-action {
+  background-color: var(--action-primary) !important;
+  color: var(--action-primary-foreground) !important;
+}
+
+.btn-primary-action,
+.btn-primary-action *,
+.btn-primary-action span,
+.btn-primary-action svg {
+  color: var(--action-primary-foreground) !important;
+  stroke: var(--action-primary-foreground) !important;
+}
+
+.btn-primary-action:hover {
+  background-color: var(--action-primary-hover) !important;
+}
+
 /* Interactive controls must have a minimum border-radius of 6px */
 button,
 input,

@@ -1,0 +1,94 @@
+{
+  "component": "Checkbox",
+  "version": "1.0.0",
+  "description": "Binary selection control paired with accessible connected label, supporting default (unchecked) and checked states with high-contrast borders.",
+  "anatomy": [
+    "root",
+    "box",
+    "indicator",
+    "label"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["default", "checked"],
+      "default": "default",
+      "description": "Selection state of the checkbox"
+    },
+    "label": {
+      "type": "string",
+      "optional": true,
+      "default": "Option",
+      "description": "Accessible label text paired with the control"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction and applies muted opacity"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "Unchecked idle rest state"
+    },
+    "checked": {
+      "css": "&[data-state='checked'], &.checked",
+      "description": "Active checked state with visible checkmark vector"
+    },
+    "focusVisible": {
+      "css": "&:focus-visible",
+      "description": "Accessible focus ring indicator"
+    },
+    "disabled": {
+      "css": "&:disabled, &[aria-disabled='true']",
+      "description": "Disabled inert state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "12px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "minHeight": "20px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "boxSize": "20px",
+    "borderRadius": "var(--radius-sm, 4px)",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "variants": {
+      "default": {
+        "backgroundColor": "transparent",
+        "borderColor": "var(--border-strong, #49454f)",
+        "color": "var(--text-primary, #1d1b20)"
+      },
+      "checked": {
+        "backgroundColor": "var(--action-primary, #6750a4)",
+        "borderColor": "var(--action-primary, #6750a4)",
+        "color": "var(--action-primary-foreground, #ffffff)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Label wraps gracefully to multiline with checkbox aligned to top or center.",
+    "noLabel": "Requires aria-label on checkbox input when label slot is omitted.",
+    "minWidth": "Touch envelope maintains minimum 44px hit boundary."
+  },
+  "a11y": {
+    "role": "checkbox",
+    "keyboard": ["Space toggles checked state"],
+    "aria": [
+      "aria-checked='true' when checked",
+      "aria-disabled='true' when disabled",
+      "connected label htmlFor or aria-labelledby"
+    ]
+  }
+}

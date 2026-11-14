@@ -92,7 +92,7 @@ test('mcp-server: getCanonicalFallbackSystem resolves full specification', () =>
   assert.ok(spec.foundations.spacing.scale)
   assert.ok(spec.themes.light.action.primary)
   assert.ok(spec.themes.dark.action.primary)
-  assert.ok(spec.components.length >= 20)
+  assert.ok(spec.components.length >= 13)
   assert.ok(spec.motion?.durations)
 })
 

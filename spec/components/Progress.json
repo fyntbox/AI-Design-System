@@ -1,0 +1,77 @@
+{
+  "component": "Progress",
+  "version": "1.0.0",
+  "description": "Progress indicator communicating activity completion, supporting linear bar and circular ring variants.",
+  "anatomy": [
+    "root",
+    "track",
+    "indicator"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["linear", "circular"],
+      "default": "linear",
+      "description": "Visual presentation format of the progress control"
+    },
+    "value": {
+      "type": "number",
+      "default": 65,
+      "optional": true,
+      "description": "Current progress value between 0 and max"
+    },
+    "max": {
+      "type": "number",
+      "default": 100,
+      "optional": true,
+      "description": "Maximum value representing 100% completion"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "Rest active progress state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "0px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "minHeight": "8px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "linearHeight": "8px",
+    "minWidth": "240px",
+    "borderRadius": "9999px",
+    "variants": {
+      "linear": {
+        "trackBackground": "var(--surface-secondary, #e5e7eb)",
+        "indicatorColor": "var(--action-primary, #6750a4)"
+      },
+      "circular": {
+        "trackStroke": "var(--border-default, #e5e7eb)",
+        "indicatorStroke": "var(--action-primary, #6750a4)"
+      }
+    }
+  },
+  "edgeCases": {
+    "indeterminate": "Animated pulse or rotating arc when value is unspecified.",
+    "zeroOrHundred": "Boundary values clamp strictly between 0% and 100%."
+  },
+  "a11y": {
+    "role": "progressbar",
+    "keyboard": [],
+    "aria": [
+      "aria-valuenow reflects current percentage",
+      "aria-valuemin='0'",
+      "aria-valuemax='100'"
+    ]
+  }
+}

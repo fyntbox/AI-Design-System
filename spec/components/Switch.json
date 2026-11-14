@@ -1,0 +1,95 @@
+{
+  "component": "Switch",
+  "version": "1.0.0",
+  "description": "Interactive toggle switch allowing users to turn a single preference on or off, paired with connected label and high-contrast thumb indicator.",
+  "anatomy": [
+    "root",
+    "track",
+    "thumb",
+    "label"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["disabled", "enabled"],
+      "default": "disabled",
+      "description": "Binary switch state (enabled/checked vs disabled/unchecked)"
+    },
+    "label": {
+      "type": "string",
+      "optional": true,
+      "description": "Descriptive text accompanying the switch control"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction and applies muted opacity"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "Off rest idle state"
+    },
+    "checked": {
+      "css": "&[aria-checked='true']",
+      "description": "On active state with right-aligned white thumb"
+    },
+    "focusVisible": {
+      "css": "&:focus-visible",
+      "description": "Accessible focus ring indicator"
+    },
+    "disabled": {
+      "css": "&:disabled, &[aria-disabled='true']",
+      "description": "Inert disabled state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "12px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "minHeight": "24px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "trackWidth": "44px",
+    "trackHeight": "24px",
+    "thumbSize": "16px",
+    "borderRadius": "9999px",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "variants": {
+      "disabled": {
+        "trackBackground": "var(--border-strong, #79747e)",
+        "thumbBackground": "var(--surface-primary, #ffffff)",
+        "color": "var(--text-primary, #1d1b20)"
+      },
+      "enabled": {
+        "trackBackground": "var(--action-primary, #6750a4)",
+        "thumbBackground": "#ffffff",
+        "color": "var(--text-primary, #1d1b20)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Label text wraps cleanly without shifting track height.",
+    "noLabel": "Requires explicit aria-label when visual label text is omitted.",
+    "minWidth": "Touch envelope strictly preserves minimum 44px hit boundary."
+  },
+  "a11y": {
+    "role": "switch",
+    "keyboard": ["Space toggles switch", "Enter toggles switch"],
+    "aria": [
+      "aria-checked='true' when active",
+      "aria-disabled='true' when disabled",
+      "connected label via htmlFor or aria-labelledby"
+    ]
+  }
+}

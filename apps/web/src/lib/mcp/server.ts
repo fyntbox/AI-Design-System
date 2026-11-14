@@ -58,7 +58,25 @@ import {
   ProposeTokenUpdateInputSchema,
   ProposeComponentUpdateInputSchema,
   CreateDesignSystemChangeInputSchema,
+  GetDocumentationInputSchema,
+  GetComponentDimensionsInputSchema,
+  GetComponentSpacingInputSchema,
+  GetComponentUsageInputSchema,
 } from '@ds-os/mcp-contracts'
+import {
+  generateMasterDocs,
+  generateDeveloperDocs,
+  generateAgentDocs,
+  generateOverviewSection,
+  generateFoundationsSection,
+  generateThemesSection,
+  generateLayoutSection,
+  generateComponentSpecificationsSection,
+  generateInteractionGuidelinesSection,
+  generateMotionGuidelinesSection,
+  generateUsageGuidelinesSection,
+  generateFigmaIntegrationSection,
+} from '@dso/documentation-engine'
 import { getProjectDesignSystemSpec } from '@/lib/job-store'
 
 // Global proposals store for write tools
@@ -366,7 +384,8 @@ export function createMcpServer() {
 
         // 12. Code Compliance Audit
         case 'audit_code_compliance':
-        case 'validate_design_usage': {
+        case 'validate_design_usage':
+        case 'validate_design_system_compliance': {
           const codeSnippet = (args as any).codeSnippet || ''
           const hardcodedHex = Array.from(new Set(codeSnippet.match(/#[0-9A-Fa-f]{3,8}/g) || []))
           const arbitraryPx = Array.from(new Set(codeSnippet.match(/\[\d+px\]/g) || []))
@@ -519,6 +538,160 @@ export function createMcpServer() {
           return {
             content: [{ type: 'text', text: JSON.stringify(info, null, 2) }],
           }
+        }
+
+        // 17. Living Documentation Suites
+        case 'get_documentation': {
+          const { projectId, section, format } = GetDocumentationInputSchema.parse(args)
+          const spec = getProjectDesignSystemSpec(projectId)
+          const targetSection = (section || 'all').toLowerCase()
+
+          if (targetSection === 'all') {
+            const masterDocs = generateMasterDocs(spec as any)
+            return { content: [{ type: 'text', text: masterDocs }] }
+          }
+          if (targetSection === 'developer' || targetSection === 'developer-guide') {
+            const devDocs = generateDeveloperDocs(spec as any)
+            return { content: [{ type: 'text', text: devDocs }] }
+          }
+          if (targetSection === 'agent' || targetSection === 'ai-agent-guide' || targetSection === 'agents') {
+            const agentDocs = generateAgentDocs(spec as any)
+            return { content: [{ type: 'text', text: agentDocs }] }
+          }
+
+          let sectionDoc: any = null
+          switch (targetSection) {
+            case 'overview':
+              sectionDoc = generateOverviewSection(spec as any)
+              break
+            case 'color':
+            case 'colors':
+            case 'foundations':
+            case 'typography':
+              sectionDoc = generateFoundationsSection(spec as any)
+              break
+            case 'theme':
+            case 'themes':
+              sectionDoc = generateThemesSection(spec as any)
+              break
+            case 'spacing':
+            case 'layout':
+              sectionDoc = generateLayoutSection(spec as any)
+              break
+            case 'components':
+            case 'anatomy':
+              sectionDoc = generateComponentSpecificationsSection(spec as any)
+              break
+            case 'interactions':
+            case 'interaction':
+              sectionDoc = generateInteractionGuidelinesSection(spec as any)
+              break
+            case 'motion':
+              sectionDoc = generateMotionGuidelinesSection(spec as any)
+              break
+            case 'usage':
+              sectionDoc = generateUsageGuidelinesSection(spec as any)
+              break
+            case 'figma':
+              sectionDoc = generateFigmaIntegrationSection(spec as any)
+              break
+            default:
+              sectionDoc = generateOverviewSection(spec as any)
+          }
+
+          if (format === 'json') {
+            return { content: [{ type: 'text', text: JSON.stringify(sectionDoc, null, 2) }] }
+          }
+          return { content: [{ type: 'text', text: sectionDoc.markdownContent || sectionDoc.title }] }
+        }
+
+        // 18. Component Dimensions & 4-Way Padding
+        case 'get_component_dimensions': {
+          const { projectId, componentName, size } = GetComponentDimensionsInputSchema.parse(args)
+          const spec = getProjectDesignSystemSpec(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system. Available components: ${spec.components?.map(c => c.name).join(', ')}`)
+          }
+
+          const targetSize = (size || 'md') as 'sm' | 'md' | 'lg'
+          const dim = comp.dimensions?.[targetSize] || comp.dimensions?.md || {
+            height: 40,
+            padding: { top: 8, right: 16, bottom: 8, left: 16 },
+            minWidth: 80,
+            borderRadius: 6,
+          }
+
+          const dimensionsPayload = {
+            componentName: comp.name,
+            size: targetSize,
+            height: dim.height,
+            minWidth: dim.minWidth,
+            padding: dim.padding,
+            minimumTargetSize: (comp as any).minimumTargetSize || 44,
+            borderRadius: dim.borderRadius || 6,
+            borderWidth: 1,
+            unit: 'px',
+            touchTargetCompliant: ((comp as any).minimumTargetSize || 44) >= 44,
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(dimensionsPayload, null, 2) }] }
+        }
+
+        // 19. Component Spacing & Separation
+        case 'get_component_spacing': {
+          const { projectId, componentName } = GetComponentSpacingInputSchema.parse(args)
+          const spec = getProjectDesignSystemSpec(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system.`)
+          }
+
+          const mdDim = comp.dimensions?.md || { padding: { top: 8, right: 16, bottom: 8, left: 16 } }
+          const spacingPayload = {
+            componentName: comp.name,
+            iconGap: (comp as any).iconGap || 8,
+            iconSize: (comp as any).iconSize || 16,
+            horizontalPadding: mdDim.padding?.left || 16,
+            verticalPadding: mdDim.padding?.top || 8,
+            containerMargin: 0,
+            baseScaleMultiple: '4px',
+            spatialRules: [
+              `Icon-to-text spacing is strictly bound to ${(comp as any).iconGap || 8}px.`,
+              `Horizontal padding is ${mdDim.padding?.left || 16}px; vertical padding is ${mdDim.padding?.top || 8}px.`,
+              `All bounding box dimensions conform to the 4px baseline grid.`,
+            ],
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(spacingPayload, null, 2) }] }
+        }
+
+        // 20. Component Usage Guidelines (Do's & Don'ts)
+        case 'get_component_usage': {
+          const { projectId, componentName } = GetComponentUsageInputSchema.parse(args)
+          const spec = getProjectDesignSystemSpec(projectId)
+          const comp = spec.components?.find((c) => c.name.toLowerCase() === componentName.toLowerCase())
+          if (!comp) {
+            throw new Error(`Component "${componentName}" not found in design system.`)
+          }
+
+          const usagePayload = {
+            componentName: comp.name,
+            category: comp.category,
+            description: comp.description || `${comp.name} UI component.`,
+            do: [
+              `Use ${comp.name} with semantic variant tokens only.`,
+              `Ensure interactive hit target satisfies minimum 44px boundary.`,
+              `Preserve 4-directional padding geometry without overriding inline styles.`,
+            ],
+            dont: [
+              `Do not introduce arbitrary non-scale padding or custom pixel heights.`,
+              `Do not use raw hex colors or break semantic theme bindings.`,
+              `Do not shrink touch target below 44px on mobile viewports.`,
+            ],
+          }
+
+          return { content: [{ type: 'text', text: JSON.stringify(usagePayload, null, 2) }] }
         }
 
         default:

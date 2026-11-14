@@ -1,0 +1,103 @@
+{
+  "component": "SegmentedControl",
+  "version": "1.0.0",
+  "description": "Unified segmented control presenting 3 mutually exclusive options across text label, icon-only, and combined icon-and-label variants in a pill container.",
+  "anatomy": [
+    "root",
+    "segment",
+    "icon",
+    "label"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["both", "label", "icons"],
+      "default": "both",
+      "description": "Visual style of segment items (both icon and text, text only, or icons only)"
+    },
+    "value": {
+      "type": "string",
+      "optional": true,
+      "description": "Selected option value"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "Unselected rest state"
+    },
+    "selected": {
+      "css": "&[aria-selected='true'], &.active",
+      "description": "Selected segment state with elevated accent styling"
+    },
+    "hover": {
+      "css": "&:hover:not(:disabled)",
+      "description": "Hover interaction highlight"
+    },
+    "focusVisible": {
+      "css": "&:focus-visible",
+      "description": "Accessible focus ring indicator"
+    },
+    "disabled": {
+      "css": "&:disabled, &[aria-disabled='true']",
+      "description": "Disabled inert state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "0px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "minHeight": "40px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "9999px",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "itemPadding": {
+      "top": "8px",
+      "right": "20px",
+      "bottom": "8px",
+      "left": "20px"
+    },
+    "variants": {
+      "both": {
+        "backgroundColor": "var(--surface-secondary, #f7f2fa)",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "activeBackground": "var(--action-primary-subtle, #e8def8)",
+        "activeColor": "var(--action-primary, #6750a4)"
+      },
+      "label": {
+        "backgroundColor": "var(--surface-secondary, #f7f2fa)",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "activeBackground": "var(--action-primary-subtle, #e8def8)",
+        "activeColor": "var(--action-primary, #6750a4)"
+      },
+      "icons": {
+        "backgroundColor": "var(--surface-secondary, #f7f2fa)",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "activeBackground": "var(--action-primary-subtle, #e8def8)",
+        "activeColor": "var(--action-primary, #6750a4)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Segments shrink proportionally or label truncates with ellipsis.",
+    "keyboardWrap": "Arrow navigation loops from last segment back to first."
+  },
+  "a11y": {
+    "role": "tablist",
+    "keyboard": ["ArrowRight and ArrowDown select next segment", "ArrowLeft and ArrowUp select previous segment"],
+    "aria": [
+      "role='tablist' on container",
+      "role='tab' on each segment",
+      "aria-selected='true' on the active segment"
+    ]
+  }
+}

@@ -976,7 +976,8 @@ ${spec.metadata?.targetAudience || 'Modern web application users.'}
         }
 
         case 'audit_code_compliance':
-        case 'validate_design_usage': {
+        case 'validate_design_usage':
+        case 'validate_design_system_compliance': {
           const { projectId, codeSnippet } = ValidateDesignUsageInputSchema.parse(args)
           const spec = await resolveProjectDesignSystem(projectId)
 

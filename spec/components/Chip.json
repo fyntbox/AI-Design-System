@@ -1,0 +1,102 @@
+{
+  "component": "Chip",
+  "version": "1.0.0",
+  "description": "Compact interactive elements representing input, attribute, or action, supporting assist, filter, input, and suggestion variants.",
+  "anatomy": [
+    "root",
+    "icon",
+    "label",
+    "dismissButton"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": ["assist", "filter", "input", "suggestion"],
+      "default": "assist",
+      "description": "Functional variant determining visual styling and affordances"
+    },
+    "label": {
+      "type": "string",
+      "optional": true,
+      "description": "Text displayed inside the chip"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables interaction and applies muted opacity"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "Rest idle state"
+    },
+    "hover": {
+      "css": "&:hover:not(:disabled)",
+      "description": "Cursor hover highlight"
+    },
+    "focusVisible": {
+      "css": "&:focus-visible",
+      "description": "Accessible focus ring indicator"
+    },
+    "disabled": {
+      "css": "&:disabled, &[aria-disabled='true']",
+      "description": "Inert disabled state"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "6px",
+      "right": "12px",
+      "bottom": "6px",
+      "left": "12px"
+    },
+    "minHeight": "32px",
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "fontFamily": "var(--font-sans, Inter)",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "variants": {
+      "assist": {
+        "backgroundColor": "transparent",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "color": "var(--text-primary, #1d1b20)"
+      },
+      "filter": {
+        "backgroundColor": "var(--action-primary-subtle, #e8def8)",
+        "borderColor": "var(--action-primary-subtle, #e8def8)",
+        "color": "var(--action-primary, #6750a4)"
+      },
+      "input": {
+        "backgroundColor": "transparent",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "color": "var(--text-primary, #1d1b20)"
+      },
+      "suggestion": {
+        "backgroundColor": "transparent",
+        "borderColor": "var(--border-default, #cac4d0)",
+        "color": "var(--text-primary, #1d1b20)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Text truncates with ellipsis if width constraint is exceeded.",
+    "noLabel": "Requires explicit aria-label when visual label text is omitted.",
+    "minWidth": "Touch envelope preserves 44px minimum hit boundary."
+  },
+  "a11y": {
+    "role": "button",
+    "keyboard": ["Enter activates chip", "Space activates chip", "Delete or Backspace dismisses input chip"],
+    "aria": [
+      "aria-pressed='true' for active filter chips",
+      "aria-label on dismiss button inside input chip"
+    ]
+  }
+}

@@ -10,15 +10,11 @@
   "networkAccess": {
     "allowedDomains": [
       "http://localhost:3000",
-      "http://localhost:3001",
-      "https://*.vercel.app",
-      "https://*"
+      "http://localhost:3001"
     ],
     "devAllowedDomains": [
       "http://localhost:3000",
-      "http://localhost:3001",
-      "https://*.vercel.app",
-      "https://*"
+      "http://localhost:3001"
     ],
     "reasoning": "Synchronize design tokens and components with ADS live and local servers"
   }

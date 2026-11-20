@@ -9,6 +9,7 @@ export interface FigmaPaint {
 }
 
 export interface FigmaStroke {
+  type?: 'SOLID' | string
   color: FigmaColorValue
   weight: number
   opacity?: number
@@ -61,17 +62,39 @@ export interface FigmaComponentSetSpec {
 const SIX_CORE_NAMES = [
   'Button',
   'IconButton',
+  'ButtonGroup',
+  'Link',
   'Input',
   'SearchInput',
   'Textarea',
+  'Badge',
   'Alert',
-  'SegmentedControl',
+  'Spinner',
   'Card',
+  'Tooltip',
+  'Separator',
+  'Avatar',
+  'ChartContainer',
+  'Tabs',
+  'Breadcrumb',
+  'Sidebar',
+  'Navbar',
+  'DropdownMenu',
+  'CommandPalette',
+  'ScrollArea',
+  'CodeBlock',
+  'CommandShortcut',
+  'CopyButton',
+  'TagInput',
+  'Select',
+  'NumberInput',
+  'Skeleton',
   'Checkbox',
   'Switch',
   'RadioGroup',
   'Chip',
   'Progress',
+  'SegmentedControl',
 ]
 
 /**
@@ -97,8 +120,7 @@ export function generateComponentFrames(
       ? spec.components
       : CANONICAL_COMPONENTS
 
-  // Strictly filter for the 6 canonical components matching front-end product inventory
-  const componentList = rawList.filter((comp) => SIX_CORE_NAMES.includes(comp.name))
+  const componentList = rawList
 
   const primaryHex = spec.themes?.light?.action?.primary || '#121212'
   const primaryFgHex = spec.themes?.light?.action?.primaryForeground || '#ffffff'
@@ -628,10 +650,60 @@ export function generateComponentFrames(
             createIconText('Bar', 'linear-progress', 240, primaryHex, primaryFont, 700, 'progress-linear'),
           ]
         }
+      } else if (compNameLower === 'sidebar') {
+        px = 16
+        py = 16
+        fixedWidth = 260
+        fixedHeight = 600
+        layoutMode = 'VERTICAL'
+        alignPrimary = 'MIN'
+        alignCounter = 'MIN'
+        itemSpacing = 16
+        fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]
+        strokes = [{ color: hexToFigmaColor(borderHex), weight: 1 }]
+        children = [
+          createText('Header', 'Navigation', 14, textPrimaryHex, primaryFont, 600),
+          createText('NavItems', 'Dashboard\nProjects\nSettings', 13, textMutedHex, primaryFont, 400),
+        ]
+      } else if (compNameLower === 'commandpalette') {
+        px = 16
+        py = 16
+        fixedWidth = 560
+        fixedHeight = 360
+        layoutMode = 'VERTICAL'
+        alignPrimary = 'MIN'
+        alignCounter = 'MIN'
+        itemSpacing = 12
+        cornerRadius = 8
+        fills = [{ type: 'SOLID', color: hexToFigmaColor('#ffffff'), opacity: 1 }]
+        strokes = [{ color: hexToFigmaColor(borderHex), weight: 1 }]
+        children = [
+          createText('InputArea', 'Type a command or search...', 14, textPrimaryHex, primaryFont, 400),
+          createText('Results', 'Suggestions...', 13, textMutedHex, primaryFont, 400),
+        ]
+      } else if (compNameLower === 'chartcontainer') {
+        px = 16
+        py = 16
+        fixedWidth = 480
+        fixedHeight = 280
+        layoutMode = 'VERTICAL'
+        alignPrimary = 'MIN'
+        alignCounter = 'MIN'
+        itemSpacing = 12
+        fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]
+        strokes = [{ color: hexToFigmaColor(borderHex), weight: 1 }]
+        children = [
+          createText('Title', 'Chart Container', 14, textPrimaryHex, primaryFont, 600),
+          createText('Bars', '📊 [Chart Data Bars]', 13, primaryHex, primaryFont, 400),
+        ]
+      } else {
+        children = [createText('Label', comp.name, fontSize, textPrimaryHex, primaryFont, 500)]
+        fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]
+        strokes = [{ type: 'SOLID', color: hexToFigmaColor(borderHex), weight: 1 }]
       }
 
       const frameNode: FigmaFrameNodeSpec = {
-        name: `Variant=${variant}, State=Default`,
+        name: `Variant=${variant}, Size=md, State=Default`,
         type: 'COMPONENT',
         layoutMode,
         primaryAxisSizingMode: fixedWidth && layoutMode === 'HORIZONTAL' ? 'FIXED' : 'AUTO',
@@ -650,6 +722,7 @@ export function generateComponentFrames(
         children,
         variantProperties: {
           Variant: variant,
+          Size: 'md',
           State: 'Default',
         },
         width: fixedWidth,

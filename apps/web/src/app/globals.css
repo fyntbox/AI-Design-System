@@ -79,12 +79,16 @@
   --action-primary: var(--accent);
   --action-primary-hover: var(--accent-hover);
   --action-primary-foreground: var(--text-inverse);
+  --button-primary-bg: var(--accent);
+  --button-primary-text: var(--text-inverse);
   --surface-primary: var(--bg-primary);
   --surface-secondary: var(--bg-secondary);
   --surface-tertiary: var(--bg-tertiary);
 }
 
-/* Backward compatibility for legacy .dark class */
+/* Backward compatibility for legacy .dark class and [data-theme="dark"] */
+:root[data-theme="dark"],
+[data-theme="dark"],
 .dark {
   --accent: #F9F9F9;
   --bg-primary: #09090B;
@@ -116,6 +120,8 @@
   --action-primary: var(--accent);
   --action-primary-hover: var(--accent-hover);
   --action-primary-foreground: var(--text-inverse);
+  --button-primary-bg: var(--accent);
+  --button-primary-text: var(--text-inverse);
   --surface-primary: var(--bg-primary);
   --surface-secondary: var(--bg-secondary);
   --surface-tertiary: var(--bg-tertiary);
@@ -152,6 +158,8 @@
   --action-primary: var(--accent);
   --action-primary-hover: var(--accent-hover);
   --action-primary-foreground: var(--text-inverse);
+  --button-primary-bg: var(--accent);
+  --button-primary-text: var(--text-inverse);
   --surface-primary: var(--bg-primary);
   --surface-secondary: var(--bg-secondary);
   --surface-tertiary: var(--bg-tertiary);
@@ -249,6 +257,10 @@ h1, h2, h3, h4, h5, h6, button, nav {
 
 /* Primary Action Buttons - Dynamic contrast: Dark bg / White text in Light Mode, White bg / Black text in Dark Mode */
 .btn-primary-action {
+  width: auto !important;
+  max-width: fit-content !important;
+  display: inline-flex !important;
+  align-items: center !important;
   background-color: var(--action-primary) !important;
   color: var(--action-primary-foreground) !important;
 }

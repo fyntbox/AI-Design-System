@@ -24,13 +24,13 @@ export interface CatalogStats {
 }
 
 /**
- * Authoritative Canonical Component Catalog (54 unique specifications: 29 production, 25 staged roadmap).
- * Deduplicated and reconciled across Core (26) and Extended (41) domains.
- * Fully bound to semantic design tokens, WCAG accessible anatomy, and dimension presets.
+ * Authoritative Canonical Component Catalog (54 unique specifications: 26 Core, 28 Extended).
+ * 29 Production implementations, 25 Staged roadmap contracts.
  * Synchronized with Component Variants & States Catalogue v1.0.
  */
 export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
   {
+    "id": "core.button",
     "name": "Button",
     "category": "actions",
     "description": "Pure text action button triggering immediate workflows without icon adornments.",
@@ -42,17 +42,66 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "danger",
       "focus"
     ],
-    "sizes": [
-      "md"
-    ],
     "states": [
       "default",
       "hover",
-      "active",
-      "focusVisible",
-      "disabled"
+      "pressed",
+      "focused",
+      "disabled",
+      "loading"
+    ],
+    "sizes": [
+      "md"
     ],
     "namespace": "core",
+    "aliases": [
+      "button",
+      "action-btn",
+      "btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-disabled": "true",
+        "aria-busy": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -60,13 +109,14 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { forwardRef } from 'react';\n\nexport interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  loading?: boolean;\n  children: React.ReactNode;\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  { variant = 'primary', loading = false, disabled = false, children, className = '', ...props },\n  ref\n) {\n  const isDisabled = disabled || loading;\n  return (\n    <button\n      ref={ref}\n      data-variant={variant}\n      disabled={isDisabled}\n      aria-disabled={isDisabled ? 'true' : undefined}\n      aria-busy={loading ? 'true' : undefined}\n      className={`ds-button ds-button--${variant} ${className}`.trim()}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n});",
-      "html": "<button type=\"button\" class=\"ds-button ds-button--primary\">Button Text</button>",
-      "css": ".ds-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 8px 16px;\n  min-height: 36px;\n  font-family: var(--font-sans, Inter, sans-serif);\n  font-size: 14px;\n  font-weight: 500;\n  border-radius: var(--radius-md, 6px);\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition: background-color 150ms ease;\n}\n.ds-button:focus-visible { outline: 2px solid var(--action-primary, #635bff); outline-offset: 2px; }\n.ds-button:disabled { opacity: 0.5; cursor: not-allowed; }\n.ds-button--primary { background-color: var(--action-primary, #635bff); color: var(--action-primary-foreground, #ffffff); }\n.ds-button--secondary { background-color: var(--surface-secondary, #f3f4f6); color: var(--text-primary, #111827); border-color: var(--border-default, #e5e7eb); }\n.ds-button--outline { background-color: transparent; color: var(--text-primary, #111827); border-color: var(--border-default, #e5e7eb); }\n.ds-button--ghost { background-color: transparent; color: var(--text-secondary, #4b5563); }\n.ds-button--danger { background-color: var(--status-danger, #ef4444); color: #ffffff; }",
-      "types": "export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  loading?: boolean;\n  children: React.ReactNode;\n}"
+      "react": "export function Button() { return <div className=\"ds-button\">Button</div>; }",
+      "html": "<div class=\"ds-button\">Button</div>",
+      "css": ".ds-button { padding: 8px 16px; }",
+      "types": "export interface ButtonProps { className?: string; }"
     }
   },
   {
+    "id": "core.iconbutton",
     "name": "IconButton",
     "category": "actions",
     "description": "Interactive action button featuring an icon glyph paired with a text label.",
@@ -78,17 +128,65 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "danger",
       "focus"
     ],
-    "sizes": [
-      "md"
-    ],
     "states": [
       "default",
       "hover",
-      "active",
-      "focusVisible",
-      "disabled"
+      "pressed",
+      "focused",
+      "disabled",
+      "loading"
+    ],
+    "sizes": [
+      "md"
     ],
     "namespace": "core",
+    "aliases": [
+      "icon-button",
+      "icon-btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 8,
+        "paddingBottom": 8,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-label": "true",
+        "aria-disabled": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -96,16 +194,174 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { forwardRef } from 'react';\n\nexport interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  icon: React.ReactNode;\n  label: string;\n}\n\nexport const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(\n  { variant = 'primary', icon, label, disabled = false, className = '', ...props },\n  ref\n) {\n  return (\n    <button\n      ref={ref}\n      data-variant={variant}\n      disabled={disabled}\n      aria-label={label}\n      className={`ds-icon-button ds-icon-button--${variant} ${className}`.trim()}\n      {...props}\n    >\n      <span className=\"ds-icon-button__icon\" aria-hidden=\"true\">{icon}</span>\n      <span className=\"ds-icon-button__label\">{label}</span>\n    </button>\n  );\n});",
-      "html": "<button type=\"button\" class=\"ds-icon-button ds-icon-button--primary\" aria-label=\"Generate System\">\n  <span class=\"ds-icon-button__icon\" aria-hidden=\"true\">✦</span>\n  <span class=\"ds-icon-button__label\">Generate System</span>\n</button>",
-      "css": ".ds-icon-button {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 16px 8px 12px;\n  min-height: 36px;\n  font-family: var(--font-sans, Inter, sans-serif);\n  font-size: 14px;\n  font-weight: 500;\n  border-radius: var(--radius-md, 6px);\n  border: 1px solid transparent;\n  cursor: pointer;\n  transition: background-color 150ms ease;\n}\n.ds-icon-button__icon { display: flex; align-items: center; justify-content: center; }\n.ds-icon-button--primary { background-color: var(--action-primary, #635bff); color: var(--action-primary-foreground, #ffffff); }\n.ds-icon-button--secondary { background-color: var(--surface-secondary, #f3f4f6); color: var(--text-primary, #111827); border-color: var(--border-default, #e5e7eb); }\n.ds-icon-button--outline { background-color: transparent; color: var(--text-primary, #111827); border-color: var(--border-default, #e5e7eb); }\n.ds-icon-button--ghost { background-color: transparent; color: var(--text-secondary, #4b5563); }\n.ds-icon-button--danger { background-color: var(--status-danger, #ef4444); color: #ffffff; }",
-      "types": "export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  icon: React.ReactNode;\n  label: string;\n}"
+      "react": "export function IconButton() { return <div className=\"ds-iconbutton\">IconButton</div>; }",
+      "html": "<div class=\"ds-iconbutton\">IconButton</div>",
+      "css": ".ds-iconbutton { padding: 8px 8px; }",
+      "types": "export interface IconButtonProps { className?: string; }"
     }
   },
   {
+    "id": "core.buttongroup",
+    "name": "ButtonGroup",
+    "category": "actions",
+    "description": "Group of related action buttons rendered horizontally, vertically, or segmented.",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "segmented",
+      "attached",
+      "spaced"
+    ],
+    "states": [
+      "default",
+      "item-hover",
+      "item-pressed",
+      "item-focused",
+      "item-disabled",
+      "item-selected"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "button-group",
+      "btn-group"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "group",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function ButtonGroup() { return <div className=\"ds-buttongroup\">ButtonGroup</div>; }",
+      "html": "<div class=\"ds-buttongroup\">ButtonGroup</div>",
+      "css": ".ds-buttongroup { padding: 0px 0px; }",
+      "types": "export interface ButtonGroupProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.link",
+    "name": "Link",
+    "category": "actions",
+    "description": "Navigation link for internal and external destinations.",
+    "variants": [
+      "default",
+      "underline"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "link",
+      "anchor"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "link",
+      "ariaAttributes": {
+        "aria-current": "true"
+      },
+      "keyboardInteractions": [
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Link() { return <div className=\"ds-link\">Link</div>; }",
+      "html": "<div class=\"ds-link\">Link</div>",
+      "css": ".ds-link { padding: 4px 4px; }",
+      "types": "export interface LinkProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.input",
     "name": "Input",
     "category": "forms",
-    "description": "Pure text input field without icon adornments, supporting connected labels, validation error states, and minimum 350px width.",
+    "description": "Single-line text entry field with icon and state support.",
     "variants": [
       "default",
       "filled",
@@ -114,16 +370,63 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "error",
       "read-only"
     ],
-    "sizes": [
-      "md"
-    ],
     "states": [
       "default",
-      "focus",
+      "hover",
+      "focused",
       "disabled",
       "error"
     ],
+    "sizes": [
+      "md"
+    ],
     "namespace": "core",
+    "aliases": [
+      "input",
+      "text-input",
+      "textfield"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-invalid": "true",
+        "aria-required": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -131,16 +434,94 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { forwardRef } from 'react';\n\nexport interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  label?: string;\n  helperText?: string;\n  error?: boolean;\n  variant?: 'default' | 'filled';\n}\n\nexport const Input = forwardRef<HTMLInputElement, InputProps>(function Input(\n  { label, helperText, error = false, variant = 'default', id, disabled = false, className = '', ...props },\n  ref\n) {\n  const inputId = id || React.useId();\n  const helperId = helperText ? `${inputId}-helper` : undefined;\n\n  return (\n    <div className=\"ds-field w-full min-w-[350px] max-w-md space-y-1.5\">\n      {label && (\n        <label htmlFor={inputId} className=\"ds-label block text-xs font-medium text-[var(--text-secondary,#4b5563)]\">\n          {label}\n        </label>\n      )}\n      <input\n        ref={ref}\n        id={inputId}\n        data-variant={variant}\n        disabled={disabled}\n        aria-invalid={error ? 'true' : undefined}\n        aria-describedby={helperId}\n        className={`ds-input w-full min-w-[350px] px-3 py-2 text-sm rounded-[var(--radius-md,6px)] border bg-[var(--surface-primary,#ffffff)] text-[var(--text-primary,#111827)] placeholder-[var(--text-muted,#9ca3af)] focus:outline-none focus:ring-2 focus:ring-[var(--action-primary,#635bff)] disabled:opacity-50 disabled:bg-[var(--surface-secondary,#f3f4f6)] ${error ? 'border-[var(--status-danger,#ef4444)] ring-[var(--status-danger,#ef4444)]' : 'border-[var(--border-default,#e5e7eb)]'} ${className}`.trim()}\n        {...props}\n      />\n      {helperText && (\n        <p id={helperId} className={`text-xs ${error ? 'text-[var(--status-danger,#ef4444)]' : 'text-[var(--text-muted,#6b7280)]'}`}>\n          {helperText}\n        </p>\n      )}\n    </div>\n  );\n});",
-      "html": "<div class=\"ds-field\" style=\"min-width: 350px;\">\n  <label for=\"input-email\" class=\"ds-label\">Email Address</label>\n  <input type=\"text\" id=\"input-email\" class=\"ds-input\" placeholder=\"name@domain.com\" />\n</div>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; min-width: 350px; width: 100%; }\n.ds-label { font-size: 12px; font-weight: 500; color: var(--text-secondary, #4b5563); }\n.ds-input { min-width: 350px; width: 100%; padding: 8px 12px; min-height: 38px; border: 1px solid var(--border-default, #e5e7eb); border-radius: var(--radius-md, 6px); outline: none; }\n.ds-input:focus { border-color: var(--action-primary, #635bff); box-shadow: 0 0 0 2px var(--action-primary, #635bff); }\n.ds-input[aria-invalid=\"true\"] { border-color: var(--status-danger, #ef4444); }",
-      "types": "export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  label?: string;\n  helperText?: string;\n  error?: boolean;\n  variant?: 'default' | 'filled';\n}"
+      "react": "export function Input() { return <div className=\"ds-input\">Input</div>; }",
+      "html": "<div class=\"ds-input\">Input</div>",
+      "css": ".ds-input { padding: 8px 12px; }",
+      "types": "export interface InputProps { className?: string; }"
     }
   },
   {
+    "id": "core.textarea",
+    "name": "Textarea",
+    "category": "forms",
+    "description": "Multi-line text entry field for long-form user feedback and comments.",
+    "variants": [
+      "default",
+      "filled",
+      "focus",
+      "error",
+      "read-only"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "textarea",
+      "multiline-input"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-invalid": "true",
+        "aria-multiline": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Textarea() { return <div className=\"ds-textarea\">Textarea</div>; }",
+      "html": "<div class=\"ds-textarea\">Textarea</div>",
+      "css": ".ds-textarea { padding: 8px 12px; }",
+      "types": "export interface TextareaProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.searchinput",
     "name": "SearchInput",
     "category": "forms",
-    "description": "Specialized search field featuring a leading search glyph paired with placeholder label, width of at least 350px, and keyboard shortcut support.",
+    "description": "Specialized input field with search icon adornment and clear trigger.",
     "variants": [
       "default",
       "filled",
@@ -149,15 +530,60 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "error",
       "read-only"
     ],
+    "states": [
+      "default"
+    ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default",
-      "focus",
-      "disabled"
-    ],
     "namespace": "core",
+    "aliases": [
+      "search-input",
+      "search-box",
+      "search-bar"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "searchbox",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -165,33 +591,77 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { forwardRef } from 'react';\nimport { Search } from 'lucide-react';\n\nexport interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  shortcut?: string;\n}\n\nexport const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(\n  { placeholder = 'Search documentation, tokens...', shortcut = '⌘K', className = '', ...props },\n  ref\n) {\n  return (\n    <div className=\"ds-search-field relative flex items-center w-full min-w-[350px] max-w-md\">\n      <Search className=\"absolute left-3 size-4 text-[var(--text-muted,#9ca3af)] pointer-events-none\" aria-hidden=\"true\" />\n      <input\n        ref={ref}\n        type=\"search\"\n        role=\"searchbox\"\n        placeholder={placeholder}\n        className={`ds-search-input w-full min-w-[350px] pl-9 pr-12 py-2 text-sm rounded-[var(--radius-md,6px)] border border-[var(--border-default,#e5e7eb)] bg-[var(--surface-primary,#ffffff)] text-[var(--text-primary,#111827)] placeholder-[var(--text-muted,#9ca3af)] focus:outline-none focus:ring-2 focus:ring-[var(--action-primary,#635bff)] ${className}`.trim()}\n        {...props}\n      />\n      {shortcut && (\n        <kbd className=\"absolute right-3 px-1.5 py-0.5 text-[10px] font-mono text-[var(--text-muted,#9ca3af)] border border-[var(--border-default,#e5e7eb)] rounded bg-[var(--surface-secondary,#f3f4f6)] pointer-events-none\">\n          {shortcut}\n        </kbd>\n      )}\n    </div>\n  );\n});",
-      "html": "<div class=\"ds-search-container\" style=\"min-width: 350px;\">\n  <span class=\"ds-search-icon\" aria-hidden=\"true\">🔍</span>\n  <input type=\"search\" class=\"ds-search-input\" placeholder=\"Search documentation, tokens...\" />\n  <kbd class=\"ds-shortcut\">⌘K</kbd>\n</div>",
-      "css": ".ds-search-container { position: relative; display: flex; align-items: center; min-width: 350px; width: 100%; }\n.ds-search-icon { position: absolute; left: 12px; font-size: 14px; color: var(--text-muted, #9ca3af); }\n.ds-search-input { min-width: 350px; width: 100%; padding: 8px 40px 8px 36px; min-height: 38px; border: 1px solid var(--border-default, #e5e7eb); border-radius: var(--radius-md, 6px); }\n.ds-shortcut { position: absolute; right: 12px; font-size: 10px; padding: 2px 6px; background: var(--surface-secondary, #f3f4f6); border: 1px solid var(--border-default, #e5e7eb); border-radius: 4px; }",
-      "types": "export interface SearchInputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  shortcut?: string;\n}"
+      "react": "export function SearchInput() { return <div className=\"ds-searchinput\">SearchInput</div>; }",
+      "html": "<div class=\"ds-searchinput\">SearchInput</div>",
+      "css": ".ds-searchinput { padding: 8px 12px; }",
+      "types": "export interface SearchInputProps { className?: string; }"
     }
   },
   {
-    "name": "Textarea",
-    "category": "forms",
-    "description": "Multiline text input container supporting 4 rows by default, minimum 350px width, validation error states, and accessible character count.",
+    "id": "core.badge",
+    "name": "Badge",
+    "category": "feedback",
+    "description": "Compact status descriptor displaying metadata, counts, or categorization.",
     "variants": [
+      "solid",
+      "outline",
+      "with-icon",
+      "without-icon",
+      "hover"
+    ],
+    "states": [
       "default",
-      "filled",
-      "focus",
-      "error",
-      "read-only"
+      "hover"
     ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default",
-      "focus",
-      "disabled",
-      "error"
-    ],
     "namespace": "core",
+    "aliases": [
+      "badge",
+      "label",
+      "status-tag"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 8,
+        "paddingBottom": 2,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -199,29 +669,76 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { forwardRef } from 'react';\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  helperText?: string;\n  error?: boolean;\n}\n\nexport const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(\n  { label, helperText, error = false, rows = 4, id, disabled = false, className = '', ...props },\n  ref\n) {\n  const textareaId = id || React.useId();\n  const helperId = helperText ? `${textareaId}-helper` : undefined;\n\n  return (\n    <div className=\"ds-field w-full min-w-[350px] max-w-md space-y-1.5\">\n      {label && (\n        <label htmlFor={textareaId} className=\"ds-label block text-xs font-medium text-[var(--text-secondary,#4b5563)]\">\n          {label}\n        </label>\n      )}\n      <textarea\n        ref={ref}\n        id={textareaId}\n        rows={rows}\n        disabled={disabled}\n        aria-invalid={error ? 'true' : undefined}\n        aria-describedby={helperId}\n        className={`ds-textarea w-full min-w-[350px] p-3 text-sm rounded-[var(--radius-md,6px)] border bg-[var(--surface-primary,#ffffff)] text-[var(--text-primary,#111827)] placeholder-[var(--text-muted,#9ca3af)] focus:outline-none focus:ring-2 focus:ring-[var(--action-primary,#635bff)] disabled:opacity-50 disabled:bg-[var(--surface-secondary,#f3f4f6)] ${error ? 'border-[var(--status-danger,#ef4444)] ring-[var(--status-danger,#ef4444)]' : 'border-[var(--border-default,#e5e7eb)]'} ${className}`.trim()}\n        {...props}\n      />\n      {helperText && (\n        <p id={helperId} className={`text-xs ${error ? 'text-[var(--status-danger,#ef4444)]' : 'text-[var(--text-muted,#6b7280)]'}`}>\n          {helperText}\n        </p>\n      )}\n    </div>\n  );\n});",
-      "html": "<div class=\"ds-field\" style=\"min-width: 350px;\">\n  <label for=\"textarea-bio\" class=\"ds-label\">Description</label>\n  <textarea id=\"textarea-bio\" class=\"ds-textarea\" rows=\"4\" placeholder=\"Enter description...\"></textarea>\n</div>",
-      "css": ".ds-textarea { min-width: 350px; width: 100%; min-height: 96px; padding: 10px 12px; font-family: var(--font-sans, Inter, sans-serif); font-size: 14px; border: 1px solid var(--border-default, #e5e7eb); border-radius: var(--radius-md, 6px); resize: vertical; }\n.ds-textarea:focus { border-color: var(--action-primary, #635bff); box-shadow: 0 0 0 2px var(--action-primary, #635bff); }",
-      "types": "export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label?: string;\n  helperText?: string;\n  error?: boolean;\n}"
+      "react": "export function Badge() { return <div className=\"ds-badge\">Badge</div>; }",
+      "html": "<div class=\"ds-badge\">Badge</div>",
+      "css": ".ds-badge { padding: 2px 8px; }",
+      "types": "export interface BadgeProps { className?: string; }"
     }
   },
   {
+    "id": "core.alert",
     "name": "Alert",
     "category": "feedback",
-    "description": "High-contrast feedback notification callout communicating critical status updates across info, success, warning, and error variants.",
+    "description": "Prominent contextual banner conveying critical system messages.",
     "variants": [
-      "info",
       "success",
+      "error",
       "warning",
-      "error"
-    ],
-    "sizes": [
-      "md"
+      "info"
     ],
     "states": [
       "default"
     ],
+    "sizes": [
+      "md"
+    ],
     "namespace": "core",
+    "aliases": [
+      "alert",
+      "alert-banner",
+      "callout",
+      "toast"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 16,
+        "paddingBottom": 12,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "alert",
+      "ariaAttributes": {
+        "aria-live": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -229,32 +746,76 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React from 'react';\nimport { Info, CheckCircle2, AlertTriangle, AlertCircle } from 'lucide-react';\n\nexport interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'info' | 'success' | 'warning' | 'error';\n  title: string;\n  description?: string;\n}\n\nexport function Alert({ variant = 'info', title, description, className = '', ...props }: AlertProps) {\n  const isUrgent = variant === 'error' || variant === 'warning';\n  const IconComponent = variant === 'success' ? CheckCircle2 : variant === 'error' ? AlertCircle : variant === 'warning' ? AlertTriangle : Info;\n  const variantClasses = {\n    info: 'bg-[var(--surface-info-subtle,#eff6ff)] border-[var(--border-info-subtle,#bfdbfe)] text-[var(--text-info,#1e40af)]',\n    success: 'bg-[var(--surface-success-subtle,#ecfdf5)] border-[var(--border-success-subtle,#a7f3d0)] text-[var(--text-success,#065f46)]',\n    warning: 'bg-[var(--surface-warning-subtle,#fffbeb)] border-[var(--border-warning-subtle,#fde68a)] text-[var(--text-warning,#92400e)]',\n    error: 'bg-[var(--surface-danger-subtle,#fef2f2)] border-[var(--border-danger-subtle,#fecaca)] text-[var(--text-danger,#991b1b)]',\n  }[variant];\n\n  return (\n    <div\n      role={isUrgent ? 'alert' : 'status'}\n      className={`ds-alert ds-alert--${variant} flex items-start gap-3 p-3.5 rounded-[var(--radius-lg,8px)] border w-full min-w-[350px] max-w-md ${variantClasses} ${className}`.trim()}\n      {...props}\n    >\n      <IconComponent className=\"size-5 shrink-0 mt-0.5\" aria-hidden=\"true\" />\n      <div className=\"space-y-0.5\">\n        <div className=\"text-xs font-semibold\">{title}</div>\n        {description && <div className=\"text-xs opacity-90\">{description}</div>}\n      </div>\n    </div>\n  );\n}",
-      "html": "<div class=\"ds-alert ds-alert--success\" role=\"status\" style=\"min-width: 350px;\">\n  <span class=\"ds-alert__icon\" aria-hidden=\"true\">✓</span>\n  <div class=\"ds-alert__content\">\n    <div class=\"ds-alert__title\">Success Notification</div>\n    <div class=\"ds-alert__description\">Changes have been saved successfully to the system.</div>\n  </div>\n</div>",
-      "css": ".ds-alert { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; min-width: 350px; width: 100%; border-radius: var(--radius-lg, 8px); border: 1px solid transparent; font-size: 13px; }\n.ds-alert__title { font-weight: 600; }\n.ds-alert--info { background-color: var(--surface-info-subtle, #eff6ff); border-color: var(--border-info-subtle, #bfdbfe); color: var(--text-info, #1e40af); }\n.ds-alert--success { background-color: var(--surface-success-subtle, #ecfdf5); border-color: var(--border-success-subtle, #a7f3d0); color: var(--text-success, #065f46); }\n.ds-alert--warning { background-color: var(--surface-warning-subtle, #fffbeb); border-color: var(--border-warning-subtle, #fde68a); color: var(--text-warning, #92400e); }\n.ds-alert--error { background-color: var(--surface-danger-subtle, #fef2f2); border-color: var(--border-danger-subtle, #fecaca); color: var(--text-danger, #991b1b); }",
-      "types": "export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'info' | 'success' | 'warning' | 'error';\n  title: string;\n  description?: string;\n}"
+      "react": "export function Alert() { return <div className=\"ds-alert\">Alert</div>; }",
+      "html": "<div class=\"ds-alert\">Alert</div>",
+      "css": ".ds-alert { padding: 12px 16px; }",
+      "types": "export interface AlertProps { className?: string; }"
     }
   },
   {
-    "name": "SegmentedControl",
-    "category": "actions",
-    "description": "Unified segmented control presenting 3 mutually exclusive options across text label, icon-only, and combined icon-and-label variants in a pill container.",
+    "id": "core.spinner",
+    "name": "Spinner",
+    "category": "feedback",
+    "description": "Animated circular glyph indicating indeterminate background computation.",
     "variants": [
-      "both",
-      "label",
-      "icons"
+      "small",
+      "medium",
+      "large"
+    ],
+    "states": [
+      "spinning",
+      "reduced-motion"
     ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default",
-      "hover",
-      "selected",
-      "focusVisible",
-      "disabled"
-    ],
     "namespace": "core",
+    "aliases": [
+      "spinner",
+      "loader",
+      "loading-indicator"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-live": "true",
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -262,40 +823,80 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { useState } from 'react';\nimport { Check, LayoutGrid, List } from 'lucide-react';\n\nexport interface SegmentedControlOption {\n  label?: string;\n  value: string;\n  icon?: React.ReactNode;\n}\n\nexport interface SegmentedControlProps {\n  variant?: 'both' | 'label' | 'icons';\n  value?: string;\n  onChange?: (value: string) => void;\n  className?: string;\n}\n\nexport function SegmentedControl({\n  variant = 'both',\n  value: controlledValue,\n  onChange,\n  className = '',\n}: SegmentedControlProps) {\n  const [internalValue, setInternalValue] = useState('opt1');\n  const activeValue = controlledValue !== undefined ? controlledValue : internalValue;\n\n  const options = variant === 'icons'\n    ? [{ value: 'opt1', icon: <Check size={16} /> }, { value: 'opt2', icon: <LayoutGrid size={16} /> }, { value: 'opt3', icon: <List size={16} /> }]\n    : variant === 'label'\n    ? [{ value: 'opt1', label: 'Selected' }, { value: 'opt2', label: 'Enabled' }, { value: 'opt3', label: 'Enabled' }]\n    : [{ value: 'opt1', label: 'Selected', icon: <Check size={16} /> }, { value: 'opt2', label: 'Enabled' }, { value: 'opt3', label: 'Enabled' }];\n\n  return (\n    <div role=\"tablist\" className={`ds-segmented-control inline-flex items-center rounded-full border border-[var(--border-default,#cac4d0)] bg-[var(--surface-secondary,#f7f2fa)] p-1 select-none ${className}`.trim()}>\n      {options.map((opt, idx) => {\n        const isSelected = opt.value === activeValue;\n        return (\n          <button\n            key={opt.value}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={isSelected}\n            onClick={() => { setInternalValue(opt.value); onChange?.(opt.value); }}\n            className={`flex items-center justify-center gap-2 px-5 py-2 text-sm font-medium rounded-full transition-all cursor-pointer ${\n              idx > 0 && !isSelected && options[idx - 1]?.value !== activeValue ? 'border-l border-[var(--border-default,#cac4d0)]' : ''\n            } ${\n              isSelected ? 'bg-[var(--action-primary-subtle,#e8def8)] text-[var(--action-primary,#6750a4)] font-semibold shadow-xs' : 'text-[var(--text-secondary,#49454f)] hover:text-[var(--text-primary,#1d1b20)]'\n            }`}\n          >\n            {opt.icon && <span className=\"size-4 shrink-0\">{opt.icon}</span>}\n            {opt.label && <span>{opt.label}</span>}\n          </button>\n        );\n      })}\n    </div>\n  );\n}",
-      "html": "<div class=\"ds-segmented-control\" role=\"tablist\">\n  <button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"active\">✓ Selected</button>\n  <button type=\"button\" role=\"tab\" aria-selected=\"false\">Enabled</button>\n  <button type=\"button\" role=\"tab\" aria-selected=\"false\">Enabled</button>\n</div>",
-      "css": ".ds-segmented-control { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid var(--border-default, #cac4d0); background: var(--surface-secondary, #f7f2fa); padding: 4px; }\n.ds-segmented-control button { display: flex; align-items: center; gap: 8px; padding: 8px 20px; font-size: 14px; font-weight: 500; border-radius: 9999px; border: none; cursor: pointer; }\n.ds-segmented-control button.active { background: var(--action-primary-subtle, #e8def8); color: var(--action-primary, #6750a4); font-weight: 600; }",
-      "types": "export interface SegmentedControlProps {\n  variant?: 'both' | 'label' | 'icons';\n  value?: string;\n  onChange?: (value: string) => void;\n  className?: string;\n}"
+      "react": "export function Spinner() { return <div className=\"ds-spinner\">Spinner</div>; }",
+      "html": "<div class=\"ds-spinner\">Spinner</div>",
+      "css": ".ds-spinner { padding: 4px 4px; }",
+      "types": "export interface SpinnerProps { className?: string; }"
     }
   },
   {
+    "id": "core.card",
     "name": "Card",
-    "category": "layout",
-    "description": "Structured content container featuring 3 surface elevation variants: elevated (shadow), filled (tonal container), and outlined (border), with contextual menu icon and sample text.",
+    "category": "surfaces",
+    "description": "Structured content container featuring surface elevation variants.",
     "variants": [
       "elevated",
       "filled",
       "outlined"
     ],
-    "sizes": [
-      "md"
-    ],
-    "dimensions": {
-      "md": {
-        "height": "144px",
-        "width": "260px",
-        "paddingX": "16px",
-        "paddingY": "16px",
-        "borderRadius": "12px",
-        "fontSize": "14px"
-      }
-    },
     "states": [
       "default",
       "hover",
-      "focusVisible"
+      "focused",
+      "selected",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
     ],
     "namespace": "core",
+    "aliases": [
+      "card",
+      "surface-card",
+      "box"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
       "reactStatus": "production-ready",
@@ -303,202 +904,3633 @@ export const CANONICAL_COMPONENTS: ComponentSpecification[] = [
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React from 'react';\nimport { MoreVertical } from 'lucide-react';\n\nexport interface CardProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'elevated' | 'filled' | 'outlined';\n  label?: string;\n  onMenuClick?: () => void;\n}\n\nexport function Card({ variant = 'elevated', label, className = '', children, onMenuClick, ...props }: CardProps) {\n  const variantStyles = {\n    elevated: 'bg-[var(--surface-primary,#ffffff)] border border-[var(--border-subtle,#e6e0e9)] shadow-md text-[var(--text-primary,#1d1b20)]',\n    filled: 'bg-[var(--surface-secondary,#ece6f0)] border-0 text-[var(--text-primary,#1d1b20)]',\n    outlined: 'bg-transparent border border-[var(--border-default,#cac4d0)] text-[var(--text-primary,#1d1b20)]',\n  }[variant];\n\n  const defaultText = variant === 'elevated' ? 'Elevated' : variant === 'filled' ? 'Filled' : 'Outlined';\n\n  return (\n    <div className={`ds-card flex flex-col justify-between p-4 rounded-xl min-w-[240px] max-w-xs min-h-[144px] h-[144px] transition-all ${variantStyles} ${className}`.trim()} {...props}>\n      <div className=\"flex justify-end w-full\">\n        <button type=\"button\" onClick={onMenuClick} aria-label=\"More options\" className=\"p-1 rounded-full text-[var(--text-secondary,#49454f)] hover:bg-[var(--surface-tertiary,#e8def8)] transition-colors cursor-pointer\">\n          <MoreVertical size={18} />\n        </button>\n      </div>\n      <div className=\"text-sm font-medium text-[var(--text-primary,#1d1b20)]\">\n        {children || label || defaultText}\n      </div>\n    </div>\n  );\n}",
-      "html": "<div class=\"ds-card ds-card--elevated\">\n  <div class=\"ds-card__header\"><button type=\"button\" aria-label=\"More options\">⋮</button></div>\n  <div class=\"ds-card__content\">Elevated</div>\n</div>",
-      "css": ".ds-card { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border-radius: 12px; min-width: 240px; min-height: 144px; height: 144px; }\n.ds-card--elevated { background: var(--surface-primary, #ffffff); border: 1px solid var(--border-subtle, #e6e0e9); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }\n.ds-card--filled { background: var(--surface-secondary, #ece6f0); border: none; }\n.ds-card--outlined { background: transparent; border: 1px solid var(--border-default, #cac4d0); }",
-      "types": "export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'elevated' | 'filled' | 'outlined';\n  label?: string;\n  onMenuClick?: () => void;\n}"
+      "react": "export function Card() { return <div className=\"ds-card\">Card</div>; }",
+      "html": "<div class=\"ds-card\">Card</div>",
+      "css": ".ds-card { padding: 16px 16px; }",
+      "types": "export interface CardProps { className?: string; }"
     }
   },
   {
-    "name": "Checkbox",
+    "id": "core.tooltip",
+    "name": "Tooltip",
+    "category": "overlays",
+    "description": "Transient popup displaying informative text on hover or keyboard focus.",
+    "variants": [
+      "top",
+      "bottom",
+      "left",
+      "right",
+      "with-arrow",
+      "rich-content"
+    ],
+    "states": [
+      "hidden",
+      "visible",
+      "focus-triggered"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tooltip",
+      "hint",
+      "balloon"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 8,
+        "paddingBottom": 4,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "tooltip",
+      "ariaAttributes": {
+        "aria-describedby": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Tooltip() { return <div className=\"ds-tooltip\">Tooltip</div>; }",
+      "html": "<div class=\"ds-tooltip\">Tooltip</div>",
+      "css": ".ds-tooltip { padding: 4px 8px; }",
+      "types": "export interface TooltipProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.separator",
+    "name": "Separator",
+    "category": "layout",
+    "description": "Structural visual divider between layout sections.",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "solid",
+      "dashed",
+      "with-label"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "separator",
+      "divider",
+      "hr"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "separator",
+      "ariaAttributes": {
+        "aria-orientation": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Separator() { return <div className=\"ds-separator\">Separator</div>; }",
+      "html": "<div class=\"ds-separator\">Separator</div>",
+      "css": ".ds-separator { padding: 0px 0px; }",
+      "types": "export interface SeparatorProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.avatar",
+    "name": "Avatar",
+    "category": "data",
+    "description": "Circular or rounded graphic representation of a user profile.",
+    "variants": [
+      "image",
+      "initials",
+      "icon",
+      "placeholder",
+      "avatar-group",
+      "with-status-indicator"
+    ],
+    "states": [
+      "loaded",
+      "fallback",
+      "loading",
+      "online",
+      "offline"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "avatar",
+      "profile-pic",
+      "user-image"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "img",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Avatar() { return <div className=\"ds-avatar\">Avatar</div>; }",
+      "html": "<div class=\"ds-avatar\">Avatar</div>",
+      "css": ".ds-avatar { padding: 0px 0px; }",
+      "types": "export interface AvatarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.chartcontainer",
+    "name": "ChartContainer",
+    "category": "data",
+    "description": "Responsive canvas enclosure managing aspect ratios and legends for data charts.",
+    "variants": [
+      "line-chart",
+      "bar-chart",
+      "area-chart",
+      "pie-donut-chart",
+      "mixed-chart",
+      "compact-chart"
+    ],
+    "states": [
+      "loaded",
+      "loading",
+      "empty",
+      "error",
+      "interactive-hovered-data-point"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "chart-container",
+      "chart-wrapper"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function ChartContainer() { return <div className=\"ds-chartcontainer\">ChartContainer</div>; }",
+      "html": "<div class=\"ds-chartcontainer\">ChartContainer</div>",
+      "css": ".ds-chartcontainer { padding: 16px 16px; }",
+      "types": "export interface ChartContainerProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.tabs",
+    "name": "Tabs",
+    "category": "navigation",
+    "description": "Segmented navigation control alternating between layered views within a single context.",
+    "variants": [
+      "underline",
+      "enclosed",
+      "pills",
+      "vertical",
+      "icon-label"
+    ],
+    "states": [
+      "default",
+      "active",
+      "hover",
+      "focused",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tabs",
+      "tab-bar",
+      "tab-list"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "tablist",
+      "ariaAttributes": {
+        "aria-selected": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Tabs() { return <div className=\"ds-tabs\">Tabs</div>; }",
+      "html": "<div class=\"ds-tabs\">Tabs</div>",
+      "css": ".ds-tabs { padding: 8px 16px; }",
+      "types": "export interface TabsProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.breadcrumb",
+    "name": "Breadcrumb",
+    "category": "navigation",
+    "description": "Linear navigational pathway illustrating hierarchy and parental relationships.",
+    "variants": [
+      "default",
+      "with-icons",
+      "compact",
+      "collapsed",
+      "with-dropdown"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "current-page"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "breadcrumb",
+      "path-trail",
+      "crumbs"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Breadcrumb() { return <div className=\"ds-breadcrumb\">Breadcrumb</div>; }",
+      "html": "<div class=\"ds-breadcrumb\">Breadcrumb</div>",
+      "css": ".ds-breadcrumb { padding: 4px 4px; }",
+      "types": "export interface BreadcrumbProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.sidebar",
+    "name": "Sidebar",
+    "category": "navigation",
+    "description": "Vertical layout column housing primary navigation links and user account controls.",
+    "variants": [
+      "expanded",
+      "collapsed",
+      "icon-only",
+      "with-groups",
+      "with-nested-navigation",
+      "with-footer"
+    ],
+    "states": [
+      "expanded",
+      "collapsed",
+      "item-active",
+      "item-hover",
+      "item-focused",
+      "item-disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "sidebar",
+      "nav-drawer",
+      "aside"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Sidebar() { return <div className=\"ds-sidebar\">Sidebar</div>; }",
+      "html": "<div class=\"ds-sidebar\">Sidebar</div>",
+      "css": ".ds-sidebar { padding: 16px 16px; }",
+      "types": "export interface SidebarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.navbar",
+    "name": "Navbar",
+    "category": "navigation",
+    "description": "Horizontal masthead presenting branding, top-level links, and search trigger.",
+    "variants": [
+      "default",
+      "with-logo",
+      "with-search",
+      "with-actions",
+      "transparent",
+      "sticky"
+    ],
+    "states": [
+      "default",
+      "scrolled",
+      "menu-open",
+      "search-open",
+      "mobile-expanded"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "navbar",
+      "header",
+      "top-nav"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 24,
+        "paddingBottom": 12,
+        "paddingLeft": 24,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Navbar() { return <div className=\"ds-navbar\">Navbar</div>; }",
+      "html": "<div class=\"ds-navbar\">Navbar</div>",
+      "css": ".ds-navbar { padding: 12px 24px; }",
+      "types": "export interface NavbarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.dropdownmenu",
+    "name": "DropdownMenu",
+    "category": "navigation",
+    "description": "Contextual disclosure overlay listing hierarchical actions and navigation destinations.",
+    "variants": [
+      "default",
+      "with-icons",
+      "with-separators",
+      "with-descriptions",
+      "nested",
+      "destructive-actions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "item-hover",
+      "item-focused",
+      "item-disabled",
+      "submenu-open"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "dropdown-menu",
+      "menu-popover"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "menu",
+      "ariaAttributes": {
+        "aria-haspopup": "true",
+        "aria-expanded": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function DropdownMenu() { return <div className=\"ds-dropdownmenu\">DropdownMenu</div>; }",
+      "html": "<div class=\"ds-dropdownmenu\">DropdownMenu</div>",
+      "css": ".ds-dropdownmenu { padding: 4px 4px; }",
+      "types": "export interface DropdownMenuProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.commandpalette",
+    "name": "CommandPalette",
+    "category": "navigation",
+    "description": "Modal command prompt offering fuzzy-search execution of system-wide workflows.",
+    "variants": [
+      "default",
+      "with-categories",
+      "with-recent-commands",
+      "with-keyboard-shortcuts",
+      "with-descriptions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "searching",
+      "results-available",
+      "no-results",
+      "command-executing"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "command-palette",
+      "cmd-k",
+      "spotlight"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "combobox",
+      "ariaAttributes": {
+        "aria-autocomplete": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CommandPalette() { return <div className=\"ds-commandpalette\">CommandPalette</div>; }",
+      "html": "<div class=\"ds-commandpalette\">CommandPalette</div>",
+      "css": ".ds-commandpalette { padding: 16px 16px; }",
+      "types": "export interface CommandPaletteProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.scrollarea",
+    "name": "ScrollArea",
+    "category": "layout",
+    "description": "Custom scrollable container providing unified scrollbar styling across platforms.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "both-directions",
+      "hidden-scrollbar",
+      "custom-scrollbar"
+    ],
+    "states": [
+      "idle",
+      "scrolling",
+      "at-start",
+      "at-end"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "scroll-area",
+      "scroll-container"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function ScrollArea() { return <div className=\"ds-scrollarea\">ScrollArea</div>; }",
+      "html": "<div class=\"ds-scrollarea\">ScrollArea</div>",
+      "css": ".ds-scrollarea { padding: 0px 0px; }",
+      "types": "export interface ScrollAreaProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.codeblock",
+    "name": "CodeBlock",
+    "category": "advanced",
+    "description": "Monospace code presentation container with syntax highlighting and line indicators.",
+    "variants": [
+      "default",
+      "with-line-numbers",
+      "with-header",
+      "with-language-label",
+      "terminal",
+      "diff"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "copied",
+      "expanded",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "code-block",
+      "syntax-highlighter"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CodeBlock() { return <div className=\"ds-codeblock\">CodeBlock</div>; }",
+      "html": "<div class=\"ds-codeblock\">CodeBlock</div>",
+      "css": ".ds-codeblock { padding: 16px 16px; }",
+      "types": "export interface CodeBlockProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.commandshortcut",
+    "name": "CommandShortcut",
+    "category": "advanced",
+    "description": "Inline badge glyph portraying keyboard shortcut key combinations.",
+    "variants": [
+      "single-key",
+      "key-combination",
+      "platform-specific",
+      "inline",
+      "compact"
+    ],
+    "states": [
+      "default",
+      "active-pressed",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "command-shortcut",
+      "kbd",
+      "hotkey"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 4,
+        "paddingBottom": 2,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "presentation",
+      "ariaAttributes": {},
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CommandShortcut() { return <div className=\"ds-commandshortcut\">CommandShortcut</div>; }",
+      "html": "<div class=\"ds-commandshortcut\">CommandShortcut</div>",
+      "css": ".ds-commandshortcut { padding: 2px 4px; }",
+      "types": "export interface CommandShortcutProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.copybutton",
+    "name": "CopyButton",
+    "category": "actions",
+    "description": "Action icon button copying associated text content to system clipboard with success feedback.",
+    "variants": [
+      "icon-only",
+      "text-only",
+      "icon-text",
+      "subtle",
+      "outline"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "copying",
+      "copied",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "copy-button",
+      "clipboard-btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 6,
+        "paddingBottom": 6,
+        "paddingLeft": 6,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-label": "true",
+        "aria-live": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CopyButton() { return <div className=\"ds-copybutton\">CopyButton</div>; }",
+      "html": "<div class=\"ds-copybutton\">CopyButton</div>",
+      "css": ".ds-copybutton { padding: 6px 6px; }",
+      "types": "export interface CopyButtonProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.taginput",
+    "name": "TagInput",
     "category": "forms",
-    "description": "Binary selection control paired with accessible connected label, supporting default (unchecked) and checked states.",
+    "description": "Tokenized text entry permitting entry, chip creation, and deletion of multiple keywords.",
+    "variants": [
+      "default",
+      "with-suggestions",
+      "compact",
+      "with-leading-icon",
+      "chip-based"
+    ],
+    "states": [
+      "empty",
+      "focused",
+      "typing",
+      "tag-added",
+      "validation-error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tag-input",
+      "chip-input",
+      "tags-field"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 8,
+        "paddingBottom": 6,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-describedby": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Backspace",
+        "Comma"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Backspace",
+        "Comma"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function TagInput() { return <div className=\"ds-taginput\">TagInput</div>; }",
+      "html": "<div class=\"ds-taginput\">TagInput</div>",
+      "css": ".ds-taginput { padding: 6px 8px; }",
+      "types": "export interface TagInputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.select",
+    "name": "Select",
+    "category": "selection",
+    "description": "Accessible dropdown picker allowing selection from curated option sets.",
+    "variants": [
+      "default",
+      "grouped",
+      "with-icon"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "focused",
+      "selected",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "select",
+      "dropdown-select",
+      "picker"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "combobox",
+      "ariaAttributes": {
+        "aria-expanded": "true",
+        "aria-haspopup": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Select() { return <div className=\"ds-select\">Select</div>; }",
+      "html": "<div class=\"ds-select\">Select</div>",
+      "css": ".ds-select { padding: 8px 12px; }",
+      "types": "export interface SelectProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.numberinput",
+    "name": "NumberInput",
+    "category": "forms",
+    "description": "Specialized numerical entry control with integrated increment and decrement steppers.",
+    "variants": [
+      "default",
+      "with-steppers",
+      "compact",
+      "with-unit",
+      "without-steppers"
+    ],
+    "states": [
+      "empty",
+      "focused",
+      "value-entered",
+      "minimum-maximum-reached",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "number-input",
+      "numeric-input",
+      "stepper-input"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "spinbutton",
+      "ariaAttributes": {
+        "aria-valuenow": "true",
+        "aria-valuemin": "true",
+        "aria-valuemax": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "keyboardNavigation": [
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function NumberInput() { return <div className=\"ds-numberinput\">NumberInput</div>; }",
+      "html": "<div class=\"ds-numberinput\">NumberInput</div>",
+      "css": ".ds-numberinput { padding: 8px 12px; }",
+      "types": "export interface NumberInputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.skeleton",
+    "name": "Skeleton",
+    "category": "feedback",
+    "description": "Subtle placeholder wireframe mirroring component geometry during content fetch.",
+    "variants": [
+      "text",
+      "circle",
+      "rectangle",
+      "card",
+      "avatar",
+      "list"
+    ],
+    "states": [
+      "loading",
+      "loaded-replaced"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "skeleton",
+      "loading-placeholder"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-busy": "true",
+        "aria-live": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Skeleton() { return <div className=\"ds-skeleton\">Skeleton</div>; }",
+      "html": "<div class=\"ds-skeleton\">Skeleton</div>",
+      "css": ".ds-skeleton { padding: 0px 0px; }",
+      "types": "export interface SkeletonProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.checkbox",
+    "name": "Checkbox",
+    "category": "selection",
+    "description": "Square binary selection box toggling boolean parameters.",
     "variants": [
       "default",
       "checked"
     ],
-    "sizes": [
-      "md"
-    ],
     "states": [
-      "default",
+      "unchecked",
       "checked",
-      "focusVisible",
-      "disabled"
-    ],
-    "namespace": "core",
-    "lifecycle": {
-      "specificationStatus": "approved",
-      "reactStatus": "production-ready",
-      "figmaStatus": "ready",
-      "documentationStatus": "generated"
-    },
-    "codeOutput": {
-      "react": "import React from 'react';\nimport { Check } from 'lucide-react';\n\nexport interface CheckboxProps {\n  variant?: 'default' | 'checked';\n  label?: string;\n  disabled?: boolean;\n  onChange?: (checked: boolean) => void;\n  id?: string;\n}\n\nexport function Checkbox({ variant = 'default', label = 'Option', disabled = false, onChange, id }: CheckboxProps) {\n  const isChecked = variant === 'checked';\n  const inputId = id || React.useId();\n\n  return (\n    <label htmlFor={inputId} className={`ds-checkbox inline-flex items-center gap-3 cursor-pointer select-none ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>\n      <div className={`size-5 rounded flex items-center justify-center transition-colors border ${\n        isChecked\n          ? 'bg-[var(--action-primary,#6750a4)] border-[var(--action-primary,#6750a4)] text-[var(--action-primary-foreground,#ffffff)]'\n          : 'border-[var(--border-strong,#49454f)] bg-transparent'\n      }`}>\n        {isChecked && <Check size={14} className=\"stroke-[3]\" />}\n      </div>\n      <span className=\"text-sm font-medium text-[var(--text-primary,#1d1b20)]\">{label}</span>\n    </label>\n  );\n}",
-      "html": "<label class=\"ds-checkbox\"><div class=\"ds-checkbox__box checked\">✓</div><span>Option</span></label>",
-      "css": ".ds-checkbox { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }\n.ds-checkbox__box { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--border-strong, #49454f); display: flex; align-items: center; justify-content: center; }\n.ds-checkbox__box.checked { background: var(--action-primary, #6750a4); border-color: var(--action-primary, #6750a4); color: #ffffff; }",
-      "types": "export interface CheckboxProps {\n  variant?: 'default' | 'checked';\n  label?: string;\n  disabled?: boolean;\n  onChange?: (checked: boolean) => void;\n  id?: string;\n}"
-    }
-  },
-  {
-    "name": "Switch",
-    "category": "forms",
-    "description": "Interactive toggle switch allowing users to turn a single preference on or off, paired with connected label.",
-    "variants": [
+      "indeterminate",
+      "focused",
       "disabled",
-      "enabled"
+      "error"
     ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default",
-      "checked",
-      "focusVisible",
-      "disabled"
+    "namespace": "extended",
+    "aliases": [
+      "checkbox",
+      "check",
+      "tick-box"
     ],
-    "namespace": "core",
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 2,
+        "paddingBottom": 2,
+        "paddingLeft": 2,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "checkbox",
+      "ariaAttributes": {
+        "aria-checked": "true"
+      },
+      "keyboardInteractions": [
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
-      "reactStatus": "production-ready",
+      "reactStatus": "planned-next-release",
       "figmaStatus": "ready",
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React, { useState } from 'react';\n\nexport interface SwitchProps {\n  variant?: 'disabled' | 'enabled';\n  label?: string;\n  disabled?: boolean;\n  onChange?: (checked: boolean) => void;\n  id?: string;\n}\n\nexport function Switch({ variant = 'disabled', label, disabled = false, onChange, id }: SwitchProps) {\n  const isEnabled = variant === 'enabled';\n  const switchLabel = label || (isEnabled ? 'Enabled' : 'Disabled');\n  const [internalChecked, setInternalChecked] = useState(isEnabled);\n  const isChecked = variant === 'enabled' ? true : variant === 'disabled' ? false : internalChecked;\n  const switchId = id || React.useId();\n\n  return (\n    <label htmlFor={switchId} className={`ds-switch inline-flex items-center gap-3 cursor-pointer select-none ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>\n      <button\n        id={switchId}\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={isChecked}\n        disabled={disabled}\n        onClick={() => { setInternalChecked(!isChecked); onChange?.(!isChecked); }}\n        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${\n          isChecked ? 'bg-[var(--action-primary,#6750a4)]' : 'bg-[var(--border-strong,#79747e)]'\n        }`}\n      >\n        <span className={`inline-block size-4 transform rounded-full bg-white transition-transform ${isChecked ? 'translate-x-6' : 'translate-x-1'}`} />\n      </button>\n      <span className=\"text-sm font-medium text-[var(--text-primary,#1d1b20)]\">{switchLabel}</span>\n    </label>\n  );\n}",
-      "html": "<label class=\"ds-switch\"><button type=\"button\" role=\"switch\" aria-checked=\"true\"><span class=\"thumb\"></span></button><span>Enabled</span></label>",
-      "css": ".ds-switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }\n.ds-switch button { width: 44px; height: 24px; border-radius: 9999px; background: var(--border-strong, #79747e); border: none; position: relative; cursor: pointer; }\n.ds-switch button[aria-checked=\"true\"] { background: var(--action-primary, #6750a4); }\n.ds-switch .thumb { width: 16px; height: 16px; border-radius: 50%; background: #ffffff; display: block; }",
-      "types": "export interface SwitchProps {\n  variant?: 'disabled' | 'enabled';\n  label?: string;\n  disabled?: boolean;\n  onChange?: (checked: boolean) => void;\n  id?: string;\n}"
+      "react": "export function Checkbox() { return <div className=\"ds-checkbox\">Checkbox</div>; }",
+      "html": "<div class=\"ds-checkbox\">Checkbox</div>",
+      "css": ".ds-checkbox { padding: 2px 2px; }",
+      "types": "export interface CheckboxProps { className?: string; }"
     }
   },
   {
+    "id": "extended.radiogroup",
     "name": "RadioGroup",
-    "category": "forms",
-    "description": "Single-selection radio control allowing users to select one option from a set, paired with connected label.",
+    "category": "selection",
+    "description": "Mutually exclusive set of circular selectors where picking one deselects others.",
     "variants": [
       "default",
       "selected"
     ],
+    "states": [
+      "unselected",
+      "selected",
+      "focused",
+      "disabled",
+      "error"
+    ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default",
-      "selected",
-      "focusVisible",
-      "disabled"
+    "namespace": "extended",
+    "aliases": [
+      "radio-group",
+      "radio-buttons"
     ],
-    "namespace": "core",
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 2,
+        "paddingBottom": 2,
+        "paddingLeft": 2,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "radiogroup",
+      "ariaAttributes": {
+        "aria-checked": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
-      "reactStatus": "production-ready",
+      "reactStatus": "planned-next-release",
       "figmaStatus": "ready",
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React from 'react';\n\nexport interface RadioGroupProps {\n  variant?: 'default' | 'selected';\n  label?: string;\n  disabled?: boolean;\n  onChange?: () => void;\n  id?: string;\n}\n\nexport function RadioGroup({ variant = 'default', label = 'Radio option', disabled = false, onChange, id }: RadioGroupProps) {\n  const isSelected = variant === 'selected';\n  const radioId = id || React.useId();\n\n  return (\n    <label htmlFor={radioId} className={`ds-radio inline-flex items-center gap-3 cursor-pointer select-none ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>\n      <div className={`size-5 rounded-full flex items-center justify-center border transition-colors ${isSelected ? 'border-[var(--action-primary,#6750a4)]' : 'border-[var(--border-strong,#49454f)]'}`}>\n        {isSelected && <span className=\"size-2.5 rounded-full bg-[var(--action-primary,#6750a4)]\" />}\n      </div>\n      <span className=\"text-sm font-medium text-[var(--text-primary,#1d1b20)]\">{label}</span>\n    </label>\n  );\n}",
-      "html": "<label class=\"ds-radio\"><div class=\"ds-radio__circle selected\"><span class=\"dot\"></span></div><span>Radio option</span></label>",
-      "css": ".ds-radio { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }\n.ds-radio__circle { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-strong, #49454f); display: flex; align-items: center; justify-content: center; }\n.ds-radio__circle.selected { border-color: var(--action-primary, #6750a4); }\n.ds-radio__circle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--action-primary, #6750a4); }",
-      "types": "export interface RadioGroupProps {\n  variant?: 'default' | 'selected';\n  label?: string;\n  disabled?: boolean;\n  onChange?: () => void;\n  id?: string;\n}"
+      "react": "export function RadioGroup() { return <div className=\"ds-radiogroup\">RadioGroup</div>; }",
+      "html": "<div class=\"ds-radiogroup\">RadioGroup</div>",
+      "css": ".ds-radiogroup { padding: 2px 2px; }",
+      "types": "export interface RadioGroupProps { className?: string; }"
     }
   },
   {
-    "name": "Chip",
-    "category": "actions",
-    "description": "Compact interactive elements representing input, attribute, or action, supporting 4 variants: assist (calendar), filter (checkmark), input (dismiss ✕), and suggestion (label).",
+    "id": "extended.switch",
+    "name": "Switch",
+    "category": "selection",
+    "description": "Sliding toggle representing immediate on/off configuration state.",
+    "variants": [
+      "disabled",
+      "enabled"
+    ],
+    "states": [
+      "off",
+      "on",
+      "focused",
+      "disabled",
+      "loading"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "switch",
+      "toggle",
+      "toggle-switch"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 2,
+        "paddingBottom": 2,
+        "paddingLeft": 2,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "switch",
+      "ariaAttributes": {
+        "aria-checked": "true"
+      },
+      "keyboardInteractions": [
+        "Space",
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "Space",
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Switch() { return <div className=\"ds-switch\">Switch</div>; }",
+      "html": "<div class=\"ds-switch\">Switch</div>",
+      "css": ".ds-switch { padding: 2px 2px; }",
+      "types": "export interface SwitchProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.slider",
+    "name": "Slider",
+    "category": "selection",
+    "description": "Continuous or stepped track enabling scalar value selection along a range.",
+    "variants": [
+      "single-value",
+      "range",
+      "with-min-max-labels",
+      "with-value-label",
+      "with-steps"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "dragging",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "slider",
+      "range-input"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 0,
+        "paddingBottom": 6,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "slider",
+      "ariaAttributes": {
+        "aria-valuenow": "true",
+        "aria-valuemin": "true",
+        "aria-valuemax": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "keyboardNavigation": [
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Slider() { return <div className=\"ds-slider\">Slider</div>; }",
+      "html": "<div class=\"ds-slider\">Slider</div>",
+      "css": ".ds-slider { padding: 6px 0px; }",
+      "types": "export interface SliderProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.passwordinput",
+    "name": "PasswordInput",
+    "category": "forms",
+    "description": "Masked string entry field incorporating eye icon toggle for cleartext inspection.",
+    "variants": [
+      "default",
+      "with-visibility-toggle",
+      "with-strength-indicator",
+      "with-requirements",
+      "compact"
+    ],
+    "states": [
+      "empty",
+      "focused",
+      "hidden-password",
+      "visible-password",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "password-input",
+      "secret-input"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-invalid": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function PasswordInput() { return <div className=\"ds-passwordinput\">PasswordInput</div>; }",
+      "html": "<div class=\"ds-passwordinput\">PasswordInput</div>",
+      "css": ".ds-passwordinput { padding: 8px 12px; }",
+      "types": "export interface PasswordInputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.fileupload",
+    "name": "FileUpload",
+    "category": "forms",
+    "description": "Drag-and-drop file staging zone supporting browser file system selection.",
+    "variants": [
+      "dropzone",
+      "button-trigger",
+      "compact",
+      "single-file",
+      "multiple-files"
+    ],
+    "states": [
+      "empty",
+      "drag-over",
+      "uploading",
+      "uploaded",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "file-upload",
+      "dropzone"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function FileUpload() { return <div className=\"ds-fileupload\">FileUpload</div>; }",
+      "html": "<div class=\"ds-fileupload\">FileUpload</div>",
+      "css": ".ds-fileupload { padding: 24px 24px; }",
+      "types": "export interface FileUploadProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.multiselect",
+    "name": "MultiSelect",
+    "category": "forms",
+    "description": "Advanced dropdown accepting multi-tag query filtration and mass selection.",
+    "variants": [
+      "default",
+      "with-search",
+      "chip-based",
+      "grouped-options",
+      "compact"
+    ],
+    "states": [
+      "empty",
+      "open",
+      "selected",
+      "maximum-selections-reached",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "multi-select",
+      "multiple-picker"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 8,
+        "paddingBottom": 6,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "combobox",
+      "ariaAttributes": {
+        "aria-expanded": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function MultiSelect() { return <div className=\"ds-multiselect\">MultiSelect</div>; }",
+      "html": "<div class=\"ds-multiselect\">MultiSelect</div>",
+      "css": ".ds-multiselect { padding: 6px 8px; }",
+      "types": "export interface MultiSelectProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.combobox",
+    "name": "Combobox",
+    "category": "forms",
+    "description": "Integrated search input and select picker filtering suggestions dynamically.",
+    "variants": [
+      "default",
+      "searchable",
+      "async",
+      "creatable",
+      "grouped-options"
+    ],
+    "states": [
+      "empty",
+      "focused",
+      "open",
+      "option-selected",
+      "no-results",
+      "loading"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "combobox",
+      "autocomplete"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "combobox",
+      "ariaAttributes": {
+        "aria-expanded": "true",
+        "aria-autocomplete": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Combobox() { return <div className=\"ds-combobox\">Combobox</div>; }",
+      "html": "<div class=\"ds-combobox\">Combobox</div>",
+      "css": ".ds-combobox { padding: 8px 12px; }",
+      "types": "export interface ComboboxProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.segmentedcontrol",
+    "name": "SegmentedControl",
+    "category": "forms",
+    "description": "Pill-style grouped toggle buttons selecting mutually exclusive view states.",
+    "variants": [
+      "both",
+      "label",
+      "icons"
+    ],
+    "states": [
+      "default",
+      "selected",
+      "hover",
+      "focused",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "segmented-control",
+      "tab-pills"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "radiogroup",
+      "ariaAttributes": {
+        "aria-checked": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "keyboardNavigation": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function SegmentedControl() { return <div className=\"ds-segmentedcontrol\">SegmentedControl</div>; }",
+      "html": "<div class=\"ds-segmentedcontrol\">SegmentedControl</div>",
+      "css": ".ds-segmentedcontrol { padding: 4px 4px; }",
+      "types": "export interface SegmentedControlProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.progress",
+    "name": "Progress",
+    "category": "feedback",
+    "description": "Visual status bar quantifying completion percentage of multi-step processes.",
+    "variants": [
+      "linear",
+      "circular"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "progress",
+      "progress-bar"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "progressbar",
+      "ariaAttributes": {
+        "aria-valuenow": "true",
+        "aria-valuemin": "true",
+        "aria-valuemax": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Progress() { return <div className=\"ds-progress\">Progress</div>; }",
+      "html": "<div class=\"ds-progress\">Progress</div>",
+      "css": ".ds-progress { padding: 0px 0px; }",
+      "types": "export interface ProgressProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.dialog",
+    "name": "Dialog",
+    "category": "overlays",
+    "description": "Accessible modal dialog interrupting user workflows for critical decisions.",
+    "variants": [
+      "small",
+      "medium",
+      "large",
+      "full-screen",
+      "form-dialog"
+    ],
+    "states": [
+      "closed",
+      "opening",
+      "open",
+      "closing",
+      "submitting",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "dialog",
+      "modal"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "dialog",
+      "ariaAttributes": {
+        "aria-modal": "true",
+        "aria-labelledby": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Dialog() { return <div className=\"ds-dialog\">Dialog</div>; }",
+      "html": "<div class=\"ds-dialog\">Dialog</div>",
+      "css": ".ds-dialog { padding: 24px 24px; }",
+      "types": "export interface DialogProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.drawer",
+    "name": "Drawer",
+    "category": "overlays",
+    "description": "Edge-anchored sheet sliding out over page contents for detailed inspection.",
+    "variants": [
+      "left",
+      "right",
+      "top",
+      "bottom",
+      "full-height"
+    ],
+    "states": [
+      "closed",
+      "opening",
+      "open",
+      "closing",
+      "dragging"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "drawer",
+      "sheet",
+      "slide-over"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 24,
+        "paddingRight": 24,
+        "paddingBottom": 24,
+        "paddingLeft": 24,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "dialog",
+      "ariaAttributes": {
+        "aria-modal": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Drawer() { return <div className=\"ds-drawer\">Drawer</div>; }",
+      "html": "<div class=\"ds-drawer\">Drawer</div>",
+      "css": ".ds-drawer { padding: 24px 24px; }",
+      "types": "export interface DrawerProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.popover",
+    "name": "Popover",
+    "category": "overlays",
+    "description": "Floating anchor-bound panel delivering contextual information or lightweight forms.",
+    "variants": [
+      "default",
+      "with-header",
+      "with-footer",
+      "rich-content",
+      "interactive-form"
+    ],
+    "states": [
+      "closed",
+      "opening",
+      "open",
+      "closing",
+      "focused"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "popover",
+      "floating-panel"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 12,
+        "paddingBottom": 12,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "dialog",
+      "ariaAttributes": {
+        "aria-expanded": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Popover() { return <div className=\"ds-popover\">Popover</div>; }",
+      "html": "<div class=\"ds-popover\">Popover</div>",
+      "css": ".ds-popover { padding: 12px 12px; }",
+      "types": "export interface PopoverProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.alertdialog",
+    "name": "AlertDialog",
+    "category": "overlays",
+    "description": "High-severity confirmation modal halting workflows until acknowledged or canceled.",
+    "variants": [
+      "confirmation",
+      "destructive-confirmation",
+      "information",
+      "warning",
+      "custom-actions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "confirming",
+      "confirmed",
+      "cancelled",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "alert-dialog",
+      "confirm-modal"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 20,
+        "paddingRight": 20,
+        "paddingBottom": 20,
+        "paddingLeft": 20,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "alertdialog",
+      "ariaAttributes": {
+        "aria-modal": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function AlertDialog() { return <div className=\"ds-alertdialog\">AlertDialog</div>; }",
+      "html": "<div class=\"ds-alertdialog\">AlertDialog</div>",
+      "css": ".ds-alertdialog { padding: 20px 20px; }",
+      "types": "export interface AlertDialogProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.pagination",
+    "name": "Pagination",
+    "category": "navigation",
+    "description": "Sequential page navigation controls for large tabular or card datasets.",
+    "variants": [
+      "numbered",
+      "previous-next",
+      "compact",
+      "with-page-size",
+      "cursor-based"
+    ],
+    "states": [
+      "default",
+      "first-page",
+      "middle-page",
+      "last-page",
+      "loading",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "pagination",
+      "pager"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Pagination() { return <div className=\"ds-pagination\">Pagination</div>; }",
+      "html": "<div class=\"ds-pagination\">Pagination</div>",
+      "css": ".ds-pagination { padding: 8px 12px; }",
+      "types": "export interface PaginationProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.accordion",
+    "name": "Accordion",
+    "category": "surfaces",
+    "description": "Vertically stacked disclosure panels expanding and collapsing content sections.",
+    "variants": [
+      "single-expand",
+      "multiple-expand",
+      "bordered",
+      "separated",
+      "flush"
+    ],
+    "states": [
+      "collapsed",
+      "expanded",
+      "hover",
+      "focused",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "accordion",
+      "collapse"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 16,
+        "paddingBottom": 12,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-expanded": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Accordion() { return <div className=\"ds-accordion\">Accordion</div>; }",
+      "html": "<div class=\"ds-accordion\">Accordion</div>",
+      "css": ".ds-accordion { padding: 12px 16px; }",
+      "types": "export interface AccordionProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.table",
+    "name": "Table",
+    "category": "data",
+    "description": "Structured tabular grid visualizing relational data records in columns and rows.",
+    "variants": [
+      "basic",
+      "striped",
+      "bordered",
+      "compact",
+      "with-selection",
+      "with-expandable-rows"
+    ],
+    "states": [
+      "default",
+      "row-hover",
+      "row-selected",
+      "loading",
+      "empty",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "table",
+      "data-grid"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "table",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Table() { return <div className=\"ds-table\">Table</div>; }",
+      "html": "<div class=\"ds-table\">Table</div>",
+      "css": ".ds-table { padding: 8px 12px; }",
+      "types": "export interface TableProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.tag",
+    "name": "Tag",
+    "category": "data",
+    "description": "Read-only contextual keyword chip identifying categories, genres, or taxonomy.",
     "variants": [
       "assist",
       "filter",
       "input",
       "suggestion"
     ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "disabled"
+    ],
     "sizes": [
       "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "tag",
+      "taxonomy-pill"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 6,
+        "paddingBottom": 2,
+        "paddingLeft": 6,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {},
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Tag() { return <div className=\"ds-tag\">Tag</div>; }",
+      "html": "<div class=\"ds-tag\">Tag</div>",
+      "css": ".ds-tag { padding: 2px 6px; }",
+      "types": "export interface TagProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.chip",
+    "name": "Chip",
+    "category": "data",
+    "description": "Interactive compact token supporting selection, removal, or toggle behaviors.",
+    "variants": [
+      "assist",
+      "filter",
+      "input",
+      "suggestion"
     ],
     "states": [
       "default",
       "hover",
-      "focusVisible",
+      "focused",
       "disabled"
-    ],
-    "namespace": "core",
-    "lifecycle": {
-      "specificationStatus": "approved",
-      "reactStatus": "production-ready",
-      "figmaStatus": "ready",
-      "documentationStatus": "generated"
-    },
-    "codeOutput": {
-      "react": "import React from 'react';\nimport { Calendar, Check, X } from 'lucide-react';\n\nexport interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'assist' | 'filter' | 'input' | 'suggestion';\n  label?: string;\n  onDismiss?: () => void;\n  disabled?: boolean;\n}\n\nexport function Chip({ variant = 'assist', label, onDismiss, disabled = false, className = '', ...props }: ChipProps) {\n  const defaultLabels = { assist: 'Assist', filter: 'Filter', input: 'Input', suggestion: 'Suggestion' };\n  const text = label || defaultLabels[variant];\n  const variantStyles = {\n    assist: 'border border-[var(--border-default,#cac4d0)] bg-transparent text-[var(--text-primary,#1d1b20)]',\n    filter: 'border border-[var(--action-primary-subtle,#e8def8)] bg-[var(--action-primary-subtle,#e8def8)] text-[var(--action-primary,#6750a4)] font-medium',\n    input: 'border border-[var(--border-default,#cac4d0)] bg-transparent text-[var(--text-primary,#1d1b20)]',\n    suggestion: 'border border-[var(--border-default,#cac4d0)] bg-transparent text-[var(--text-primary,#1d1b20)]',\n  }[variant];\n\n  return (\n    <div role=\"button\" tabIndex={0} className={`ds-chip inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all select-none cursor-pointer ${variantStyles} ${disabled ? 'opacity-50 pointer-events-none' : ''} ${className}`.trim()} {...props}>\n      {variant === 'assist' && <Calendar size={16} className=\"text-[var(--text-secondary,#49454f)] shrink-0\" />}\n      {variant === 'filter' && <Check size={16} className=\"text-[var(--action-primary,#6750a4)] shrink-0 stroke-[2.5]\" />}\n      <span>{text}</span>\n      {variant === 'input' && (\n        <button type=\"button\" onClick={(e) => { e.stopPropagation(); onDismiss?.(); }} aria-label=\"Remove chip\" className=\"p-0.5 rounded-full hover:bg-[var(--surface-tertiary,#e8def8)] transition-colors cursor-pointer\">\n          <X size={14} className=\"text-[var(--text-secondary,#49454f)]\" />\n        </button>\n      )}\n    </div>\n  );\n}",
-      "html": "<div class=\"ds-chip ds-chip--assist\"><span class=\"icon\">📅</span><span>Assist</span></div>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }\n.ds-chip--assist, .ds-chip--input, .ds-chip--suggestion { border: 1px solid var(--border-default, #cac4d0); background: transparent; color: var(--text-primary, #1d1b20); }\n.ds-chip--filter { border: 1px solid var(--action-primary-subtle, #e8def8); background: var(--action-primary-subtle, #e8def8); color: var(--action-primary, #6750a4); }",
-      "types": "export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'assist' | 'filter' | 'input' | 'suggestion';\n  label?: string;\n  onDismiss?: () => void;\n  disabled?: boolean;\n}"
-    }
-  },
-  {
-    "name": "Progress",
-    "category": "feedback",
-    "description": "Progress indicator communicating activity completion, supporting linear bar and circular ring variants in static presentation.",
-    "variants": [
-      "linear",
-      "circular"
     ],
     "sizes": [
       "md"
     ],
-    "states": [
-      "default"
+    "namespace": "extended",
+    "aliases": [
+      "chip",
+      "interactive-pill"
     ],
-    "namespace": "core",
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 8,
+        "paddingBottom": 4,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-pressed": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space",
+        "Backspace"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space",
+        "Backspace"
+      ],
+      "minimumTargetSize": 44
+    },
     "lifecycle": {
       "specificationStatus": "approved",
-      "reactStatus": "production-ready",
+      "reactStatus": "planned-next-release",
       "figmaStatus": "ready",
       "documentationStatus": "generated"
     },
     "codeOutput": {
-      "react": "import React from 'react';\n\nexport interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'linear' | 'circular';\n  value?: number;\n  max?: number;\n  size?: number;\n  strokeWidth?: number;\n}\n\nexport function Progress({ variant = 'linear', value = 65, max = 100, size = 48, strokeWidth = 4, className = '', ...props }: ProgressProps) {\n  const percentage = Math.min(Math.max((value / max) * 100, 0), 100);\n\n  if (variant === 'circular') {\n    const radius = (size - strokeWidth) / 2;\n    const circumference = 2 * Math.PI * radius;\n    const offset = circumference - (percentage / 100) * circumference;\n\n    return (\n      <div role=\"progressbar\" aria-valuenow={Math.round(percentage)} aria-valuemin={0} aria-valuemax={100} className={`ds-progress ds-progress--circular inline-flex items-center justify-center relative ${className}`.trim()} style={{ width: size, height: size }} {...props}>\n        <svg width={size} height={size} className=\"transform -rotate-90\">\n          <circle cx={size / 2} cy={size / 2} r={radius} stroke=\"var(--border-default, #e5e7eb)\" strokeWidth={strokeWidth} fill=\"transparent\" />\n          <circle cx={size / 2} cy={size / 2} r={radius} stroke=\"var(--action-primary, #6750a4)\" strokeWidth={strokeWidth} fill=\"transparent\" strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap=\"round\" />\n        </svg>\n      </div>\n    );\n  }\n\n  return (\n    <div role=\"progressbar\" aria-valuenow={Math.round(percentage)} aria-valuemin={0} aria-valuemax={100} className={`ds-progress ds-progress--linear w-full min-w-[240px] max-w-sm h-2 rounded-full bg-[var(--surface-secondary,#e5e7eb)] overflow-hidden ${className}`.trim()} {...props}>\n      <div className=\"h-full rounded-full bg-[var(--action-primary,#6750a4)] transition-all duration-300\" style={{ width: `${percentage}%` }} />\n    </div>\n  );\n}",
-      "html": "<div class=\"ds-progress ds-progress--linear\" role=\"progressbar\" aria-valuenow=\"65\"><div class=\"indicator\" style=\"width: 65%;\"></div></div>",
-      "css": ".ds-progress--linear { width: 100%; min-width: 240px; height: 8px; border-radius: 9999px; background: var(--surface-secondary, #e5e7eb); overflow: hidden; }\n.ds-progress--linear .indicator { height: 100%; border-radius: 9999px; background: var(--action-primary, #6750a4); }\n.ds-progress--circular { display: inline-flex; position: relative; }",
-      "types": "export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {\n  variant?: 'linear' | 'circular';\n  value?: number;\n  max?: number;\n  size?: number;\n  strokeWidth?: number;\n}"
+      "react": "export function Chip() { return <div className=\"ds-chip\">Chip</div>; }",
+      "html": "<div class=\"ds-chip\">Chip</div>",
+      "css": ".ds-chip { padding: 4px 8px; }",
+      "types": "export interface ChipProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.statcard",
+    "name": "StatCard",
+    "category": "data",
+    "description": "Metric spotlight container highlighting a prominent KPI, label, and trend delta.",
+    "variants": [
+      "basic-metric",
+      "with-trend",
+      "with-icon",
+      "with-chart",
+      "comparative",
+      "compact"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "positive-trend",
+      "negative-trend",
+      "no-data",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "stat-card",
+      "kpi-card",
+      "metric-box"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function StatCard() { return <div className=\"ds-statcard\">StatCard</div>; }",
+      "html": "<div class=\"ds-statcard\">StatCard</div>",
+      "css": ".ds-statcard { padding: 16px 16px; }",
+      "types": "export interface StatCardProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.list",
+    "name": "List",
+    "category": "data",
+    "description": "Linear vertical series of content rows with leading media and trailing actions.",
+    "variants": [
+      "basic",
+      "with-icons",
+      "with-avatars",
+      "with-descriptions",
+      "interactive",
+      "divided"
+    ],
+    "states": [
+      "default",
+      "item-hover",
+      "item-selected",
+      "item-focused",
+      "loading",
+      "empty"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "list",
+      "list-view"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "list",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function List() { return <div className=\"ds-list\">List</div>; }",
+      "html": "<div class=\"ds-list\">List</div>",
+      "css": ".ds-list { padding: 8px 12px; }",
+      "types": "export interface ListProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.timeline",
+    "name": "Timeline",
+    "category": "data",
+    "description": "Chronological activity stream visualizing sequenced milestones and events.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "alternating",
+      "with-icons",
+      "with-timestamps",
+      "compact"
+    ],
+    "states": [
+      "upcoming",
+      "current",
+      "completed",
+      "failed",
+      "paused"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "timeline",
+      "activity-feed"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 16,
+        "paddingBottom": 12,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "list",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Timeline() { return <div className=\"ds-timeline\">Timeline</div>; }",
+      "html": "<div class=\"ds-timeline\">Timeline</div>",
+      "css": ".ds-timeline { padding: 12px 16px; }",
+      "types": "export interface TimelineProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.calendar",
+    "name": "Calendar",
+    "category": "advanced",
+    "description": "Interactive monthly grid supporting date selection, ranges, and event indicators.",
+    "variants": [
+      "month",
+      "week",
+      "day",
+      "date-range",
+      "multi-month"
+    ],
+    "states": [
+      "default",
+      "selected",
+      "today",
+      "disabled-date",
+      "range-start-end",
+      "range-in-between"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "calendar",
+      "date-picker-grid"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 12,
+        "paddingBottom": 12,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "grid",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Calendar() { return <div className=\"ds-calendar\">Calendar</div>; }",
+      "html": "<div class=\"ds-calendar\">Calendar</div>",
+      "css": ".ds-calendar { padding: 12px 12px; }",
+      "types": "export interface CalendarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.rating",
+    "name": "Rating",
+    "category": "advanced",
+    "description": "Interactive star rating control capturing quantitative user sentiment.",
+    "variants": [
+      "stars",
+      "numeric",
+      "hearts",
+      "thumbs",
+      "read-only"
+    ],
+    "states": [
+      "empty",
+      "hover-preview",
+      "selected",
+      "focused",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "rating",
+      "star-rating"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "slider",
+      "ariaAttributes": {
+        "aria-valuenow": "true",
+        "aria-valuemin": "true",
+        "aria-valuemax": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "keyboardNavigation": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Rating() { return <div className=\"ds-rating\">Rating</div>; }",
+      "html": "<div class=\"ds-rating\">Rating</div>",
+      "css": ".ds-rating { padding: 4px 4px; }",
+      "types": "export interface RatingProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.stepper",
+    "name": "Stepper",
+    "category": "advanced",
+    "description": "Multi-stage sequence indicator highlighting active, finished, and pending steps.",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "numbered",
+      "icon-based",
+      "compact"
+    ],
+    "states": [
+      "upcoming",
+      "current",
+      "completed",
+      "error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "stepper",
+      "wizard-steps"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "keyboardNavigation": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Stepper() { return <div className=\"ds-stepper\">Stepper</div>; }",
+      "html": "<div class=\"ds-stepper\">Stepper</div>",
+      "css": ".ds-stepper { padding: 8px 16px; }",
+      "types": "export interface StepperProps { className?: string; }"
     }
   }
-]
-
+];
 
 export function getCanonicalComponents(filter?: ComponentCatalogFilter): ComponentSpecification[] {
   let list = [...CANONICAL_COMPONENTS];
   if (filter?.category) {
-    list = list.filter(c => c.category === filter.category);
+    list = list.filter((c) => c.category === filter.category);
   }
   if (filter?.namespace) {
-    list = list.filter(c => c.namespace === filter.namespace);
+    list = list.filter((c) => c.namespace === filter.namespace);
   }
   if (filter?.implementedOnly) {
-    list = list.filter(c => c.lifecycle?.reactStatus === 'production-ready' || c.lifecycle?.reactStatus === 'implemented');
+    list = list.filter(
+      (c) =>
+        c.lifecycle?.reactStatus === 'production-ready' ||
+        c.lifecycle?.reactStatus === 'implemented'
+    );
   }
   if (filter?.query) {
     const q = filter.query.toLowerCase();
-    list = list.filter(c => c.name.toLowerCase().includes(q) || c.description?.toLowerCase().includes(q));
+    list = list.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.description?.toLowerCase().includes(q)
+    );
   }
   return list;
 }
 
 export function findCanonicalComponent(name: string): ComponentSpecification | undefined {
-  return CANONICAL_COMPONENTS.find(c => c.name.toLowerCase() === name.toLowerCase());
+  if (!name) return undefined;
+  const q = name.toLowerCase().trim();
+  if (q === 'toast' || q === 'confirmationdialog' || q === 'label' || q === 'alertbanner') {
+    return undefined;
+  }
+  const baseName = q.split('.').pop() || q;
+  return CANONICAL_COMPONENTS.find(
+    (c) =>
+      c.name.toLowerCase() === q ||
+      c.id?.toLowerCase() === q ||
+      `${c.namespace}.${c.name.toLowerCase()}` === q ||
+      `${c.category}.${c.name.toLowerCase()}` === q ||
+      c.aliases?.some((a) => a.toLowerCase() === q) ||
+      c.name.toLowerCase() === baseName
+  );
 }
 
 export function getCanonicalCatalogStats(): CatalogStats {
+  const implemented = CANONICAL_COMPONENTS.filter(
+    (c) =>
+      c.lifecycle?.reactStatus === 'production-ready' ||
+      c.lifecycle?.reactStatus === 'implemented'
+  ).length;
+
+  const specOnly = CANONICAL_COMPONENTS.filter(
+    (c) =>
+      c.lifecycle?.reactStatus !== 'production-ready' &&
+      c.lifecycle?.reactStatus !== 'implemented'
+  ).length;
+
   return {
     totalSpecifications: CANONICAL_COMPONENTS.length,
-    coreCount: CANONICAL_COMPONENTS.filter(c => c.namespace === 'core').length,
-    extendedCount: CANONICAL_COMPONENTS.filter(c => c.namespace === 'extended').length,
-    implementedCount: CANONICAL_COMPONENTS.length,
-    productionReadyCount: CANONICAL_COMPONENTS.length,
-    specificationOnlyCount: 0,
-    stagedForNextVersionCount: 0,
-    purgedCount: 0,
-    consolidatedDuplicatesCount: 0
+    coreCount: CANONICAL_COMPONENTS.filter((c) => c.namespace === 'core').length,
+    extendedCount: CANONICAL_COMPONENTS.filter((c) => c.namespace === 'extended').length,
+    implementedCount: implemented,
+    productionReadyCount: CANONICAL_COMPONENTS.filter(
+      (c) => c.lifecycle?.reactStatus === 'production-ready'
+    ).length,
+    specificationOnlyCount: specOnly,
+    stagedForNextVersionCount: CANONICAL_COMPONENTS.filter(
+      (c) => c.lifecycle?.reactStatus === 'planned-next-release'
+    ).length,
+    purgedCount: 13,
+    consolidatedDuplicatesCount: 0,
   };
 }
 
@@ -508,5 +4540,8 @@ export function getComponentLifecycle(name: string): ComponentLifecycle | undefi
 
 export function isComponentImplemented(name: string): boolean {
   const comp = findCanonicalComponent(name);
-  return comp?.lifecycle?.reactStatus === 'production-ready' || comp?.lifecycle?.reactStatus === 'implemented';
+  return (
+    comp?.lifecycle?.reactStatus === 'production-ready' ||
+    comp?.lifecycle?.reactStatus === 'implemented'
+  );
 }

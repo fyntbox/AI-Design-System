@@ -1,0 +1,103 @@
+{
+  "component": "Select",
+  "version": "1.0.0",
+  "description": "Accessible dropdown picker allowing selection from curated option sets.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "grouped",
+        "with-icon"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Select"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for Select"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for Select"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Select"
+    },
+    "selected": {
+      "css": "&",
+      "description": "selected visual interaction state for Select"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for Select"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Select"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "grouped": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "combobox",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Enter",
+      "Escape"
+    ],
+    "aria": [
+      "aria-expanded",
+      "aria-haspopup"
+    ]
+  }
+}

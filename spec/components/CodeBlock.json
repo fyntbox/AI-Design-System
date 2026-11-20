@@ -1,0 +1,110 @@
+{
+  "component": "CodeBlock",
+  "version": "1.0.0",
+  "description": "Monospace code presentation container with syntax highlighting and line indicators.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-line-numbers",
+        "with-header",
+        "with-language-label",
+        "terminal",
+        "diff"
+      ],
+      "default": "default",
+      "description": "Visual variant style for CodeBlock"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for CodeBlock"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for CodeBlock"
+    },
+    "copied": {
+      "css": "&",
+      "description": "copied visual interaction state for CodeBlock"
+    },
+    "expanded": {
+      "css": "&",
+      "description": "expanded visual interaction state for CodeBlock"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for CodeBlock"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "16px",
+      "right": "16px",
+      "bottom": "16px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-line-numbers": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-header": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-language-label": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "terminal": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "diff": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

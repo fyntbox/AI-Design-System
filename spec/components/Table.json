@@ -1,0 +1,117 @@
+{
+  "component": "Table",
+  "version": "1.0.0",
+  "description": "Structured tabular grid visualizing relational data records in columns and rows.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "basic",
+        "striped",
+        "bordered",
+        "compact",
+        "with-selection",
+        "with-expandable-rows"
+      ],
+      "default": "basic",
+      "description": "Visual variant style for Table"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Table"
+    },
+    "row-hover": {
+      "css": "&",
+      "description": "row-hover visual interaction state for Table"
+    },
+    "row-selected": {
+      "css": "&",
+      "description": "row-selected visual interaction state for Table"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Table"
+    },
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for Table"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for Table"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "basic": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "striped": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "bordered": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-selection": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-expandable-rows": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "table",
+    "keyboard": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

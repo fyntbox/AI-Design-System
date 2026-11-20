@@ -1,0 +1,106 @@
+{
+  "component": "Tabs",
+  "version": "1.0.0",
+  "description": "Segmented navigation control alternating between layered views within a single context.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "underline",
+        "enclosed",
+        "pills",
+        "vertical",
+        "icon-label"
+      ],
+      "default": "underline",
+      "description": "Visual variant style for Tabs"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Tabs"
+    },
+    "active": {
+      "css": "&",
+      "description": "active visual interaction state for Tabs"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Tabs"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Tabs"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Tabs"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "16px",
+      "bottom": "8px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "underline": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "enclosed": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "pills": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "vertical": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "icon-label": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "tablist",
+    "keyboard": [
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "aria": [
+      "aria-selected"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "component": "Popover",
+  "version": "1.0.0",
+  "description": "Floating anchor-bound panel delivering contextual information or lightweight forms.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-header",
+        "with-footer",
+        "rich-content",
+        "interactive-form"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Popover"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for Popover"
+    },
+    "opening": {
+      "css": "&",
+      "description": "opening visual interaction state for Popover"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for Popover"
+    },
+    "closing": {
+      "css": "&",
+      "description": "closing visual interaction state for Popover"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Popover"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "12px",
+      "right": "12px",
+      "bottom": "12px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-header": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-footer": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "rich-content": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "interactive-form": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      "Escape"
+    ],
+    "aria": [
+      "aria-expanded"
+    ]
+  }
+}

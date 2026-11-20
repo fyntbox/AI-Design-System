@@ -1,0 +1,107 @@
+{
+  "component": "Accordion",
+  "version": "1.0.0",
+  "description": "Vertically stacked disclosure panels expanding and collapsing content sections.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "single-expand",
+        "multiple-expand",
+        "bordered",
+        "separated",
+        "flush"
+      ],
+      "default": "single-expand",
+      "description": "Visual variant style for Accordion"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "collapsed": {
+      "css": "&",
+      "description": "collapsed visual interaction state for Accordion"
+    },
+    "expanded": {
+      "css": "&",
+      "description": "expanded visual interaction state for Accordion"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Accordion"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Accordion"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Accordion"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "12px",
+      "right": "16px",
+      "bottom": "12px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "single-expand": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "multiple-expand": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "bordered": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "separated": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "flush": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Enter"
+    ],
+    "aria": [
+      "aria-expanded"
+    ]
+  }
+}

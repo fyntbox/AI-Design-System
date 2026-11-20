@@ -115,6 +115,10 @@ export const COMPONENT_SHOWCASES: Record<string, ComponentShowcase> = {
     ],
     states: [
       { id: 'default', label: 'Default', props: { state: 'default' }, interaction: { type: 'static' } },
+      { id: 'hover', label: 'Hover', props: { state: 'hover' }, interaction: { type: 'hover' } },
+      { id: 'focused', label: 'Focused', props: { state: 'focused', autoFocus: true }, interaction: { type: 'focus' } },
+      { id: 'disabled', label: 'Disabled', props: { state: 'disabled', disabled: true }, interaction: { type: 'static' } },
+      { id: 'error', label: 'Error', props: { state: 'error', error: true }, interaction: { type: 'error' } },
     ],
   },
 
@@ -176,6 +180,7 @@ export const COMPONENT_SHOWCASES: Record<string, ComponentShowcase> = {
     states: [
       { id: 'unchecked', label: 'Unchecked', props: {"state":"unchecked","checked":false}, interaction: { type: 'select' } },
       { id: 'checked', label: 'Checked', props: {"state":"checked","checked":true}, interaction: { type: 'select' } },
+      { id: 'indeterminate', label: 'Indeterminate', props: {"state":"indeterminate","indeterminate":true}, interaction: { type: 'select' } },
       { id: 'focused', label: 'Focused', props: {"state":"focused","autoFocus":true}, interaction: { type: 'focus' } },
       { id: 'disabled', label: 'Disabled', props: {"state":"disabled","disabled":true}, interaction: { type: 'static' } },
       { id: 'error', label: 'Error', props: {"state":"error","error":true}, interaction: { type: 'error' } },
@@ -1326,9 +1331,13 @@ export const HELPER_PRIMITIVE_MAPPINGS: Record<string, HelperPrimitiveMapping> =
 
 export function getComponentShowcase(nameOrId: string): ComponentShowcase | undefined {
   if (COMPONENT_SHOWCASES[nameOrId]) return COMPONENT_SHOWCASES[nameOrId]
-  const cleanId = nameOrId.toLowerCase().replace(/^component\./, '')
+  const targetName = nameOrId.toLowerCase().split('.').pop()?.replace(/-/g, '') || ''
   return Object.values(COMPONENT_SHOWCASES).find(
-    (s) => s.componentId === nameOrId || s.canonicalName.toLowerCase() === cleanId || s.componentId.toLowerCase() === nameOrId.toLowerCase()
+    (s) =>
+      s.componentId === nameOrId ||
+      s.componentId.toLowerCase() === nameOrId.toLowerCase() ||
+      s.canonicalName.toLowerCase() === nameOrId.toLowerCase() ||
+      s.canonicalName.toLowerCase().replace(/-/g, '') === targetName
   )
 }
 

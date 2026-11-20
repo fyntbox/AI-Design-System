@@ -1,96 +1,93 @@
 {
   "component": "RadioGroup",
   "version": "1.0.0",
-  "description": "Single-selection radio control allowing users to select one option from a mutually exclusive set, paired with connected label.",
+  "description": "Mutually exclusive set of circular selectors where picking one deselects others.",
   "anatomy": [
     "root",
-    "circle",
-    "dot",
-    "label"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["default", "selected"],
+      "values": [
+        "default",
+        "selected"
+      ],
       "default": "default",
-      "description": "Selection state of the individual radio option"
-    },
-    "label": {
-      "type": "string",
-      "optional": true,
-      "default": "Radio option",
-      "description": "Label text explaining the selection choice"
+      "description": "Visual variant style for RadioGroup"
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "optional": true,
-      "description": "Disables interaction and applies muted opacity"
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
     }
   },
   "states": {
-    "default": {
+    "unselected": {
       "css": "&",
-      "description": "Unselected idle rest state"
+      "description": "unselected visual interaction state for RadioGroup"
     },
     "selected": {
-      "css": "&[aria-checked='true'], &.selected",
-      "description": "Selected state with concentric inner colored dot"
+      "css": "&",
+      "description": "selected visual interaction state for RadioGroup"
     },
-    "focusVisible": {
-      "css": "&:focus-visible",
-      "description": "Accessible focus ring indicator"
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for RadioGroup"
     },
     "disabled": {
-      "css": "&:disabled, &[aria-disabled='true']",
-      "description": "Disabled inert state"
+      "css": "&",
+      "description": "disabled visual interaction state for RadioGroup"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for RadioGroup"
     }
   },
   "layout": {
     "direction": "horizontal",
     "alignment": "center",
-    "gap": "12px",
+    "gap": "8px",
     "padding": {
-      "top": "0px",
-      "right": "0px",
-      "bottom": "0px",
-      "left": "0px"
+      "top": "2px",
+      "right": "2px",
+      "bottom": "2px",
+      "left": "2px"
     },
-    "minHeight": "20px",
     "touchTarget": "44px"
   },
   "styles": {
-    "circleSize": "20px",
-    "dotSize": "10px",
-    "borderRadius": "9999px",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "default": {
-        "backgroundColor": "transparent",
-        "borderColor": "var(--border-strong, #49454f)",
-        "color": "var(--text-primary, #1d1b20)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "selected": {
-        "backgroundColor": "transparent",
-        "borderColor": "var(--action-primary, #6750a4)",
-        "dotColor": "var(--action-primary, #6750a4)",
-        "color": "var(--text-primary, #1d1b20)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "longLabel": "Label text wraps across multiple lines with circle aligned to top.",
-    "noLabel": "Requires aria-label on radio element if label is omitted.",
-    "minWidth": "Touch envelope satisfies WCAG 44px hit boundary."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
-    "role": "radio",
-    "keyboard": ["ArrowUp and ArrowLeft select previous option", "ArrowDown and ArrowRight select next option", "Space selects active option"],
+    "role": "radiogroup",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "ArrowRight",
+      "ArrowLeft"
+    ],
     "aria": [
-      "aria-checked='true' when selected",
-      "aria-disabled='true' when disabled",
-      "role='radiogroup' on outer container"
+      "aria-checked"
     ]
   }
 }

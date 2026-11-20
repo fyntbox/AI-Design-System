@@ -1,0 +1,110 @@
+{
+  "component": "FileUpload",
+  "version": "1.0.0",
+  "description": "Drag-and-drop file staging zone supporting browser file system selection.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "dropzone",
+        "button-trigger",
+        "compact",
+        "single-file",
+        "multiple-files"
+      ],
+      "default": "dropzone",
+      "description": "Visual variant style for FileUpload"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for FileUpload"
+    },
+    "drag-over": {
+      "css": "&",
+      "description": "drag-over visual interaction state for FileUpload"
+    },
+    "uploading": {
+      "css": "&",
+      "description": "uploading visual interaction state for FileUpload"
+    },
+    "uploaded": {
+      "css": "&",
+      "description": "uploaded visual interaction state for FileUpload"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for FileUpload"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for FileUpload"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "24px",
+      "right": "24px",
+      "bottom": "24px",
+      "left": "24px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "dropzone": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "button-trigger": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "single-file": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "multiple-files": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

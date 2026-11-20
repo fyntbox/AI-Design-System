@@ -1,0 +1,110 @@
+{
+  "component": "ChartContainer",
+  "version": "1.0.0",
+  "description": "Responsive canvas enclosure managing aspect ratios and legends for data charts.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "line-chart",
+        "bar-chart",
+        "area-chart",
+        "pie-donut-chart",
+        "mixed-chart",
+        "compact-chart"
+      ],
+      "default": "line-chart",
+      "description": "Visual variant style for ChartContainer"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "loaded": {
+      "css": "&",
+      "description": "loaded visual interaction state for ChartContainer"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for ChartContainer"
+    },
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for ChartContainer"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for ChartContainer"
+    },
+    "interactive-hovered-data-point": {
+      "css": "&",
+      "description": "interactive-hovered-data-point visual interaction state for ChartContainer"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "16px",
+      "right": "16px",
+      "bottom": "16px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "line-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "bar-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "area-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "pie-donut-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "mixed-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

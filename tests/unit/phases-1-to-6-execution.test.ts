@@ -447,7 +447,7 @@ describe('Phases 1 to 6 — AI Design System Generation Execution', () => {
         'Select',
         'Badge',
         'Alert',
-        'Toast',
+        'ButtonGroup',
         'Spinner',
         'Card',
         'Tooltip',

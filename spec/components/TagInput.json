@@ -1,0 +1,111 @@
+{
+  "component": "TagInput",
+  "version": "1.0.0",
+  "description": "Tokenized text entry permitting entry, chip creation, and deletion of multiple keywords.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-suggestions",
+        "compact",
+        "with-leading-icon",
+        "chip-based"
+      ],
+      "default": "default",
+      "description": "Visual variant style for TagInput"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for TagInput"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for TagInput"
+    },
+    "typing": {
+      "css": "&",
+      "description": "typing visual interaction state for TagInput"
+    },
+    "tag-added": {
+      "css": "&",
+      "description": "tag-added visual interaction state for TagInput"
+    },
+    "validation-error": {
+      "css": "&",
+      "description": "validation-error visual interaction state for TagInput"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for TagInput"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "6px",
+      "right": "8px",
+      "bottom": "6px",
+      "left": "8px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-suggestions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-leading-icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "chip-based": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      "Enter",
+      "Backspace",
+      "Comma"
+    ],
+    "aria": [
+      "aria-describedby"
+    ]
+  }
+}

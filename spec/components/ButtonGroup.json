@@ -1,0 +1,110 @@
+{
+  "component": "ButtonGroup",
+  "version": "1.0.0",
+  "description": "Group of related action buttons rendered horizontally, vertically, or segmented.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical",
+        "segmented",
+        "attached",
+        "spaced"
+      ],
+      "default": "horizontal",
+      "description": "Visual variant style for ButtonGroup"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for ButtonGroup"
+    },
+    "item-hover": {
+      "css": "&",
+      "description": "item-hover visual interaction state for ButtonGroup"
+    },
+    "item-pressed": {
+      "css": "&",
+      "description": "item-pressed visual interaction state for ButtonGroup"
+    },
+    "item-focused": {
+      "css": "&",
+      "description": "item-focused visual interaction state for ButtonGroup"
+    },
+    "item-disabled": {
+      "css": "&",
+      "description": "item-disabled visual interaction state for ButtonGroup"
+    },
+    "item-selected": {
+      "css": "&",
+      "description": "item-selected visual interaction state for ButtonGroup"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "horizontal": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "vertical": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "segmented": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "attached": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "spaced": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "group",
+    "keyboard": [
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

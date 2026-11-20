@@ -1,0 +1,78 @@
+{
+  "component": "Link",
+  "version": "1.0.0",
+  "description": "Navigation link for internal and external destinations.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "underline"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Link"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Link"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Link"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "underline": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "link",
+    "keyboard": [
+      "Enter"
+    ],
+    "aria": [
+      "aria-current"
+    ]
+  }
+}

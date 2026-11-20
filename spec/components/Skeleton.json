@@ -1,0 +1,99 @@
+{
+  "component": "Skeleton",
+  "version": "1.0.0",
+  "description": "Subtle placeholder wireframe mirroring component geometry during content fetch.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "text",
+        "circle",
+        "rectangle",
+        "card",
+        "avatar",
+        "list"
+      ],
+      "default": "text",
+      "description": "Visual variant style for Skeleton"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Skeleton"
+    },
+    "loaded-replaced": {
+      "css": "&",
+      "description": "loaded-replaced visual interaction state for Skeleton"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "text": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "circle": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "rectangle": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "card": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "avatar": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "list": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-busy",
+      "aria-live"
+    ]
+  }
+}

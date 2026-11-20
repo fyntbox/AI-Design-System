@@ -10,6 +10,8 @@
  *   - Real-time drift detection inside the Figma sandbox
  */
 
+import { extractNodeTree } from './extract-tree'
+
 // Show the plugin UI
 figma.showUI(__html__, { width: 480, height: 640, title: 'ADS — AI Design System' })
 
@@ -1212,6 +1214,22 @@ figma.ui.onmessage = async (msg: { type: string; payload?: any }) => {
       case 'EXPORT_FIGMA_VARIABLES':
         await exportFigmaVariables()
         break
+
+      case 'EXTRACT_NODE_TREE': {
+        const selection = figma.currentPage.selection
+        if (selection.length === 0) {
+          figma.notify('Please select a Frame on canvas to extract.', { error: true })
+          figma.ui.postMessage({ type: 'EXTRACT_NODE_TREE_ERROR', error: 'No frame selected' })
+          break
+        }
+        const tree = extractNodeTree(selection[0])
+        figma.ui.postMessage({
+          type: 'EXTRACT_NODE_TREE_SUCCESS',
+          payload: { nodeTree: tree },
+        })
+        figma.notify(`Extracted node tree: "${tree.name}"`)
+        break
+      }
 
       case 'CLOSE_PLUGIN':
         figma.closePlugin()

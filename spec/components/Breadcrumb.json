@@ -1,0 +1,101 @@
+{
+  "component": "Breadcrumb",
+  "version": "1.0.0",
+  "description": "Linear navigational pathway illustrating hierarchy and parental relationships.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-icons",
+        "compact",
+        "collapsed",
+        "with-dropdown"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Breadcrumb"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Breadcrumb"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Breadcrumb"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Breadcrumb"
+    },
+    "current-page": {
+      "css": "&",
+      "description": "current-page visual interaction state for Breadcrumb"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icons": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "collapsed": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-dropdown": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "navigation",
+    "keyboard": [
+      "Enter"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

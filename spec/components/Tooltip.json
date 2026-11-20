@@ -1,0 +1,102 @@
+{
+  "component": "Tooltip",
+  "version": "1.0.0",
+  "description": "Transient popup displaying informative text on hover or keyboard focus.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "with-arrow",
+        "rich-content"
+      ],
+      "default": "top",
+      "description": "Visual variant style for Tooltip"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "hidden": {
+      "css": "&",
+      "description": "hidden visual interaction state for Tooltip"
+    },
+    "visible": {
+      "css": "&",
+      "description": "visible visual interaction state for Tooltip"
+    },
+    "focus-triggered": {
+      "css": "&",
+      "description": "focus-triggered visual interaction state for Tooltip"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "8px",
+      "bottom": "4px",
+      "left": "8px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "top": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "bottom": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "left": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "right": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-arrow": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "rich-content": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "tooltip",
+    "keyboard": [
+      "Escape"
+    ],
+    "aria": [
+      "aria-describedby"
+    ]
+  }
+}

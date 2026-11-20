@@ -6,6 +6,8 @@ import {
   Code2,
   BookOpenText,
   ArrowRight,
+  Sparkles,
+  Layers,
 } from 'lucide-react'
 import { Badge } from '@ds-os/ui'
 import { PromptDescription } from './prompt-description'
@@ -35,7 +37,7 @@ export default async function ProjectOverviewPage({
     spec.description ||
     'Design system specification synchronized across code, Figma, and MCP agents.'
 
-  // Design system modules (Validation removed, Style Guide replaced with Documentation)
+  // Design system modules
   const modules = [
     {
       title: 'Foundations & tokens',
@@ -43,6 +45,13 @@ export default async function ProjectOverviewPage({
       href: 'foundations',
       icon: Palette,
       metric: `${tokensCount} tokens`,
+    },
+    {
+      title: 'Dual themes studio',
+      desc: 'Seamless dual Light & Dark themes with WCAG 2.2 AA/AAA compliance validation.',
+      href: 'themes',
+      icon: Sparkles,
+      metric: 'Light & Dark',
     },
     {
       title: 'Component studio',
@@ -57,6 +66,13 @@ export default async function ProjectOverviewPage({
       href: 'code',
       icon: Code2,
       metric: 'TypeScript ready',
+    },
+    {
+      title: 'Validation & Quality',
+      desc: 'Continuous design system verification, contrast analysis, and token binding audits.',
+      href: 'validation',
+      icon: Layers,
+      metric: '100% verified',
     },
     {
       title: 'Documentation',

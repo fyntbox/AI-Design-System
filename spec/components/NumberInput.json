@@ -1,0 +1,112 @@
+{
+  "component": "NumberInput",
+  "version": "1.0.0",
+  "description": "Specialized numerical entry control with integrated increment and decrement steppers.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-steppers",
+        "compact",
+        "with-unit",
+        "without-steppers"
+      ],
+      "default": "default",
+      "description": "Visual variant style for NumberInput"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for NumberInput"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for NumberInput"
+    },
+    "value-entered": {
+      "css": "&",
+      "description": "value-entered visual interaction state for NumberInput"
+    },
+    "minimum-maximum-reached": {
+      "css": "&",
+      "description": "minimum-maximum-reached visual interaction state for NumberInput"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for NumberInput"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for NumberInput"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-steppers": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-unit": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "without-steppers": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "spinbutton",
+    "keyboard": [
+      "ArrowUp",
+      "ArrowDown"
+    ],
+    "aria": [
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-valuemax"
+    ]
+  }
+}

@@ -1,56 +1,61 @@
 {
   "component": "IconButton",
   "version": "1.0.0",
-  "description": "Interactive action button featuring a leading icon glyph paired with a text label.",
+  "description": "Interactive action button featuring an icon glyph paired with a text label.",
   "anatomy": [
     "root",
-    "icon",
-    "label"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["primary", "secondary", "outline", "ghost", "danger", "focus"],
+      "values": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger",
+        "focus"
+      ],
       "default": "primary",
-      "description": "Visual weight and surface treatment"
-    },
-    "icon": {
-      "type": "slot",
-      "optional": false,
-      "description": "Leading icon element (e.g. glyph or SVG)"
-    },
-    "label": {
-      "type": "string",
-      "optional": false,
-      "description": "Descriptive text label accompanying the icon"
+      "description": "Visual variant style for IconButton"
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "optional": true,
-      "description": "Disables interaction and applies muted styling"
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
-      "css": "&:not(:hover):not(:active):not(:disabled)",
-      "description": "Rest state"
+      "css": "&",
+      "description": "default visual interaction state for IconButton"
     },
     "hover": {
-      "css": "&:hover:not(:disabled)",
-      "description": "Hover state"
+      "css": "&",
+      "description": "hover visual interaction state for IconButton"
     },
-    "active": {
-      "css": "&:active:not(:disabled)",
-      "description": "Pressed state"
+    "pressed": {
+      "css": "&",
+      "description": "pressed visual interaction state for IconButton"
     },
-    "focusVisible": {
-      "css": "&:focus-visible",
-      "description": "Focus ring"
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for IconButton"
     },
     "disabled": {
-      "css": "&:disabled, &[aria-disabled='true']",
-      "description": "Disabled state"
+      "css": "&",
+      "description": "disabled visual interaction state for IconButton"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for IconButton"
     }
   },
   "layout": {
@@ -59,53 +64,53 @@
     "gap": "8px",
     "padding": {
       "top": "8px",
-      "right": "16px",
+      "right": "8px",
       "bottom": "8px",
-      "left": "12px"
+      "left": "8px"
     },
-    "minHeight": "36px",
     "touchTarget": "44px"
   },
   "styles": {
-    "borderRadius": "var(--radius-md, 6px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
-    "fontWeight": "500",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "primary": {
-        "backgroundColor": "var(--action-primary, #635bff)",
-        "color": "var(--action-primary-foreground, #ffffff)",
-        "borderColor": "transparent"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "secondary": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "color": "var(--text-primary, #111827)",
-        "borderColor": "var(--border-default, #e5e7eb)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "outline": {
-        "backgroundColor": "transparent",
-        "color": "var(--text-primary, #111827)",
-        "borderColor": "var(--border-default, #e5e7eb)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "ghost": {
-        "backgroundColor": "transparent",
-        "color": "var(--text-secondary, #4b5563)",
-        "borderColor": "transparent"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "danger": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "focus": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "longLabel": "Label text wraps or truncates depending on container.",
-    "noLabel": "Icon button must include descriptive label or aria-label.",
-    "minWidth": "Maintains minimum 44px touch target."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "button",
-    "keyboard": ["Enter activates button", "Space activates button"],
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
     "aria": [
-      "aria-label reflects the combined icon action and text label",
-      "aria-disabled='true' when disabled"
+      "aria-label",
+      "aria-disabled"
     ]
   }
 }
-

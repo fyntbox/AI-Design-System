@@ -1,0 +1,84 @@
+{
+  "component": "Spinner",
+  "version": "1.0.0",
+  "description": "Animated circular glyph indicating indeterminate background computation.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "small",
+      "description": "Visual variant style for Spinner"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "spinning": {
+      "css": "&",
+      "description": "spinning visual interaction state for Spinner"
+    },
+    "reduced-motion": {
+      "css": "&",
+      "description": "reduced-motion visual interaction state for Spinner"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "small": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "medium": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "large": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-live",
+      "aria-label"
+    ]
+  }
+}

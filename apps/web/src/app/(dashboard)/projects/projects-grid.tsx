@@ -132,12 +132,14 @@ export function ProjectsGrid({ initialProjects }: { initialProjects: ProjectReco
           <p className="mt-1 text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
             Create your first design system with automated tokens, dual themes, and React components.
           </p>
-          <Button asChild size="sm" className="mt-5 gap-2">
-            <Link href="/projects/new">
-              <PlusCircle size={14} />
-              <span>Create Design System</span>
-            </Link>
-          </Button>
+          <div className="mt-5 flex justify-center">
+            <Button asChild size="sm" className="btn-primary-action gap-2 shadow-xs w-auto">
+              <Link href="/projects/new" className="inline-flex items-center gap-2">
+                <PlusCircle size={14} className="shrink-0" />
+                <span className="font-medium">Create Design System</span>
+              </Link>
+            </Button>
+          </div>
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-5">

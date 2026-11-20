@@ -1,0 +1,110 @@
+{
+  "component": "Pagination",
+  "version": "1.0.0",
+  "description": "Sequential page navigation controls for large tabular or card datasets.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "numbered",
+        "previous-next",
+        "compact",
+        "with-page-size",
+        "cursor-based"
+      ],
+      "default": "numbered",
+      "description": "Visual variant style for Pagination"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Pagination"
+    },
+    "first-page": {
+      "css": "&",
+      "description": "first-page visual interaction state for Pagination"
+    },
+    "middle-page": {
+      "css": "&",
+      "description": "middle-page visual interaction state for Pagination"
+    },
+    "last-page": {
+      "css": "&",
+      "description": "last-page visual interaction state for Pagination"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Pagination"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Pagination"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "numbered": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "previous-next": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-page-size": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "cursor-based": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "navigation",
+    "keyboard": [
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

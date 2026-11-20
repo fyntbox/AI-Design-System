@@ -357,7 +357,7 @@ export function IntentReviewView({
               {(strategy?.decisions || []).slice(0, 5).map((dec: any) => (
                 <div
                   key={dec.decisionId}
-                  className="flex items-start gap-3 p-3 rounded-[var(--radius-sm,6px)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-xs cursor-default select-none focus:outline-none"
+                  className="flex items-start gap-3 p-3 rounded-[var(--radius-sm,6px)] border border-[var(--border-default)] bg-[var(--surface-secondary)] text-xs cursor-default select-none focus:outline-none focus:border-[var(--border-default)] active:border-[var(--border-default)]"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="flex-1 space-y-0.5">

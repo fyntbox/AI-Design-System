@@ -1,0 +1,104 @@
+{
+  "component": "ScrollArea",
+  "version": "1.0.0",
+  "description": "Custom scrollable container providing unified scrollbar styling across platforms.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal",
+        "both-directions",
+        "hidden-scrollbar",
+        "custom-scrollbar"
+      ],
+      "default": "vertical",
+      "description": "Visual variant style for ScrollArea"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "idle": {
+      "css": "&",
+      "description": "idle visual interaction state for ScrollArea"
+    },
+    "scrolling": {
+      "css": "&",
+      "description": "scrolling visual interaction state for ScrollArea"
+    },
+    "at-start": {
+      "css": "&",
+      "description": "at-start visual interaction state for ScrollArea"
+    },
+    "at-end": {
+      "css": "&",
+      "description": "at-end visual interaction state for ScrollArea"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "vertical": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "horizontal": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "both-directions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "hidden-scrollbar": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "custom-scrollbar": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "PageDown",
+      "PageUp"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

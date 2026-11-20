@@ -1,89 +1,84 @@
 {
   "component": "Alert",
   "version": "1.0.0",
-  "description": "High-contrast feedback notification callout communicating critical status updates across info, success, warning, and error variants.",
+  "description": "Prominent contextual banner conveying critical system messages.",
   "anatomy": [
     "root",
-    "icon",
-    "title",
-    "description"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["info", "success", "warning", "error"],
-      "default": "info",
-      "description": "Feedback severity level determining color palette and icon"
+      "values": [
+        "success",
+        "error",
+        "warning",
+        "info"
+      ],
+      "default": "success",
+      "description": "Visual variant style for Alert"
     },
-    "title": {
-      "type": "string",
-      "optional": false,
-      "description": "Bold headline summarizing the notification"
-    },
-    "description": {
-      "type": "string",
+    "disabled": {
+      "type": "boolean",
+      "default": false,
       "optional": true,
-      "description": "Detailed explanation or recommended next action"
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
       "css": "&",
-      "description": "Rest display state"
+      "description": "default visual interaction state for Alert"
     }
   },
   "layout": {
     "direction": "horizontal",
-    "alignment": "start",
-    "gap": "12px",
+    "alignment": "center",
+    "gap": "8px",
     "padding": {
       "top": "12px",
       "right": "16px",
       "bottom": "12px",
       "left": "16px"
     },
-    "minHeight": "48px",
     "touchTarget": "44px"
   },
   "styles": {
-    "minWidth": "350px",
-    "borderRadius": "var(--radius-lg, 8px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "13px",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
-      "info": {
-        "backgroundColor": "var(--surface-info-subtle, #eff6ff)",
-        "borderColor": "var(--border-info-subtle, #bfdbfe)",
-        "color": "var(--text-info, #1e40af)"
-      },
       "success": {
-        "backgroundColor": "var(--surface-success-subtle, #ecfdf5)",
-        "borderColor": "var(--border-success-subtle, #a7f3d0)",
-        "color": "var(--text-success, #065f46)"
-      },
-      "warning": {
-        "backgroundColor": "var(--surface-warning-subtle, #fffbeb)",
-        "borderColor": "var(--border-warning-subtle, #fde68a)",
-        "color": "var(--text-warning, #92400e)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "error": {
-        "backgroundColor": "var(--surface-danger-subtle, #fef2f2)",
-        "borderColor": "var(--border-danger-subtle, #fecaca)",
-        "color": "var(--text-danger, #991b1b)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "warning": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "info": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "minWidth": "Maintains minimum width of 350px for readability.",
-    "longContent": "Description flows multiline without overflowing boundary."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "alert",
-    "keyboard": [],
+    "keyboard": [
+      "Escape"
+    ],
     "aria": [
-      "role='alert' for error and warning variants",
-      "role='status' for info and success variants"
+      "aria-live"
     ]
   }
 }
-

@@ -1,0 +1,114 @@
+{
+  "component": "StatCard",
+  "version": "1.0.0",
+  "description": "Metric spotlight container highlighting a prominent KPI, label, and trend delta.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "basic-metric",
+        "with-trend",
+        "with-icon",
+        "with-chart",
+        "comparative",
+        "compact"
+      ],
+      "default": "basic-metric",
+      "description": "Visual variant style for StatCard"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for StatCard"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for StatCard"
+    },
+    "positive-trend": {
+      "css": "&",
+      "description": "positive-trend visual interaction state for StatCard"
+    },
+    "negative-trend": {
+      "css": "&",
+      "description": "negative-trend visual interaction state for StatCard"
+    },
+    "no-data": {
+      "css": "&",
+      "description": "no-data visual interaction state for StatCard"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for StatCard"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "16px",
+      "right": "16px",
+      "bottom": "16px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "basic-metric": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-trend": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-chart": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "comparative": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "region",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

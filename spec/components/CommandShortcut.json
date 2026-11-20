@@ -1,0 +1,95 @@
+{
+  "component": "CommandShortcut",
+  "version": "1.0.0",
+  "description": "Inline badge glyph portraying keyboard shortcut key combinations.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "single-key",
+        "key-combination",
+        "platform-specific",
+        "inline",
+        "compact"
+      ],
+      "default": "single-key",
+      "description": "Visual variant style for CommandShortcut"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for CommandShortcut"
+    },
+    "active-pressed": {
+      "css": "&",
+      "description": "active-pressed visual interaction state for CommandShortcut"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for CommandShortcut"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "2px",
+      "right": "4px",
+      "bottom": "2px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "single-key": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "key-combination": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "platform-specific": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "inline": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "presentation",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "component": "DropdownMenu",
+  "version": "1.0.0",
+  "description": "Contextual disclosure overlay listing hierarchical actions and navigation destinations.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-icons",
+        "with-separators",
+        "with-descriptions",
+        "nested",
+        "destructive-actions"
+      ],
+      "default": "default",
+      "description": "Visual variant style for DropdownMenu"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for DropdownMenu"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for DropdownMenu"
+    },
+    "item-hover": {
+      "css": "&",
+      "description": "item-hover visual interaction state for DropdownMenu"
+    },
+    "item-focused": {
+      "css": "&",
+      "description": "item-focused visual interaction state for DropdownMenu"
+    },
+    "item-disabled": {
+      "css": "&",
+      "description": "item-disabled visual interaction state for DropdownMenu"
+    },
+    "submenu-open": {
+      "css": "&",
+      "description": "submenu-open visual interaction state for DropdownMenu"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icons": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-separators": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-descriptions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "nested": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "destructive-actions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "menu",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Escape"
+    ],
+    "aria": [
+      "aria-haspopup",
+      "aria-expanded"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "component": "Calendar",
+  "version": "1.0.0",
+  "description": "Interactive monthly grid supporting date selection, ranges, and event indicators.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "month",
+        "week",
+        "day",
+        "date-range",
+        "multi-month"
+      ],
+      "default": "month",
+      "description": "Visual variant style for Calendar"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Calendar"
+    },
+    "selected": {
+      "css": "&",
+      "description": "selected visual interaction state for Calendar"
+    },
+    "today": {
+      "css": "&",
+      "description": "today visual interaction state for Calendar"
+    },
+    "disabled-date": {
+      "css": "&",
+      "description": "disabled-date visual interaction state for Calendar"
+    },
+    "range-start-end": {
+      "css": "&",
+      "description": "range-start-end visual interaction state for Calendar"
+    },
+    "range-in-between": {
+      "css": "&",
+      "description": "range-in-between visual interaction state for Calendar"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "12px",
+      "right": "12px",
+      "bottom": "12px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "month": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "week": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "day": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "date-range": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "multi-month": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "grid",
+    "keyboard": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

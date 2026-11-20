@@ -1,0 +1,112 @@
+{
+  "component": "CommandPalette",
+  "version": "1.0.0",
+  "description": "Modal command prompt offering fuzzy-search execution of system-wide workflows.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-categories",
+        "with-recent-commands",
+        "with-keyboard-shortcuts",
+        "with-descriptions"
+      ],
+      "default": "default",
+      "description": "Visual variant style for CommandPalette"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for CommandPalette"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for CommandPalette"
+    },
+    "searching": {
+      "css": "&",
+      "description": "searching visual interaction state for CommandPalette"
+    },
+    "results-available": {
+      "css": "&",
+      "description": "results-available visual interaction state for CommandPalette"
+    },
+    "no-results": {
+      "css": "&",
+      "description": "no-results visual interaction state for CommandPalette"
+    },
+    "command-executing": {
+      "css": "&",
+      "description": "command-executing visual interaction state for CommandPalette"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "16px",
+      "right": "16px",
+      "bottom": "16px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-categories": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-recent-commands": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-keyboard-shortcuts": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-descriptions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "combobox",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Enter",
+      "Escape"
+    ],
+    "aria": [
+      "aria-autocomplete"
+    ]
+  }
+}

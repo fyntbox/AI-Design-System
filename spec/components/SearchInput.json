@@ -1,51 +1,41 @@
 {
   "component": "SearchInput",
   "version": "1.0.0",
-  "description": "Specialized search field featuring a leading search glyph paired with placeholder label, width of at least 350px, and keyboard shortcut support.",
+  "description": "Specialized input field with search icon adornment and clear trigger.",
   "anatomy": [
     "root",
-    "searchIcon",
-    "input",
-    "shortcutBadge"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["default", "filled", "with-shortcut", "focus", "error", "read-only"],
+      "values": [
+        "default",
+        "filled",
+        "with-shortcut",
+        "focus",
+        "error",
+        "read-only"
+      ],
       "default": "default",
-      "description": "Surface background and visual styling"
-    },
-    "placeholder": {
-      "type": "string",
-      "default": "Search documentation, components...",
-      "optional": true,
-      "description": "Search placeholder label"
-    },
-    "shortcut": {
-      "type": "string",
-      "default": "⌘K",
-      "optional": true,
-      "description": "Trailing keyboard shortcut indicator"
+      "description": "Visual variant style for SearchInput"
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "optional": true,
-      "description": "Disables interaction"
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
-      "css": "&:not(:focus-within):not(:disabled)",
-      "description": "Rest state"
-    },
-    "focus": {
-      "css": "&:focus-within",
-      "description": "Active focus state"
-    },
-    "disabled": {
-      "css": "&:has(:disabled)",
-      "description": "Disabled state"
+      "css": "&",
+      "description": "default visual interaction state for SearchInput"
     }
   },
   "layout": {
@@ -58,43 +48,48 @@
       "bottom": "8px",
       "left": "12px"
     },
-    "minHeight": "38px",
     "touchTarget": "44px"
   },
   "styles": {
-    "minWidth": "350px",
-    "borderRadius": "var(--radius-md, 6px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "default": {
-        "backgroundColor": "var(--surface-primary, #ffffff)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "filled": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "with-shortcut": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "focus": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "error": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "read-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "minWidth": "Container maintains minimum width of 350px.",
-    "noLabel": "Accessible name provided via aria-label='Search'."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "searchbox",
-    "keyboard": ["Tab focuses search input", "Escape clears query"],
+    "keyboard": [
+      "Enter",
+      "Escape"
+    ],
     "aria": [
-      "aria-label='Search'",
-      "role='searchbox'"
+      "aria-label"
     ]
   }
 }
-

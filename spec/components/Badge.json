@@ -1,0 +1,93 @@
+{
+  "component": "Badge",
+  "version": "1.0.0",
+  "description": "Compact status descriptor displaying metadata, counts, or categorization.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "solid",
+        "outline",
+        "with-icon",
+        "without-icon",
+        "hover"
+      ],
+      "default": "solid",
+      "description": "Visual variant style for Badge"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Badge"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Badge"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "2px",
+      "right": "8px",
+      "bottom": "2px",
+      "left": "8px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "solid": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "outline": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "without-icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "hover": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

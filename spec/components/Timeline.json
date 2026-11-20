@@ -1,0 +1,110 @@
+{
+  "component": "Timeline",
+  "version": "1.0.0",
+  "description": "Chronological activity stream visualizing sequenced milestones and events.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal",
+        "alternating",
+        "with-icons",
+        "with-timestamps",
+        "compact"
+      ],
+      "default": "vertical",
+      "description": "Visual variant style for Timeline"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "upcoming": {
+      "css": "&",
+      "description": "upcoming visual interaction state for Timeline"
+    },
+    "current": {
+      "css": "&",
+      "description": "current visual interaction state for Timeline"
+    },
+    "completed": {
+      "css": "&",
+      "description": "completed visual interaction state for Timeline"
+    },
+    "failed": {
+      "css": "&",
+      "description": "failed visual interaction state for Timeline"
+    },
+    "paused": {
+      "css": "&",
+      "description": "paused visual interaction state for Timeline"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "12px",
+      "right": "16px",
+      "bottom": "12px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "vertical": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "horizontal": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "alternating": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icons": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-timestamps": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "list",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

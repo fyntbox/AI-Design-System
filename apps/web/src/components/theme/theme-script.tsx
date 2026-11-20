@@ -15,9 +15,15 @@ export function ThemeScript() {
       }
       document.documentElement.dataset.theme = resolved;
       document.documentElement.style.colorScheme = resolved;
+      if (resolved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
     } catch (e) {
       document.documentElement.dataset.theme = 'light';
       document.documentElement.style.colorScheme = 'light';
+      document.documentElement.classList.remove('dark');
     }
   })();`
 

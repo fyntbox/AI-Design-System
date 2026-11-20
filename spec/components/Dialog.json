@@ -1,0 +1,110 @@
+{
+  "component": "Dialog",
+  "version": "1.0.0",
+  "description": "Accessible modal dialog interrupting user workflows for critical decisions.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large",
+        "full-screen",
+        "form-dialog"
+      ],
+      "default": "small",
+      "description": "Visual variant style for Dialog"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for Dialog"
+    },
+    "opening": {
+      "css": "&",
+      "description": "opening visual interaction state for Dialog"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for Dialog"
+    },
+    "closing": {
+      "css": "&",
+      "description": "closing visual interaction state for Dialog"
+    },
+    "submitting": {
+      "css": "&",
+      "description": "submitting visual interaction state for Dialog"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for Dialog"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "24px",
+      "right": "24px",
+      "bottom": "24px",
+      "left": "24px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "small": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "medium": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "large": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "full-screen": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "form-dialog": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      "Escape"
+    ],
+    "aria": [
+      "aria-modal",
+      "aria-labelledby"
+    ]
+  }
+}

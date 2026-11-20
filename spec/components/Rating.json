@@ -1,0 +1,108 @@
+{
+  "component": "Rating",
+  "version": "1.0.0",
+  "description": "Interactive star rating control capturing quantitative user sentiment.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "stars",
+        "numeric",
+        "hearts",
+        "thumbs",
+        "read-only"
+      ],
+      "default": "stars",
+      "description": "Visual variant style for Rating"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for Rating"
+    },
+    "hover-preview": {
+      "css": "&",
+      "description": "hover-preview visual interaction state for Rating"
+    },
+    "selected": {
+      "css": "&",
+      "description": "selected visual interaction state for Rating"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Rating"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Rating"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "4px",
+      "right": "4px",
+      "bottom": "4px",
+      "left": "4px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "stars": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "numeric": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "hearts": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "thumbs": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "read-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "slider",
+    "keyboard": [
+      "ArrowRight",
+      "ArrowLeft"
+    ],
+    "aria": [
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-valuemax"
+    ]
+  }
+}

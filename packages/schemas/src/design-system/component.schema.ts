@@ -91,7 +91,8 @@ export type FigmaComponentMapping = z.infer<typeof FigmaComponentMappingSchema>
 export const ComponentAccessibilitySchema = z.object({
   role: z.string().optional(),
   keyboardInteractions: z.array(z.string()).optional(),
-  ariaAttributes: z.record(z.string(), z.string()).optional(),
+  keyboardNavigation: z.array(z.string()).optional(),
+  ariaAttributes: z.union([z.record(z.string(), z.string()), z.array(z.string())]).optional(),
   focusGuidance: z.string().optional(),
   minimumTargetSize: z.number().default(44).optional(),
   keyboardAccessible: z.boolean().default(true).optional(),

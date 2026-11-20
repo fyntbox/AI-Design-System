@@ -4,114 +4,113 @@
   "description": "Pure text action button triggering immediate workflows without icon adornments.",
   "anatomy": [
     "root",
-    "label",
-    "spinner"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["primary", "secondary", "outline", "ghost", "danger", "focus"],
+      "values": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger",
+        "focus"
+      ],
       "default": "primary",
-      "description": "Visual style role and importance"
+      "description": "Visual variant style for Button"
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "optional": true,
-      "description": "Disables interaction and applies muted styling"
-    },
-    "loading": {
-      "type": "boolean",
-      "default": false,
-      "optional": true,
-      "description": "Renders loading spinner and sets aria-busy"
+      "description": "Disables user interaction"
     },
     "children": {
       "type": "slot",
-      "optional": false,
-      "description": "Button label text"
+      "optional": true,
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
-      "css": "&:not(:hover):not(:active):not(:disabled)",
-      "description": "Rest idle state"
+      "css": "&",
+      "description": "default visual interaction state for Button"
     },
     "hover": {
-      "css": "&:hover:not(:disabled)",
-      "description": "Cursor hover state"
+      "css": "&",
+      "description": "hover visual interaction state for Button"
     },
-    "active": {
-      "css": "&:active:not(:disabled)",
-      "description": "Pressed active state"
+    "pressed": {
+      "css": "&",
+      "description": "pressed visual interaction state for Button"
     },
-    "focusVisible": {
-      "css": "&:focus-visible",
-      "description": "Accessible focus ring"
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Button"
     },
     "disabled": {
-      "css": "&:disabled, &[aria-disabled='true']",
-      "description": "Disabled inert state"
+      "css": "&",
+      "description": "disabled visual interaction state for Button"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Button"
     }
   },
   "layout": {
     "direction": "horizontal",
     "alignment": "center",
-    "gap": "0px",
+    "gap": "8px",
     "padding": {
       "top": "8px",
       "right": "16px",
       "bottom": "8px",
       "left": "16px"
     },
-    "minHeight": "36px",
     "touchTarget": "44px"
   },
   "styles": {
-    "borderRadius": "var(--radius-md, 6px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
-    "fontWeight": "500",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "primary": {
-        "backgroundColor": "var(--action-primary, #635bff)",
-        "color": "var(--action-primary-foreground, #ffffff)",
-        "borderColor": "transparent"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "secondary": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "color": "var(--text-primary, #111827)",
-        "borderColor": "var(--border-default, #e5e7eb)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "outline": {
-        "backgroundColor": "transparent",
-        "color": "var(--text-primary, #111827)",
-        "borderColor": "var(--border-default, #e5e7eb)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "ghost": {
-        "backgroundColor": "transparent",
-        "color": "var(--text-secondary, #4b5563)",
-        "borderColor": "transparent"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "danger": {
-        "backgroundColor": "var(--status-danger, #ef4444)",
-        "color": "#ffffff",
-        "borderColor": "transparent"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "focus": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "longLabel": "Text truncates with ellipsis if container bounds restrict width.",
-    "noLabel": "Button requires accessible name via aria-label if children are omitted.",
-    "minWidth": "Auto layout ensures minimum touch envelope of 44px."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "button",
-    "keyboard": ["Enter activates button", "Space activates button"],
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
     "aria": [
-      "aria-disabled='true' when disabled or loading",
-      "aria-busy='true' when loading",
-      "aria-label for accessible text override"
+      "aria-disabled",
+      "aria-busy"
     ]
   }
 }

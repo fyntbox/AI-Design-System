@@ -1,0 +1,110 @@
+{
+  "component": "Slider",
+  "version": "1.0.0",
+  "description": "Continuous or stepped track enabling scalar value selection along a range.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "single-value",
+        "range",
+        "with-min-max-labels",
+        "with-value-label",
+        "with-steps"
+      ],
+      "default": "single-value",
+      "description": "Visual variant style for Slider"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Slider"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Slider"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Slider"
+    },
+    "dragging": {
+      "css": "&",
+      "description": "dragging visual interaction state for Slider"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Slider"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "6px",
+      "right": "0px",
+      "bottom": "6px",
+      "left": "0px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "single-value": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "range": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-min-max-labels": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-value-label": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-steps": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "slider",
+    "keyboard": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowUp",
+      "ArrowDown"
+    ],
+    "aria": [
+      "aria-valuenow",
+      "aria-valuemin",
+      "aria-valuemax"
+    ]
+  }
+}

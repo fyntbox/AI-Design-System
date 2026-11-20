@@ -1,0 +1,109 @@
+{
+  "component": "AlertDialog",
+  "version": "1.0.0",
+  "description": "High-severity confirmation modal halting workflows until acknowledged or canceled.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "confirmation",
+        "destructive-confirmation",
+        "information",
+        "warning",
+        "custom-actions"
+      ],
+      "default": "confirmation",
+      "description": "Visual variant style for AlertDialog"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for AlertDialog"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for AlertDialog"
+    },
+    "confirming": {
+      "css": "&",
+      "description": "confirming visual interaction state for AlertDialog"
+    },
+    "confirmed": {
+      "css": "&",
+      "description": "confirmed visual interaction state for AlertDialog"
+    },
+    "cancelled": {
+      "css": "&",
+      "description": "cancelled visual interaction state for AlertDialog"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for AlertDialog"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "20px",
+      "right": "20px",
+      "bottom": "20px",
+      "left": "20px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "confirmation": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "destructive-confirmation": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "information": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "warning": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "custom-actions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "alertdialog",
+    "keyboard": [
+      "Escape"
+    ],
+    "aria": [
+      "aria-modal"
+    ]
+  }
+}

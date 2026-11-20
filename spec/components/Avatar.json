@@ -1,0 +1,110 @@
+{
+  "component": "Avatar",
+  "version": "1.0.0",
+  "description": "Circular or rounded graphic representation of a user profile.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "image",
+        "initials",
+        "icon",
+        "placeholder",
+        "avatar-group",
+        "with-status-indicator"
+      ],
+      "default": "image",
+      "description": "Visual variant style for Avatar"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "loaded": {
+      "css": "&",
+      "description": "loaded visual interaction state for Avatar"
+    },
+    "fallback": {
+      "css": "&",
+      "description": "fallback visual interaction state for Avatar"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Avatar"
+    },
+    "online": {
+      "css": "&",
+      "description": "online visual interaction state for Avatar"
+    },
+    "offline": {
+      "css": "&",
+      "description": "offline visual interaction state for Avatar"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "image": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "initials": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "icon": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "placeholder": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "avatar-group": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-status-indicator": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "img",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

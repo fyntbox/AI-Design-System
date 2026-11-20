@@ -9,6 +9,7 @@ export interface FigmaPaint {
 }
 
 export interface FigmaStroke {
+  type?: 'SOLID' | string
   color: FigmaColorValue
   weight: number
   opacity?: number
@@ -61,17 +62,39 @@ export interface FigmaComponentSetSpec {
 const SIX_CORE_NAMES = [
   'Button',
   'IconButton',
+  'ButtonGroup',
+  'Link',
   'Input',
   'SearchInput',
   'Textarea',
+  'Badge',
   'Alert',
-  'SegmentedControl',
+  'Spinner',
   'Card',
+  'Tooltip',
+  'Separator',
+  'Avatar',
+  'ChartContainer',
+  'Tabs',
+  'Breadcrumb',
+  'Sidebar',
+  'Navbar',
+  'DropdownMenu',
+  'CommandPalette',
+  'ScrollArea',
+  'CodeBlock',
+  'CommandShortcut',
+  'CopyButton',
+  'TagInput',
+  'Select',
+  'NumberInput',
+  'Skeleton',
   'Checkbox',
   'Switch',
   'RadioGroup',
   'Chip',
   'Progress',
+  'SegmentedControl',
 ]
 
 /**
@@ -628,6 +651,10 @@ export function generateComponentFrames(
             createIconText('Bar', 'linear-progress', 240, primaryHex, primaryFont, 700, 'progress-linear'),
           ]
         }
+      } else {
+        children = [createText('Label', comp.name, fontSize, textPrimaryHex, primaryFont, 500)]
+        fills = [{ type: 'SOLID', color: hexToFigmaColor(surfaceSecHex), opacity: 1 }]
+        strokes = [{ type: 'SOLID', color: hexToFigmaColor(borderHex), weight: 1 }]
       }
 
       const frameNode: FigmaFrameNodeSpec = {

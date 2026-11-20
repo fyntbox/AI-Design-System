@@ -1,0 +1,110 @@
+{
+  "component": "Navbar",
+  "version": "1.0.0",
+  "description": "Horizontal masthead presenting branding, top-level links, and search trigger.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-logo",
+        "with-search",
+        "with-actions",
+        "transparent",
+        "sticky"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Navbar"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Navbar"
+    },
+    "scrolled": {
+      "css": "&",
+      "description": "scrolled visual interaction state for Navbar"
+    },
+    "menu-open": {
+      "css": "&",
+      "description": "menu-open visual interaction state for Navbar"
+    },
+    "search-open": {
+      "css": "&",
+      "description": "search-open visual interaction state for Navbar"
+    },
+    "mobile-expanded": {
+      "css": "&",
+      "description": "mobile-expanded visual interaction state for Navbar"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "12px",
+      "right": "24px",
+      "bottom": "12px",
+      "left": "24px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-logo": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-search": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-actions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "transparent": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "sticky": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "navigation",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

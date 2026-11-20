@@ -1,0 +1,94 @@
+{
+  "component": "Tag",
+  "version": "1.0.0",
+  "description": "Read-only contextual keyword chip identifying categories, genres, or taxonomy.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "assist",
+        "filter",
+        "input",
+        "suggestion"
+      ],
+      "default": "assist",
+      "description": "Visual variant style for Tag"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for Tag"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Tag"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Tag"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Tag"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "2px",
+      "right": "6px",
+      "bottom": "2px",
+      "left": "6px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "assist": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "filter": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "input": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "suggestion": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": []
+  }
+}

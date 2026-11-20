@@ -1,0 +1,111 @@
+{
+  "component": "MultiSelect",
+  "version": "1.0.0",
+  "description": "Advanced dropdown accepting multi-tag query filtration and mass selection.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "with-search",
+        "chip-based",
+        "grouped-options",
+        "compact"
+      ],
+      "default": "default",
+      "description": "Visual variant style for MultiSelect"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for MultiSelect"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for MultiSelect"
+    },
+    "selected": {
+      "css": "&",
+      "description": "selected visual interaction state for MultiSelect"
+    },
+    "maximum-selections-reached": {
+      "css": "&",
+      "description": "maximum-selections-reached visual interaction state for MultiSelect"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for MultiSelect"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for MultiSelect"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "6px",
+      "right": "8px",
+      "bottom": "6px",
+      "left": "8px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-search": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "chip-based": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "grouped-options": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "combobox",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Enter"
+    ],
+    "aria": [
+      "aria-expanded"
+    ]
+  }
+}

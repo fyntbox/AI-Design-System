@@ -25,6 +25,11 @@ export function ThemeProvider({
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = resolved
       document.documentElement.style.colorScheme = resolved
+      if (resolved === 'dark') {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
     }
     setResolvedTheme(resolved)
   }, [])

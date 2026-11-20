@@ -1,124 +1,111 @@
 {
   "component": "Input",
   "version": "1.0.0",
-  "description": "Pure text input field without icon adornments, supporting connected labels, validation error states, and minimum 350px width.",
+  "description": "Single-line text entry field with icon and state support.",
   "anatomy": [
     "root",
-    "label",
-    "input",
-    "helperText"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["default", "filled", "underline", "focus", "error", "read-only"],
+      "values": [
+        "default",
+        "filled",
+        "underline",
+        "focus",
+        "error",
+        "read-only"
+      ],
       "default": "default",
-      "description": "Visual surface and validation status"
-    },
-    "label": {
-      "type": "string",
-      "optional": true,
-      "description": "Connected accessible form label"
-    },
-    "placeholder": {
-      "type": "string",
-      "optional": true,
-      "description": "Placeholder text displayed when field is empty"
+      "description": "Visual variant style for Input"
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "optional": true,
-      "description": "Disables typing and focuses styling"
+      "description": "Disables user interaction"
     },
-    "error": {
-      "type": "boolean",
-      "default": false,
+    "children": {
+      "type": "slot",
       "optional": true,
-      "description": "Applies destructive validation styling"
-    },
-    "helperText": {
-      "type": "string",
-      "optional": true,
-      "description": "Contextual hint or validation error message"
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
-      "css": "&:not(:focus):not(:disabled)",
-      "description": "Rest idle state"
+      "css": "&",
+      "description": "default visual interaction state for Input"
     },
-    "focus": {
-      "css": "&:focus-within",
-      "description": "Active focus ring"
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for Input"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Input"
     },
     "disabled": {
-      "css": "&:has(:disabled)",
-      "description": "Disabled input state"
+      "css": "&",
+      "description": "disabled visual interaction state for Input"
     },
     "error": {
-      "css": "&[data-variant='error']",
-      "description": "Error state with red border"
+      "css": "&",
+      "description": "error visual interaction state for Input"
     }
   },
   "layout": {
-    "direction": "vertical",
-    "alignment": "start",
-    "gap": "6px",
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
     "padding": {
       "top": "8px",
       "right": "12px",
       "bottom": "8px",
       "left": "12px"
     },
-    "minHeight": "38px",
     "touchTarget": "44px"
   },
   "styles": {
-    "minWidth": "350px",
-    "borderRadius": "var(--radius-md, 6px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "default": {
-        "backgroundColor": "var(--surface-primary, #ffffff)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "filled": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "underline": {
-        "backgroundColor": "transparent",
-        "borderColor": "var(--border-strong, #64748b)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "focus": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "error": {
-        "backgroundColor": "var(--surface-primary, #ffffff)",
-        "borderColor": "var(--status-danger, #ef4444)",
-        "color": "var(--text-primary, #111827)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
-      "disabled": {
-        "backgroundColor": "var(--surface-secondary, #f3f4f6)",
-        "borderColor": "var(--border-default, #e5e7eb)",
-        "color": "var(--text-muted, #9ca3af)"
+      "read-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "minWidth": "Field enforces minimum width of 350px for desktop and tablet forms.",
-    "longLabel": "Label wraps cleanly without breaking field alignment.",
-    "emptyOrError": "Helper text transitions to error text with aria-live announce."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "textbox",
-    "keyboard": ["Tab moves focus into input", "Typing inputs text value"],
+    "keyboard": [
+      "Tab"
+    ],
     "aria": [
-      "aria-label or label association via htmlFor and id",
-      "aria-invalid='true' when error is true",
-      "aria-describedby linked to helperText element"
+      "aria-invalid",
+      "aria-required"
     ]
   }
 }

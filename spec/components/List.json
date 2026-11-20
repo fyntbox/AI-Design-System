@@ -1,0 +1,115 @@
+{
+  "component": "List",
+  "version": "1.0.0",
+  "description": "Linear vertical series of content rows with leading media and trailing actions.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "basic",
+        "with-icons",
+        "with-avatars",
+        "with-descriptions",
+        "interactive",
+        "divided"
+      ],
+      "default": "basic",
+      "description": "Visual variant style for List"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for List"
+    },
+    "item-hover": {
+      "css": "&",
+      "description": "item-hover visual interaction state for List"
+    },
+    "item-selected": {
+      "css": "&",
+      "description": "item-selected visual interaction state for List"
+    },
+    "item-focused": {
+      "css": "&",
+      "description": "item-focused visual interaction state for List"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for List"
+    },
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for List"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "basic": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-icons": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-avatars": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-descriptions": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "interactive": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "divided": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "list",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

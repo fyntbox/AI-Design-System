@@ -334,3 +334,22 @@ model McpConnection {
   @@index([projectId])
 }
 
+// ============================================================
+// FIGMA BRIDGE COMMANDS (Bidirectional Desktop Plugin Queue)
+// ============================================================
+
+model FigmaBridgeCommand {
+  id        String   @id @default(cuid())
+  projectId String
+  type      String   // "PUBLISH_CANVAS" | "EXTRACT_NODE_TREE" | "SYNC_VARIABLES"
+  payload   Json
+  status    String   @default("PENDING") // "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED"
+  result    Json?
+  error     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([projectId, status])
+}
+
+

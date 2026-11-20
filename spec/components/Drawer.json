@@ -1,0 +1,105 @@
+{
+  "component": "Drawer",
+  "version": "1.0.0",
+  "description": "Edge-anchored sheet sliding out over page contents for detailed inspection.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "full-height"
+      ],
+      "default": "left",
+      "description": "Visual variant style for Drawer"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "closed": {
+      "css": "&",
+      "description": "closed visual interaction state for Drawer"
+    },
+    "opening": {
+      "css": "&",
+      "description": "opening visual interaction state for Drawer"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for Drawer"
+    },
+    "closing": {
+      "css": "&",
+      "description": "closing visual interaction state for Drawer"
+    },
+    "dragging": {
+      "css": "&",
+      "description": "dragging visual interaction state for Drawer"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "24px",
+      "right": "24px",
+      "bottom": "24px",
+      "left": "24px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "left": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "right": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "top": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "bottom": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "full-height": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      "Escape"
+    ],
+    "aria": [
+      "aria-modal"
+    ]
+  }
+}

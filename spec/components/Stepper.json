@@ -1,0 +1,106 @@
+{
+  "component": "Stepper",
+  "version": "1.0.0",
+  "description": "Multi-stage sequence indicator highlighting active, finished, and pending steps.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical",
+        "numbered",
+        "icon-based",
+        "compact"
+      ],
+      "default": "horizontal",
+      "description": "Visual variant style for Stepper"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "upcoming": {
+      "css": "&",
+      "description": "upcoming visual interaction state for Stepper"
+    },
+    "current": {
+      "css": "&",
+      "description": "current visual interaction state for Stepper"
+    },
+    "completed": {
+      "css": "&",
+      "description": "completed visual interaction state for Stepper"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for Stepper"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Stepper"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "16px",
+      "bottom": "8px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "horizontal": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "vertical": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "numbered": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "icon-based": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "compact": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "navigation",
+    "keyboard": [
+      "ArrowRight",
+      "ArrowLeft"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

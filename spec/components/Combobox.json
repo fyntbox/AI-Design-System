@@ -1,0 +1,113 @@
+{
+  "component": "Combobox",
+  "version": "1.0.0",
+  "description": "Integrated search input and select picker filtering suggestions dynamically.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "searchable",
+        "async",
+        "creatable",
+        "grouped-options"
+      ],
+      "default": "default",
+      "description": "Visual variant style for Combobox"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "empty": {
+      "css": "&",
+      "description": "empty visual interaction state for Combobox"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Combobox"
+    },
+    "open": {
+      "css": "&",
+      "description": "open visual interaction state for Combobox"
+    },
+    "option-selected": {
+      "css": "&",
+      "description": "option-selected visual interaction state for Combobox"
+    },
+    "no-results": {
+      "css": "&",
+      "description": "no-results visual interaction state for Combobox"
+    },
+    "loading": {
+      "css": "&",
+      "description": "loading visual interaction state for Combobox"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "8px",
+      "right": "12px",
+      "bottom": "8px",
+      "left": "12px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "default": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "searchable": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "async": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "creatable": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "grouped-options": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "combobox",
+    "keyboard": [
+      "ArrowDown",
+      "ArrowUp",
+      "Enter",
+      "Escape"
+    ],
+    "aria": [
+      "aria-expanded",
+      "aria-autocomplete"
+    ]
+  }
+}

@@ -1,87 +1,96 @@
 {
   "component": "Card",
   "version": "1.0.0",
-  "description": "Structured content container featuring 3 surface elevation variants: elevated, filled, and outlined, with optional action menu.",
+  "description": "Structured content container featuring surface elevation variants.",
   "anatomy": [
     "root",
-    "header",
-    "content",
-    "menuButton"
+    "content"
   ],
   "props": {
     "variant": {
       "type": "enum",
-      "values": ["elevated", "filled", "outlined"],
+      "values": [
+        "elevated",
+        "filled",
+        "outlined"
+      ],
       "default": "elevated",
-      "description": "Visual surface elevation variant"
+      "description": "Visual variant style for Card"
     },
-    "label": {
-      "type": "string",
+    "disabled": {
+      "type": "boolean",
+      "default": false,
       "optional": true,
-      "description": "Card title or body label"
+      "description": "Disables user interaction"
     },
     "children": {
       "type": "slot",
       "optional": true,
-      "description": "Body content rendered inside the card"
+      "description": "Child elements or text label"
     }
   },
   "states": {
     "default": {
       "css": "&",
-      "description": "Rest idle state"
+      "description": "default visual interaction state for Card"
     },
     "hover": {
-      "css": "&:hover",
-      "description": "Hover interaction with subtle elevation or border highlight"
+      "css": "&",
+      "description": "hover visual interaction state for Card"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for Card"
+    },
+    "selected": {
+      "css": "&",
+      "description": "selected visual interaction state for Card"
+    },
+    "disabled": {
+      "css": "&",
+      "description": "disabled visual interaction state for Card"
     }
   },
   "layout": {
-    "direction": "vertical",
-    "alignment": "start",
-    "gap": "16px",
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
     "padding": {
       "top": "16px",
       "right": "16px",
       "bottom": "16px",
       "left": "16px"
     },
-    "minHeight": "144px",
     "touchTarget": "44px"
   },
   "styles": {
-    "minWidth": "240px",
-    "borderRadius": "var(--radius-lg, 12px)",
-    "fontFamily": "var(--font-sans, Inter)",
-    "fontSize": "14px",
+    "borderRadius": "var(--radius-md, 8px)",
     "variants": {
       "elevated": {
-        "backgroundColor": "var(--surface-primary, #ffffff)",
-        "borderColor": "var(--border-subtle, #e6e0e9)",
-        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
-        "color": "var(--text-primary, #1d1b20)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "filled": {
-        "backgroundColor": "var(--surface-secondary, #ece6f0)",
-        "borderColor": "transparent",
-        "color": "var(--text-primary, #1d1b20)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       },
       "outlined": {
-        "backgroundColor": "transparent",
-        "borderColor": "var(--border-default, #cac4d0)",
-        "color": "var(--text-primary, #1d1b20)"
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
       }
     }
   },
   "edgeCases": {
-    "overflowContent": "Body content expands vertically or scrolls internally based on container bounds.",
-    "interactiveCard": "When clickable, entire surface provides focus ring."
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
   },
   "a11y": {
     "role": "region",
-    "keyboard": ["Tab reaches interactive elements within the card"],
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
     "aria": [
-      "aria-label or aria-labelledby for structured landmark navigation"
+      "aria-label"
     ]
   }
 }

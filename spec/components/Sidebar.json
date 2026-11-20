@@ -1,0 +1,114 @@
+{
+  "component": "Sidebar",
+  "version": "1.0.0",
+  "description": "Vertical layout column housing primary navigation links and user account controls.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "expanded",
+        "collapsed",
+        "icon-only",
+        "with-groups",
+        "with-nested-navigation",
+        "with-footer"
+      ],
+      "default": "expanded",
+      "description": "Visual variant style for Sidebar"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "expanded": {
+      "css": "&",
+      "description": "expanded visual interaction state for Sidebar"
+    },
+    "collapsed": {
+      "css": "&",
+      "description": "collapsed visual interaction state for Sidebar"
+    },
+    "item-active": {
+      "css": "&",
+      "description": "item-active visual interaction state for Sidebar"
+    },
+    "item-hover": {
+      "css": "&",
+      "description": "item-hover visual interaction state for Sidebar"
+    },
+    "item-focused": {
+      "css": "&",
+      "description": "item-focused visual interaction state for Sidebar"
+    },
+    "item-disabled": {
+      "css": "&",
+      "description": "item-disabled visual interaction state for Sidebar"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "16px",
+      "right": "16px",
+      "bottom": "16px",
+      "left": "16px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "expanded": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "collapsed": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "icon-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-groups": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-nested-navigation": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "with-footer": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "navigation",
+    "keyboard": [
+      "Tab"
+    ],
+    "aria": [
+      "aria-label"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "component": "CopyButton",
+  "version": "1.0.0",
+  "description": "Action icon button copying associated text content to system clipboard with success feedback.",
+  "anatomy": [
+    "root",
+    "content"
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "values": [
+        "icon-only",
+        "text-only",
+        "icon-text",
+        "subtle",
+        "outline"
+      ],
+      "default": "icon-only",
+      "description": "Visual variant style for CopyButton"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "optional": true,
+      "description": "Disables user interaction"
+    },
+    "children": {
+      "type": "slot",
+      "optional": true,
+      "description": "Child elements or text label"
+    }
+  },
+  "states": {
+    "default": {
+      "css": "&",
+      "description": "default visual interaction state for CopyButton"
+    },
+    "hover": {
+      "css": "&",
+      "description": "hover visual interaction state for CopyButton"
+    },
+    "focused": {
+      "css": "&",
+      "description": "focused visual interaction state for CopyButton"
+    },
+    "copying": {
+      "css": "&",
+      "description": "copying visual interaction state for CopyButton"
+    },
+    "copied": {
+      "css": "&",
+      "description": "copied visual interaction state for CopyButton"
+    },
+    "error": {
+      "css": "&",
+      "description": "error visual interaction state for CopyButton"
+    }
+  },
+  "layout": {
+    "direction": "horizontal",
+    "alignment": "center",
+    "gap": "8px",
+    "padding": {
+      "top": "6px",
+      "right": "6px",
+      "bottom": "6px",
+      "left": "6px"
+    },
+    "touchTarget": "44px"
+  },
+  "styles": {
+    "borderRadius": "var(--radius-md, 8px)",
+    "variants": {
+      "icon-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "text-only": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "icon-text": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "subtle": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      },
+      "outline": {
+        "backgroundColor": "var(--surface-primary)",
+        "color": "var(--text-primary)"
+      }
+    }
+  },
+  "edgeCases": {
+    "longLabel": "Truncate with ellipsis and maintain minimum touch area."
+  },
+  "a11y": {
+    "role": "button",
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
+    "aria": [
+      "aria-label",
+      "aria-live"
+    ]
+  }
+}

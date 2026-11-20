@@ -20,6 +20,18 @@ export type {
   McpConnection,
 } from './generated/client'
 
+export interface FigmaBridgeCommand {
+  id: string
+  projectId: string
+  type: 'PUBLISH_CANVAS' | 'EXTRACT_NODE_TREE' | 'SYNC_VARIABLES' | string
+  payload: any
+  status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED' | string
+  result?: any
+  error?: string | null
+  createdAt: Date
+  updatedAt: Date
+}
+
 export {
   MemberRole,
   ProjectStatus,

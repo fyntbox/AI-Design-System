@@ -48,4 +48,5 @@ apps/figma-plugin/dist/
 # Test results
 test-results/
 playwright-report/
+.data/specs/test-*.json
 

@@ -1,0 +1,2043 @@
+[
+  {
+    "id": "core.button",
+    "name": "Button",
+    "category": "actions",
+    "description": "Pure text action button triggering immediate workflows without icon adornments.",
+    "variants": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "danger",
+      "focus"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "focused",
+      "disabled",
+      "loading"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "button",
+      "action-btn",
+      "btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-disabled": "true",
+        "aria-busy": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Button() { return <div className=\"ds-button\">Button</div>; }",
+      "html": "<div class=\"ds-button\">Button</div>",
+      "css": ".ds-button { padding: 8px 16px; }",
+      "types": "export interface ButtonProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.iconbutton",
+    "name": "IconButton",
+    "category": "actions",
+    "description": "Interactive action button featuring an icon glyph paired with a text label.",
+    "variants": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "danger",
+      "focus"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "focused",
+      "disabled",
+      "loading"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "icon-button",
+      "icon-btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 8,
+        "paddingBottom": 8,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-label": "true",
+        "aria-disabled": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function IconButton() { return <div className=\"ds-iconbutton\">IconButton</div>; }",
+      "html": "<div class=\"ds-iconbutton\">IconButton</div>",
+      "css": ".ds-iconbutton { padding: 8px 8px; }",
+      "types": "export interface IconButtonProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.link",
+    "name": "Link",
+    "category": "actions",
+    "description": "Navigation link for internal and external destinations.",
+    "variants": [
+      "default",
+      "underline"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "link",
+      "anchor"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "link",
+      "ariaAttributes": {
+        "aria-current": "true"
+      },
+      "keyboardInteractions": [
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Link() { return <div className=\"ds-link\">Link</div>; }",
+      "html": "<div class=\"ds-link\">Link</div>",
+      "css": ".ds-link { padding: 4px 4px; }",
+      "types": "export interface LinkProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.input",
+    "name": "Input",
+    "category": "forms",
+    "description": "Single-line text entry field with icon and state support.",
+    "variants": [
+      "default",
+      "filled",
+      "underline",
+      "focus",
+      "error",
+      "read-only"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "disabled",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "input",
+      "text-input",
+      "textfield"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-invalid": "true",
+        "aria-required": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Input() { return <div className=\"ds-input\">Input</div>; }",
+      "html": "<div class=\"ds-input\">Input</div>",
+      "css": ".ds-input { padding: 8px 12px; }",
+      "types": "export interface InputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.textarea",
+    "name": "Textarea",
+    "category": "forms",
+    "description": "Multi-line text entry field for long-form user feedback and comments.",
+    "variants": [
+      "default",
+      "filled",
+      "focus",
+      "error",
+      "read-only"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "textarea",
+      "multiline-input"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-invalid": "true",
+        "aria-multiline": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Textarea() { return <div className=\"ds-textarea\">Textarea</div>; }",
+      "html": "<div class=\"ds-textarea\">Textarea</div>",
+      "css": ".ds-textarea { padding: 8px 12px; }",
+      "types": "export interface TextareaProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.badge",
+    "name": "Badge",
+    "category": "feedback",
+    "description": "Compact status descriptor displaying metadata, counts, or categorization.",
+    "variants": [
+      "solid",
+      "outline",
+      "with-icon",
+      "without-icon",
+      "hover"
+    ],
+    "states": [
+      "default",
+      "hover"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "badge",
+      "label",
+      "status-tag"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 8,
+        "paddingBottom": 2,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Badge() { return <div className=\"ds-badge\">Badge</div>; }",
+      "html": "<div class=\"ds-badge\">Badge</div>",
+      "css": ".ds-badge { padding: 2px 8px; }",
+      "types": "export interface BadgeProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.alert",
+    "name": "Alert",
+    "category": "feedback",
+    "description": "Prominent contextual banner conveying critical system messages.",
+    "variants": [
+      "success",
+      "error",
+      "warning",
+      "info"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "alert",
+      "alert-banner",
+      "callout",
+      "toast"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 16,
+        "paddingBottom": 12,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "alert",
+      "ariaAttributes": {
+        "aria-live": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Alert() { return <div className=\"ds-alert\">Alert</div>; }",
+      "html": "<div class=\"ds-alert\">Alert</div>",
+      "css": ".ds-alert { padding: 12px 16px; }",
+      "types": "export interface AlertProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.spinner",
+    "name": "Spinner",
+    "category": "feedback",
+    "description": "Animated circular glyph indicating indeterminate background computation.",
+    "variants": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "states": [
+      "spinning",
+      "reduced-motion"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "spinner",
+      "loader",
+      "loading-indicator"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "status",
+      "ariaAttributes": {
+        "aria-live": "true",
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Spinner() { return <div className=\"ds-spinner\">Spinner</div>; }",
+      "html": "<div class=\"ds-spinner\">Spinner</div>",
+      "css": ".ds-spinner { padding: 4px 4px; }",
+      "types": "export interface SpinnerProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.tooltip",
+    "name": "Tooltip",
+    "category": "overlays",
+    "description": "Transient popup displaying informative text on hover or keyboard focus.",
+    "variants": [
+      "top",
+      "bottom",
+      "left",
+      "right",
+      "with-arrow",
+      "rich-content"
+    ],
+    "states": [
+      "hidden",
+      "visible",
+      "focus-triggered"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tooltip",
+      "hint",
+      "balloon"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 8,
+        "paddingBottom": 4,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "tooltip",
+      "ariaAttributes": {
+        "aria-describedby": "true"
+      },
+      "keyboardInteractions": [
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Tooltip() { return <div className=\"ds-tooltip\">Tooltip</div>; }",
+      "html": "<div class=\"ds-tooltip\">Tooltip</div>",
+      "css": ".ds-tooltip { padding: 4px 8px; }",
+      "types": "export interface TooltipProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.card",
+    "name": "Card",
+    "category": "surfaces",
+    "description": "Structured content container featuring surface elevation variants.",
+    "variants": [
+      "elevated",
+      "filled",
+      "outlined"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "selected",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "card",
+      "surface-card",
+      "box"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Card() { return <div className=\"ds-card\">Card</div>; }",
+      "html": "<div class=\"ds-card\">Card</div>",
+      "css": ".ds-card { padding: 16px 16px; }",
+      "types": "export interface CardProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.avatar",
+    "name": "Avatar",
+    "category": "data",
+    "description": "Circular or rounded graphic representation of a user profile.",
+    "variants": [
+      "image",
+      "initials",
+      "icon",
+      "placeholder",
+      "avatar-group",
+      "with-status-indicator"
+    ],
+    "states": [
+      "loaded",
+      "fallback",
+      "loading",
+      "online",
+      "offline"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "avatar",
+      "profile-pic",
+      "user-image"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "img",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Avatar() { return <div className=\"ds-avatar\">Avatar</div>; }",
+      "html": "<div class=\"ds-avatar\">Avatar</div>",
+      "css": ".ds-avatar { padding: 0px 0px; }",
+      "types": "export interface AvatarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.separator",
+    "name": "Separator",
+    "category": "layout",
+    "description": "Structural visual divider between layout sections.",
+    "variants": [
+      "horizontal",
+      "vertical",
+      "solid",
+      "dashed",
+      "with-label"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "separator",
+      "divider",
+      "hr"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "separator",
+      "ariaAttributes": {
+        "aria-orientation": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Separator() { return <div className=\"ds-separator\">Separator</div>; }",
+      "html": "<div class=\"ds-separator\">Separator</div>",
+      "css": ".ds-separator { padding: 0px 0px; }",
+      "types": "export interface SeparatorProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.codeblock",
+    "name": "CodeBlock",
+    "category": "advanced",
+    "description": "Monospace code presentation container with syntax highlighting and line indicators.",
+    "variants": [
+      "default",
+      "with-line-numbers",
+      "with-header",
+      "with-language-label",
+      "terminal",
+      "diff"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "copied",
+      "expanded",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "code-block",
+      "syntax-highlighter"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CodeBlock() { return <div className=\"ds-codeblock\">CodeBlock</div>; }",
+      "html": "<div class=\"ds-codeblock\">CodeBlock</div>",
+      "css": ".ds-codeblock { padding: 16px 16px; }",
+      "types": "export interface CodeBlockProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.commandpalette",
+    "name": "CommandPalette",
+    "category": "navigation",
+    "description": "Modal command prompt offering fuzzy-search execution of system-wide workflows.",
+    "variants": [
+      "default",
+      "with-categories",
+      "with-recent-commands",
+      "with-keyboard-shortcuts",
+      "with-descriptions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "searching",
+      "results-available",
+      "no-results",
+      "command-executing"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "command-palette",
+      "cmd-k",
+      "spotlight"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "combobox",
+      "ariaAttributes": {
+        "aria-autocomplete": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CommandPalette() { return <div className=\"ds-commandpalette\">CommandPalette</div>; }",
+      "html": "<div class=\"ds-commandpalette\">CommandPalette</div>",
+      "css": ".ds-commandpalette { padding: 16px 16px; }",
+      "types": "export interface CommandPaletteProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.commandshortcut",
+    "name": "CommandShortcut",
+    "category": "advanced",
+    "description": "Inline badge glyph portraying keyboard shortcut key combinations.",
+    "variants": [
+      "single-key",
+      "key-combination",
+      "platform-specific",
+      "inline",
+      "compact"
+    ],
+    "states": [
+      "default",
+      "active-pressed",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "command-shortcut",
+      "kbd",
+      "hotkey"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 2,
+        "paddingRight": 4,
+        "paddingBottom": 2,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "presentation",
+      "ariaAttributes": {},
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CommandShortcut() { return <div className=\"ds-commandshortcut\">CommandShortcut</div>; }",
+      "html": "<div class=\"ds-commandshortcut\">CommandShortcut</div>",
+      "css": ".ds-commandshortcut { padding: 2px 4px; }",
+      "types": "export interface CommandShortcutProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.copybutton",
+    "name": "CopyButton",
+    "category": "actions",
+    "description": "Action icon button copying associated text content to system clipboard with success feedback.",
+    "variants": [
+      "icon-only",
+      "text-only",
+      "icon-text",
+      "subtle",
+      "outline"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "copying",
+      "copied",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "copy-button",
+      "clipboard-btn"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 6,
+        "paddingBottom": 6,
+        "paddingLeft": 6,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "button",
+      "ariaAttributes": {
+        "aria-label": "true",
+        "aria-live": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Space"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Space"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function CopyButton() { return <div className=\"ds-copybutton\">CopyButton</div>; }",
+      "html": "<div class=\"ds-copybutton\">CopyButton</div>",
+      "css": ".ds-copybutton { padding: 6px 6px; }",
+      "types": "export interface CopyButtonProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.scrollarea",
+    "name": "ScrollArea",
+    "category": "layout",
+    "description": "Custom scrollable container providing unified scrollbar styling across platforms.",
+    "variants": [
+      "vertical",
+      "horizontal",
+      "both-directions",
+      "hidden-scrollbar",
+      "custom-scrollbar"
+    ],
+    "states": [
+      "idle",
+      "scrolling",
+      "at-start",
+      "at-end"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "scroll-area",
+      "scroll-container"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 0,
+        "paddingRight": 0,
+        "paddingBottom": 0,
+        "paddingLeft": 0,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "region",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "PageDown",
+        "PageUp"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function ScrollArea() { return <div className=\"ds-scrollarea\">ScrollArea</div>; }",
+      "html": "<div class=\"ds-scrollarea\">ScrollArea</div>",
+      "css": ".ds-scrollarea { padding: 0px 0px; }",
+      "types": "export interface ScrollAreaProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.tabs",
+    "name": "Tabs",
+    "category": "navigation",
+    "description": "Segmented navigation control alternating between layered views within a single context.",
+    "variants": [
+      "underline",
+      "enclosed",
+      "pills",
+      "vertical",
+      "icon-label"
+    ],
+    "states": [
+      "default",
+      "active",
+      "hover",
+      "focused",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tabs",
+      "tab-bar",
+      "tab-list"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 16,
+        "paddingBottom": 8,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "tablist",
+      "ariaAttributes": {
+        "aria-selected": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Tabs() { return <div className=\"ds-tabs\">Tabs</div>; }",
+      "html": "<div class=\"ds-tabs\">Tabs</div>",
+      "css": ".ds-tabs { padding: 8px 16px; }",
+      "types": "export interface TabsProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.breadcrumb",
+    "name": "Breadcrumb",
+    "category": "navigation",
+    "description": "Linear navigational pathway illustrating hierarchy and parental relationships.",
+    "variants": [
+      "default",
+      "with-icons",
+      "compact",
+      "collapsed",
+      "with-dropdown"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focused",
+      "current-page"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "breadcrumb",
+      "path-trail",
+      "crumbs"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter"
+      ],
+      "keyboardNavigation": [
+        "Enter"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Breadcrumb() { return <div className=\"ds-breadcrumb\">Breadcrumb</div>; }",
+      "html": "<div class=\"ds-breadcrumb\">Breadcrumb</div>",
+      "css": ".ds-breadcrumb { padding: 4px 4px; }",
+      "types": "export interface BreadcrumbProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.searchinput",
+    "name": "SearchInput",
+    "category": "forms",
+    "description": "Specialized input field with search icon adornment and clear trigger.",
+    "variants": [
+      "default",
+      "filled",
+      "with-shortcut",
+      "focus",
+      "error",
+      "read-only"
+    ],
+    "states": [
+      "default"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "search-input",
+      "search-box",
+      "search-bar"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "searchbox",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function SearchInput() { return <div className=\"ds-searchinput\">SearchInput</div>; }",
+      "html": "<div class=\"ds-searchinput\">SearchInput</div>",
+      "css": ".ds-searchinput { padding: 8px 12px; }",
+      "types": "export interface SearchInputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.taginput",
+    "name": "TagInput",
+    "category": "forms",
+    "description": "Tokenized text entry permitting entry, chip creation, and deletion of multiple keywords.",
+    "variants": [
+      "default",
+      "with-suggestions",
+      "compact",
+      "with-leading-icon",
+      "chip-based"
+    ],
+    "states": [
+      "empty",
+      "focused",
+      "typing",
+      "tag-added",
+      "validation-error",
+      "disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "tag-input",
+      "chip-input",
+      "tags-field"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 6,
+        "paddingRight": 8,
+        "paddingBottom": 6,
+        "paddingLeft": 8,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "textbox",
+      "ariaAttributes": {
+        "aria-describedby": "true"
+      },
+      "keyboardInteractions": [
+        "Enter",
+        "Backspace",
+        "Comma"
+      ],
+      "keyboardNavigation": [
+        "Enter",
+        "Backspace",
+        "Comma"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function TagInput() { return <div className=\"ds-taginput\">TagInput</div>; }",
+      "html": "<div class=\"ds-taginput\">TagInput</div>",
+      "css": ".ds-taginput { padding: 6px 8px; }",
+      "types": "export interface TagInputProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.sidebar",
+    "name": "Sidebar",
+    "category": "navigation",
+    "description": "Vertical layout column housing primary navigation links and user account controls.",
+    "variants": [
+      "expanded",
+      "collapsed",
+      "icon-only",
+      "with-groups",
+      "with-nested-navigation",
+      "with-footer"
+    ],
+    "states": [
+      "expanded",
+      "collapsed",
+      "item-active",
+      "item-hover",
+      "item-focused",
+      "item-disabled"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "sidebar",
+      "nav-drawer",
+      "aside"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 16,
+        "paddingRight": 16,
+        "paddingBottom": 16,
+        "paddingLeft": 16,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Sidebar() { return <div className=\"ds-sidebar\">Sidebar</div>; }",
+      "html": "<div class=\"ds-sidebar\">Sidebar</div>",
+      "css": ".ds-sidebar { padding: 16px 16px; }",
+      "types": "export interface SidebarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.navbar",
+    "name": "Navbar",
+    "category": "navigation",
+    "description": "Horizontal masthead presenting branding, top-level links, and search trigger.",
+    "variants": [
+      "default",
+      "with-logo",
+      "with-search",
+      "with-actions",
+      "transparent",
+      "sticky"
+    ],
+    "states": [
+      "default",
+      "scrolled",
+      "menu-open",
+      "search-open",
+      "mobile-expanded"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "navbar",
+      "header",
+      "top-nav"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 12,
+        "paddingRight": 24,
+        "paddingBottom": 12,
+        "paddingLeft": 24,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "navigation",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "Tab"
+      ],
+      "keyboardNavigation": [
+        "Tab"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Navbar() { return <div className=\"ds-navbar\">Navbar</div>; }",
+      "html": "<div class=\"ds-navbar\">Navbar</div>",
+      "css": ".ds-navbar { padding: 12px 24px; }",
+      "types": "export interface NavbarProps { className?: string; }"
+    }
+  },
+  {
+    "id": "core.dropdownmenu",
+    "name": "DropdownMenu",
+    "category": "navigation",
+    "description": "Contextual disclosure overlay listing hierarchical actions and navigation destinations.",
+    "variants": [
+      "default",
+      "with-icons",
+      "with-separators",
+      "with-descriptions",
+      "nested",
+      "destructive-actions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "item-hover",
+      "item-focused",
+      "item-disabled",
+      "submenu-open"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "core",
+    "aliases": [
+      "dropdown-menu",
+      "menu-popover"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 4,
+        "paddingRight": 4,
+        "paddingBottom": 4,
+        "paddingLeft": 4,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "menu",
+      "ariaAttributes": {
+        "aria-haspopup": "true",
+        "aria-expanded": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowDown",
+        "ArrowUp",
+        "Escape"
+      ],
+      "keyboardNavigation": [
+        "ArrowDown",
+        "ArrowUp",
+        "Escape"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "production-ready",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function DropdownMenu() { return <div className=\"ds-dropdownmenu\">DropdownMenu</div>; }",
+      "html": "<div class=\"ds-dropdownmenu\">DropdownMenu</div>",
+      "css": ".ds-dropdownmenu { padding: 4px 4px; }",
+      "types": "export interface DropdownMenuProps { className?: string; }"
+    }
+  },
+  {
+    "id": "extended.table",
+    "name": "Table",
+    "category": "data",
+    "description": "Structured tabular grid visualizing relational data records in columns and rows.",
+    "variants": [
+      "basic",
+      "striped",
+      "bordered",
+      "compact",
+      "with-selection",
+      "with-expandable-rows"
+    ],
+    "states": [
+      "default",
+      "row-hover",
+      "row-selected",
+      "loading",
+      "empty",
+      "error"
+    ],
+    "sizes": [
+      "md"
+    ],
+    "namespace": "extended",
+    "aliases": [
+      "table",
+      "data-grid"
+    ],
+    "tokens": {
+      "action": "color/action/primary",
+      "bg": "color/surface/primary",
+      "text": "color/text/primary",
+      "border": "color/border/default",
+      "focusRing": "color/focus/ring"
+    },
+    "anatomy": {
+      "container": "root",
+      "leadingElement": "Sparkles",
+      "label": "Label"
+    },
+    "icon": {
+      "size": 16,
+      "gap": 8,
+      "leading": true
+    },
+    "dimensions": {
+      "md": {
+        "height": 36,
+        "paddingTop": 8,
+        "paddingRight": 12,
+        "paddingBottom": 8,
+        "paddingLeft": 12,
+        "touchTarget": 44
+      }
+    },
+    "accessibility": {
+      "role": "table",
+      "ariaAttributes": {
+        "aria-label": "true"
+      },
+      "keyboardInteractions": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "keyboardNavigation": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "minimumTargetSize": 44
+    },
+    "lifecycle": {
+      "specificationStatus": "approved",
+      "reactStatus": "planned-next-release",
+      "figmaStatus": "ready",
+      "documentationStatus": "generated"
+    },
+    "codeOutput": {
+      "react": "export function Table() { return <div className=\"ds-table\">Table</div>; }",
+      "html": "<div class=\"ds-table\">Table</div>",
+      "css": ".ds-table { padding: 8px 12px; }",
+      "types": "export interface TableProps { className?: string; }"
+    }
+  }
+]

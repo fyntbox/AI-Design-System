@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "developer-design-system",
+    "name": "Developer Design System",
+    "description": "A developer-first cloud infrastructure console with high data density, compact tables, monospaced code blocks, crisp dark theme, and vibrant Blue indicators.",
+    "framework": "react-tailwind",
+    "platform": "web",
+    "status": "ACTIVE",
+    "createdAt": "2026-11-21T06:26:30.185Z",
+    "updatedAt": "2026-11-21T06:26:30.185Z",
+    "tokensCount": 97,
+    "componentsCount": 54,
+    "models": "z-ai/glm-5.3"
+  }
+]

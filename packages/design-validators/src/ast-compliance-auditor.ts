@@ -43,16 +43,19 @@ export function auditTsxCompliance(sourceCode: string): ComplianceAuditReport {
   const hexRegex = /(#[0-9a-fA-F]{3,8})\b/g
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
-    if (line.trim().startsWith('//') || line.trim().startsWith('*')) continue
+    if (!line) continue
+    const trimmed = line.trim()
+    if (trimmed.startsWith('//') || trimmed.startsWith('*')) continue
 
     let match: RegExpExecArray | null
     while ((match = hexRegex.exec(line)) !== null) {
+      const hexVal = match[1] ?? ''
       violations.push({
         rule: 'ZERO_RAW_HEX',
         severity: 'ERROR',
-        message: `Raw hex color "${match[1]}" found on line ${i + 1}. Strictly use semantic tokens (e.g. var(--action-primary) or bg-[var(--action-primary)]).`,
+        message: `Raw hex color "${hexVal}" found on line ${i + 1}. Strictly use semantic tokens (e.g. var(--action-primary) or bg-[var(--action-primary)]).`,
         line: i + 1,
-        match: match[1],
+        match: hexVal,
       })
     }
   }
@@ -62,16 +65,19 @@ export function auditTsxCompliance(sourceCode: string): ComplianceAuditReport {
   const arbitraryPixelRegex = /(?:p|m|gap|top|right|bottom|left|w|h|min-w|min-h|max-w|max-h)(?:[trblxy])?-\[(\d+)px\]/g
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
+    if (!line) continue
     let match: RegExpExecArray | null
     while ((match = arbitraryPixelRegex.exec(line)) !== null) {
-      const pxValue = parseInt(match[1], 10)
+      const matchText = match[0] ?? ''
+      const pxStr = match[1] ?? '0'
+      const pxValue = parseInt(pxStr, 10)
       if (pxValue % 4 !== 0) {
         violations.push({
           rule: 'GRID_4PX_SPACING',
           severity: 'ERROR',
-          message: `Spacing value "${match[0]}" (${pxValue}px) on line ${i + 1} violates the 4px baseline scale. Value must be divisible by 4.`,
+          message: `Spacing value "${matchText}" (${pxValue}px) on line ${i + 1} violates the 4px baseline scale. Value must be divisible by 4.`,
           line: i + 1,
-          match: match[0],
+          match: matchText,
         })
       }
     }

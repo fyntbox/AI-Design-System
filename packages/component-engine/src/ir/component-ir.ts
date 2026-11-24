@@ -116,7 +116,7 @@ export interface IRVariantDefinition {
 
 export interface IRAccessibility {
   role?: string
-  ariaAttributes?: Record<string, string>
+  ariaAttributes?: Record<string, string> | string[]
   keyboardInteractions?: string[]
   minimumTargetSize: number
   focusable: boolean

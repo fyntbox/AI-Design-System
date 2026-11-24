@@ -503,6 +503,9 @@ importers:
       '@ds-os/design-tokens':
         specifier: '*'
         version: link:../design-tokens
+      '@ds-os/spec-schema':
+        specifier: workspace:*
+        version: link:../spec-schema
       jszip:
         specifier: ^3.10.2
         version: 3.10.2

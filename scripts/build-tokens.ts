@@ -159,7 +159,7 @@ function compile() {
   fs.writeFileSync(tsPath, tsLines.join('\n'), 'utf8')
 
   // 3. Generate index.ts
-  const indexContent = `export * from './tokens';\n`
+  const indexContent = `export * from './tokens';\nexport * from './compiler';\n`
   fs.writeFileSync(path.join(outDir, 'index.ts'), indexContent, 'utf8')
 
   console.log(`✅ Compiled ${Object.keys(resolvedMap).length} tokens to:`)

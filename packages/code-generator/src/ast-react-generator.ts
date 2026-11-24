@@ -24,7 +24,7 @@ export function generateTypesFile(spec: ComponentSpecV2): string {
   if (spec.variants && spec.variants.length > 0) {
     for (const v of spec.variants) {
       const typeName = `${componentName}${v.name.charAt(0).toUpperCase() + v.name.slice(1)}`
-      const union = v.values.map((val) => `'${val}'`).join(' | ')
+      const union = v.values.map((val: string) => `'${val}'`).join(' | ')
       variantTypes.push(`export type ${typeName} = ${union};`)
     }
   }
@@ -45,8 +45,9 @@ export function generateTypesFile(spec: ComponentSpecV2): string {
 
   if (spec.props) {
     for (const [propName, propDef] of Object.entries(spec.props)) {
-      const isRequired = propDef?.required ? '' : '?'
-      const propType = propDef?.type || 'any'
+      const def = propDef as { required?: boolean; type?: string }
+      const isRequired = def?.required ? '' : '?'
+      const propType = def?.type || 'any'
       propLines.push(`  ${propName}${isRequired}: ${propType};`)
     }
   }

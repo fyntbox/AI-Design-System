@@ -24,8 +24,8 @@ export function generateOfflineDocsHtml(options: OfflineDocsOptions): string {
   const componentCards = components
     .map((comp) => {
       const padding = comp.visualBox.padding
-      const states = comp.states.map((s) => s.name).join(', ') || 'default'
-      const variants = comp.variants.map((v) => `${v.name} (${v.values.join('/')})`).join(', ') || 'default'
+      const states = comp.states.map((s: { name: string }) => s.name).join(', ') || 'default'
+      const variants = comp.variants.map((v: { name: string; values: string[] }) => `${v.name} (${v.values.join('/')})`).join(', ') || 'default'
 
       return `
       <section class="comp-card" id="${comp.id}">

@@ -14,6 +14,7 @@
   "dependencies": {
     "@ds-os/design-core": "*",
     "@ds-os/design-tokens": "*",
+    "@ds-os/spec-schema": "workspace:*",
     "jszip": "^3.10.2"
   },
   "devDependencies": {

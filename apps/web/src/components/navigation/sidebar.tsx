@@ -14,7 +14,6 @@ import {
   Figma,
   Cpu,
   Layers,
-  Sparkles,
 } from 'lucide-react'
 
 interface NavItem {
@@ -35,7 +34,6 @@ const STATIC_NAV: NavSection[] = [
     items: [
       { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
       { label: 'All Projects', href: '/projects', icon: Folders },
-      { label: 'SaaS Studio', href: '/studio', icon: Sparkles, badge: 'v2.0' },
     ],
   },
 ]
